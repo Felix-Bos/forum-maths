@@ -254,6 +254,15 @@ canvas.plot{width:100%;height:150px;display:block}
 .ad h3{font-size:1.15rem;margin:6px 0 8px}
 .ad p{color:var(--muted);font-size:.94rem}
 .ad a{color:var(--lime)}
+.discover{margin-top:44px}
+.discover h3{font-family:var(--f-display);font-size:clamp(1.4rem,3vw,1.9rem);font-weight:600;letter-spacing:-.01em}
+.discover>p{color:var(--muted);max-width:720px;margin:10px 0 22px}
+.chans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.chan{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:var(--r);padding:20px;background:var(--surface);text-decoration:none;transition:.2s}
+.chan:hover{border-color:var(--lime);transform:translateY(-2px)}
+.chan b{font-size:1.05rem}
+.chan span:last-child{color:var(--muted);font-size:.92rem}
+.chan-lang{align-self:flex-start;color:var(--lime);border:1px solid color-mix(in srgb,var(--lime) 45%,transparent);border-radius:99px;padding:1px 8px;font-size:.68rem}
 .res{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
 .res a{text-decoration:none}
 
