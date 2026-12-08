@@ -271,7 +271,7 @@ const OUT={
  m2act:[...ACT,'quant_risk','ds','phd'],
  mfin:['act_fin',...FINJ,'ds','phd'],
  mia:['data_analyst','ds','dataeng','ai_eng','ml_eng','quant_res','quant_dev','quant_risk','struct','phd'],
- spe_inge:[...ACT,...FINJ,'data_analyst','ds','dataeng','ai_eng','ml_eng','phd'],
+ spe_inge:[...FINJ,'data_analyst','ds','dataeng','ai_eng','ml_eng','phd'],
  spe_co:['trader','sales','gerant','data_analyst'],
  phd:Object.keys(JOBS)
 };
@@ -416,11 +416,11 @@ function showPanel(id){
   const chip=i=>{const m=N[i];return m.c===0?`<span class="fx-chip static" style="--mc:${ncol(i)}">${m.t}</span>`:`<button class="fx-chip" data-sel="${i}" style="--mc:${ncol(i)}">${m.t}</button>`};
   const prev=IN[id]||[],next=OUT[id]||[];
   const grp=(t,ids)=>ids.length?`<div class="fx-grp"><span class="fx-lbl">${t}${grpLbl(ids)?` <em>${grpLbl(ids)}</em>`:''}</span><div class="fx-chips">${ids.map(chip).join('')}</div></div>`:'';
-  const grpNext=ids=>ids.length?`<div class="fx-grp"><span class="fx-lbl">Ensuite <em>coloration à donner à ton parcours</em></span><div class="fx-next">${ids.map(i=>`<button class="fx-nx" data-sel="${i}" style="--mc:${ncol(i)}"><b>${N[i].t}</b>${ORIENT[i]?`<span class="ori"><em>${ORIENT[i][0]}</em> · ${ORIENT[i][1]}</span>`:''}</button>`).join('')}</div><p class="fx-note">Le socle reste le même : maths (statistique, probabilités, calcul stochastique) et informatique (Python). C’est la coloration que tu donnes à ton parcours, par tes choix de matières, qui te rapproche d’un métier. L’actuariat et la finance quantitative ont leurs particularités, mais ce socle maths + info ouvre tous ces métiers.</p></div>`:'';
+  const grpNext=(ids,from)=>ids.length?`<div class="fx-grp"><span class="fx-lbl">Ensuite <em>coloration à donner à ton parcours</em></span><div class="fx-next">${from==='spe_inge'?`<div class="fx-nx" style="--mc:var(--coral)"><b>Actuariat</b><span class="ori"><em>Maths + finance</em> · il faut absolument être à l’ENSAE, ou faire ensuite un mastère spécialisé en actuariat</span></div>`:''}${ids.map(i=>`<button class="fx-nx" data-sel="${i}" style="--mc:${ncol(i)}"><b>${N[i].t}</b>${ORIENT[i]?`<span class="ori"><em>${ORIENT[i][0]}</em> · ${ORIENT[i][1]}</span>`:''}</button>`).join('')}</div><p class="fx-note">Le socle reste le même : maths (statistique, probabilités, calcul stochastique) et informatique (Python). C’est la coloration que tu donnes à ton parcours, par tes choix de matières, qui te rapproche d’un métier. L’actuariat et la finance quantitative ont leurs particularités, mais ce socle maths + info ouvre tous ces métiers.</p></div>`:'';
   p.classList.add('wide','study');p.style.setProperty('--mc',col);
   p.innerHTML=`<button class="x" aria-label="Fermer">✕</button>
   <header class="fx-head"><span class="fx-stage">${STAGE[n.c]}</span><h3>${n.t}</h3><p>${n.d}</p></header>
-  <div class="fx-flow">${grp('On y arrive après',prev)}${prev.length&&next.length?'<span class="fx-arrow">→</span>':''}${grpNext(next)}</div>
+  <div class="fx-flow">${grp('On y arrive après',prev)}${prev.length&&next.length?'<span class="fx-arrow">→</span>':''}${grpNext(next,id)}</div>
   ${SCHOOLS[id]?`<div class="fx-sch"><h4>Où étudier, et les passerelles pour y arriver</h4><div class="fx-sgrid">${SCHOOLS[id].map(k=>{const [nm,u]=SCH_U[k];return `<a class="fx-s" href="${u}" target="_blank" rel="noopener"><b>${nm}</b><small>${u.replace(/^https?:\/\/(www\.)?/,'').split('/')[0]} ↗</small></a>`}).join('')}</div></div>`:''}
   ${n.more?`<dl class="fx-dl">${n.more.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`:''}
   <div class="mactions"><button class="btn small" id="seeMap">Voir les chemins sur la carte</button></div>`;
