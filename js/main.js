@@ -149,15 +149,15 @@ const JOBS={
   apps:[
    ['Santé & biologie','Prédire la forme des protéines (AlphaFold, prix Nobel de chimie 2024), accélérer la découverte de médicaments, lire des images médicales.'],
    ['Climat & météo','Des modèles d’IA font des prévisions météo plus vite que les méthodes classiques, et aident à anticiper les catastrophes.'],
-   ['Langage','Assistants conversationnels, traduction automatique, résumé de documents.'],
+   ['Langage','Les grands modèles de langage (LLM) comme ChatGPT ou Claude : assistants conversationnels, traduction, résumé, génération de texte et de code.'],
    ['Robotique','Robots qui apprennent à saisir des objets, véhicules autonomes.'],
    ['Mathématiques','Des IA résolvent des problèmes d’olympiades internationales et aident les chercheurs à vérifier des preuves.'],
    ['Énergie & matériaux','Découvrir de nouveaux matériaux pour les batteries ou les panneaux solaires.'],
    ['Jeux','AlphaGo a battu les meilleurs joueurs de go en apprenant par des millions de parties contre lui-même ; ces idées servent ensuite à planifier et à décider dans des situations complexes.'],
-   ['Vision par ordinateur','Reconnaître ce qu’il y a dans une image ou une vidéo : aider une voiture à percevoir la route, trier des photos, ou détecter une anomalie sur une pièce d’usine.'],
-   ['Accessibilité','Sous-titrer automatiquement une vidéo, décrire une image à une personne malvoyante, ou aider à traduire la langue des signes : l’IA peut rendre le numérique plus accessible.'],
-   ['Espace & astronomie','Repérer des exoplanètes dans les données des télescopes, classer des galaxies et nettoyer des images du ciel pour aider les astronomes.'],
-   ['Agriculture','Estimer la santé des cultures à partir d’images satellites ou de drones, pour arroser et traiter seulement là où c’est nécessaire.']
+   ['Vision par ordinateur','Reconnaître ce qu’il y a dans une image ou une vidéo, mais aussi générer des images : aider une voiture à percevoir la route, détecter une anomalie, ou créer une image à partir d’une simple description.'],
+   ['Physique','Contrôler le plasma d’un réacteur de fusion nucléaire, simuler des collisions de particules, ou découvrir de nouvelles lois dans les données d’expériences.'],
+   ['Cybersécurité','Détecter des attaques informatiques en temps réel, repérer des fraudes bancaires et protéger des systèmes que des humains ne pourraient pas surveiller seuls.'],
+   ['Musique & cinéma','Composer de la musique, générer des voix et des effets spéciaux, restaurer de vieux films : l’IA devient un outil de création pour les artistes.']
   ]},
 
 };
