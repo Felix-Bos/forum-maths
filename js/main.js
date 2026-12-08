@@ -605,7 +605,14 @@ const PARCOURS=[
    ['master','Columbia Engineering',''],
    ['job','Alan','']
   ],
-  note:'Un parcours international, entre la France et les États-Unis, qui mène chez Alan.'}
+  note:'Un parcours international, entre la France et les États-Unis, qui mène chez Alan.'},
+ {name:'Hugo de L.',hook:'Des Mines à Alan, en Insurance Products',
+  steps:[
+   ['master','MINES ParisTech',''],
+   ['master','Stanford',''],
+   ['job','Alan','Insurance Products']
+  ],
+  note:'Un parcours d’ingénieur des Mines, passé par Stanford, qui mène à l’assurance chez Alan.'}
 ];
 function renderParcours(){
  if(!$('#pcards'))return;
