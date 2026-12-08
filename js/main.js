@@ -581,8 +581,8 @@ const PARCOURS=[
   note:'Pas de prépa : la fac, une école d’actuariat, l’alternance, puis l’IA en parallèle. La preuve que la fac mène aussi très loin.'},
  {name:'Anthony Pierre',hook:'De l’économie à la physique quantique',
   steps:[
-   ['lycee','Bac économique',''],
-   ['licence','Licence d’économie',''],
+   ['lycee','Bac économique','Lycée Institution Saint-Victor'],
+   ['licence','Licence d’économie','Clermont-Ferrand'],
    ['master','Master Quantitative Economics','Université Paris Dauphine-PSL'],
    ['master','Master of Science, data et corporate finance','École polytechnique'],
    ['stage','Stage en astrophysique',''],
