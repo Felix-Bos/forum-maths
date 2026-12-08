@@ -601,7 +601,8 @@ const PARCOURS=[
   note:'Un parcours d’ingénieur très généraliste, de la recherche au MIT jusqu’à l’assurance chez Alan.'},
  {name:'Julie M.',hook:'De Polytechnique et Columbia à Alan',
   steps:[
-   ['master','MS in Data Science','École Polytechnique & Columbia Engineering'],
+   ['master','Diplôme d’ingénieur','École Polytechnique'],
+   ['master','MS in Data Science','Columbia Engineering'],
    ['stage','Projet data science','Columbia · Northeast Big Data Innovation Hub'],
    ['job','Alan','']
   ],
