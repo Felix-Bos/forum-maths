@@ -270,7 +270,7 @@ const OUT={
  m1data:['mia','mfin'],
  m2act:[...ACT,'quant_risk','ds','phd'],
  mfin:['act_fin',...FINJ,'ds','phd'],
- mia:['data_analyst','ds','dataeng','ai_eng','ml_eng','quant_res','phd'],
+ mia:['data_analyst','ds','dataeng','ai_eng','ml_eng','quant_res','quant_dev','quant_risk','struct','phd'],
  spe_inge:[...ACT,...FINJ,'data_analyst','ds','dataeng','ai_eng','ml_eng','phd'],
  spe_co:['trader','sales','gerant','data_analyst'],
  phd:Object.keys(JOBS)
