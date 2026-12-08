@@ -183,6 +183,32 @@ const HOOKS={
  ai_res:'On ne comprend pas encore tout de la façon dont les grands réseaux de neurones apprennent si bien. Toi, tu cherches la réponse — et tu inventes les modèles de demain.'
 };
 
+
+/* « En très simple » : un petit paragraphe par métier, en langage de lycéen, sans raccourci faux. */
+const SIMPLE={
+ act_nonvie:'Imagine une assurance auto, maison ou entreprise. L’actuaire estime combien d’accidents ou de dégâts il y aura, et combien ils coûteront. Cela aide l’assureur à fixer le prix des contrats et à mettre assez d’argent de côté pour payer les sinistres.',
+ act_vie:'Ici, les contrats durent très longtemps : épargne en assurance vie, retraite, rente versée jusqu’à la fin de la vie. L’actuaire estime combien de temps les gens vivront, combien ils retireront et ce que rapporteront les placements, pour que les garanties promises puissent être payées pendant des décennies.',
+ act_sante:'Une mutuelle rembourse une partie des soins, et la prévoyance protège en cas d’arrêt de travail ou d’invalidité. L’actuaire prévoit ces dépenses et aide à fixer le prix des garanties, pour que les remboursements promis restent payables.',
+ act_reass:'Un assureur peut céder une partie de ses plus gros risques à un réassureur, par un contrat appelé « traité », en échange d’une prime. L’actuaire réassurance calcule le prix et la forme de ces traités, surtout pour les catastrophes où beaucoup de sinistres arrivent en même temps.',
+ act_conseil:'C’est un expert extérieur que les assureurs, mutuelles ou entreprises appellent pour une mission précise. Il vérifie des calculs ou des modèles, construit des outils, puis explique ses conclusions simplement pour aider à décider.',
+ act_fin:'Un assureur place l’argent de ses clients, mais il devra les payer plus tard, parfois dans très longtemps. L’actuaire financier vérifie que ces placements resteront suffisants si les taux d’intérêt ou la bourse bougent beaucoup.',
+ quant_res:'Il cherche des modèles mathématiques utiles en finance. Dans un fonds quantitatif, il cherche dans les données des signaux pour construire des stratégies d’investissement ; en banque, il améliore les méthodes qui calculent le prix des produits dérivés.',
+ quant_trader:'Il règle et surveille des programmes qui cotent des prix et échangent très vite sur les marchés. Les ordinateurs font les opérations, lui fixe les paramètres et les limites de risque, et il intervient si le marché se comporte bizarrement.',
+ quant_ana:'Un produit dérivé est un contrat dont la valeur dépend d’autre chose : une action, un taux d’intérêt, une devise. Le quant analyst écrit les modèles qui calculent son prix et montrent comment il réagit si les marchés bougent.',
+ quant_dev:'Il programme les systèmes qui calculent les prix et passent les ordres en finance. Son code doit être juste, très rapide et fiable, parce qu’une erreur peut coûter cher en quelques minutes.',
+ quant_risk:'Il se demande : « si une grosse crise arrivait demain, combien la banque pourrait-elle perdre ? » Il mesure ces pertes possibles, vérifie les modèles des autres et donne l’alerte si le risque devient trop grand.',
+ struct:'Un client a un besoin précis, par exemple se protéger contre une baisse de la bourse. Le structureur assemble des éléments financiers, souvent des options, pour créer un produit sur mesure, puis il en calcule le prix et les risques.',
+ trader:'En Europe, le trader ne parie pas sur la hausse ou la baisse des prix. Il propose des prix aux clients de la banque, puis il couvre sur le marché le risque que la banque a pris en les servant.',
+ sales:'C’est le lien entre la salle de marché et les clients : fonds, assureurs, grandes entreprises. Il comprend leur besoin, leur propose des solutions avec les traders et les structureurs, et leur transmet les prix.',
+ gerant:'En asset manager, il gère l’argent confié par des épargnants, des caisses de retraite ou des assureurs, dans un fonds ou un mandat. Il choisit les investissements selon l’objectif et les limites de risque fixées, puis il suit et ajuste le portefeuille.',
+ data_analyst:'Il pose des questions aux données d’une entreprise : pourquoi les ventes baissent, quels trajets sont pleins, où sont les clients ? Il répond avec des tableaux et des graphiques clairs, pour aider les équipes à décider.',
+ ds:'Il apprend à un programme à prédire à partir d’exemples du passé : repérer une fraude, estimer des ventes, prévoir une consommation d’électricité. Il teste toujours si le modèle se trompe, et de combien.',
+ dataeng:'Avant d’analyser des données, il faut qu’elles arrivent propres, complètes et à jour. Le data engineer construit les systèmes qui les collectent, les nettoient et les stockent pour les analystes et les modèles d’IA.',
+ ai_eng:'Il met l’IA dans un vrai produit : un assistant, une recherche dans des documents, l’analyse d’images. Il relie un modèle existant aux données et aux outils de l’entreprise, teste ses réponses, puis le met en service.',
+ ml_eng:'Il entraîne des modèles de machine learning et les rend utilisables à grande échelle : rapides, pas trop coûteux, et fiables pour des millions d’utilisateurs. Il surveille aussi qu’ils ne se dégradent pas avec le temps.',
+ ai_res:'Il cherche de nouvelles façons de faire apprendre les machines, et essaie de comprendre pourquoi les modèles actuels fonctionnent. Il fait des expériences, publie ses résultats, et passe le plus souvent par un doctorat.'
+};
+
 const NODES=[
  {id:'spe-maths',c:0,t:'Spé maths',tag:'quasi obligatoire',d:'Quasi obligatoire : c’est la base de tout ce qui suit sur cette carte. Garde-la jusqu’en terminale.'},
  {id:'expertes',c:0,t:'Maths expertes',tag:'fortement recommandé',d:'L’option de terminale fortement recommandée, surtout pour la prépa et les licences de maths : arithmétique, nombres complexes, matrices.'},
@@ -466,6 +492,7 @@ function openJob(id){
  const near=famJobs(j.fam).filter(x=>x!==id);
  box.innerHTML=`<button class="x" aria-label="Fermer">✕</button><span class="fiche-dom" style="color:${F.c}">${F.l}</span><h3>${j.t}</h3>
  ${HOOKS[id]?`<p class="job-hook">${HOOKS[id]}</p>`:''}
+ ${SIMPLE[id]?`<div class="job-simple"><h4>En très simple</h4><p>${SIMPLE[id]}</p></div>`:''}
  <div class="mgrid">
   <div class="full"><h4>Le rôle</h4><p>${j.role}</p></div>
   <div class="full"><h4>Au quotidien</h4><p>${j.day}</p></div>
