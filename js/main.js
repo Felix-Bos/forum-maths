@@ -571,7 +571,7 @@ const PARCOURS=[
    ['lycee','Bac général, spé maths','Lycée Eugène-Ionesco'],
    ['licence','Licence maths-info','Sorbonne Université · L1 science des données'],
    ['licence','L3 actuariat','ISUP (Sorbonne) · top 3 de la promo'],
-   ['master','Deux M1 en parallèle','Actuariat à l’ISUP + maths / data science à la Sorbonne · major des deux'],
+   ['master','Deux M1 en parallèle','Actuariat à l’ISUP + maths / data science à la Sorbonne'],
    ['stage','Stages','Addactis (actuariat financier), puis Nexialog Consulting (modélisation ALM)'],
    ['master','M2 actuariat en alternance','ISUP · major de promo, mémoire sur le risque climatique'],
    ['master','M2 maths & IA (MS2A)','Sorbonne Université, en parallèle'],
