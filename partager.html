@@ -3,33 +3,53 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Partager — Parcours maths</title>
-<meta name="description" content="Des maths du lycée à l'IA, l'actuariat et la finance quantitative : la carte interactive des études et des métiers des maths appliquées.">
+<title>Contact — Parcours maths</title>
+<meta name="description" content="Contact : retrouver Félix, son site personnel et Parcours maths, le site qui montre les chemins des maths appliquées, de la data à l'actuariat.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&display=swap">
-<script src="js/theme-init.js?v=5"></script>
-<link rel="stylesheet" href="css/styles.css?v=5">
+<script src="js/theme-init.js?v=6"></script>
+<link rel="stylesheet" href="css/styles.css?v=6">
 </head>
 <body>
 <div id="progress"></div>
 <nav>
   <div class="wrap">
     <a class="logo" href="index.html" aria-label="Parcours maths — accueil"><span class="logo-mark" aria-hidden="true">Σ</span><span class="logo-txt">Parcours <b>maths</b></span></a>
-    <div class="links"><a href="idees.html">Idées</a><a href="salaires.html">Salaires</a><a href="carte.html">Carte</a><a href="parcours.html">Parcours</a><a href="metiers.html">Métiers</a><a href="conseils.html">Conseils</a><a href="partager.html" class="active">Partager</a></div>
+    <div class="links"><a href="idees.html">Idées</a><a href="salaires.html">Salaires</a><a href="carte.html">Carte</a><a href="parcours.html">Parcours</a><a href="metiers.html">Métiers</a><a href="conseils.html">Conseils</a><a href="partager.html" class="active">Contact</a></div>
     <button id="theme" aria-label="Changer de thème" title="Mode clair / sombre">☀</button>
   </div>
 </nav>
 
-<section id="partager" class="share-section">
+<section id="contact" class="contact-section">
   <div class="wrap">
-    <div class="share reveal">
-      <div id="qr"></div>
-      <div>
-        <span class="sec-num mono">Garde ce site</span>
-        <h2>Scanne, <em>explore</em>, reviens.</h2>
+    <div class="contact-panel reveal">
+      <div class="contact-main">
+        <span class="sec-num mono">Contact</span>
+        <h2>Une question ?<br><em>Retrouve-moi ici.</em></h2>
+        <p class="contact-intro">Je suis Félix, je travaille dans les maths appliquées. Une question sur les études, les métiers ou l’orientation ? Tout passe par mon site personnel — et pour faire découvrir Parcours maths autour de toi, le lien et le QR code sont juste là.</p>
+        <div class="contact-cards">
+          <a class="contact-card" href="https://felix-bos.github.io">
+            <span class="contact-card-kicker mono">Mon site</span>
+            <b>felix-bos.github.io</b>
+            <span>Qui je suis, ce que je fais, et comment me joindre.</span>
+          </a>
+          <a class="contact-card" href="https://felix-bos.github.io/forum-maths/">
+            <span class="contact-card-kicker mono">Ce site</span>
+            <b>Parcours maths</b>
+            <span>La carte des études et des métiers des maths appliquées, à partager.</span>
+          </a>
+          <a class="contact-card" href="https://github.com/Felix-Bos">
+            <span class="contact-card-kicker mono">GitHub</span>
+            <b>github.com/Felix-Bos</b>
+            <span>Mes projets et le code de ce site.</span>
+          </a>
+        </div>
+      </div>
+      <div class="contact-qr">
+        <div id="qr"></div>
         <div class="url" id="qrurl"></div>
-        <p class="share-note">Une question sur les études ou les métiers ? Retrouve-moi sur <a href="https://felix-bos.github.io" target="_blank" rel="noopener">felix-bos.github.io</a>.</p>
+        <p>Scanne pour ouvrir Parcours maths sur ton téléphone.</p>
       </div>
     </div>
   </div>
@@ -39,6 +59,6 @@
 
 <div id="modal"><div class="mbox" id="mbox"></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="js/main.js?v=5"></script>
+<script src="js/main.js?v=6"></script>
 </body>
 </html>
