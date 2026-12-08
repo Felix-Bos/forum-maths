@@ -579,7 +579,7 @@ function renderParcours(){
 function setupReveal(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.reveal').forEach(r=>io.observe(r))}
 function setupNav(){
  const page=location.pathname.split('/').pop()||'index.html';
- $$('nav .links a').forEach(l=>l.classList.toggle('active',l.getAttribute('href')===page));
+ $$('nav .links a').forEach(l=>l.classList.toggle('active',l.getAttribute('href').split('?')[0]===page));
  addEventListener('scroll',()=>{const h=document.documentElement,p=$('#progress');if(p)p.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
 }
 function setupQR(){
