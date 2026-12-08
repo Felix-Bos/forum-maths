@@ -257,6 +257,14 @@ canvas.plot{width:100%;height:150px;display:block}
 .ad h3{font-size:1.15rem;margin:6px 0 8px}
 .ad p{color:var(--muted);font-size:.94rem}
 .ad a{color:var(--lime)}
+.curious{margin-top:48px;border:1px solid color-mix(in srgb,var(--cyan) 35%,var(--line));border-radius:28px;padding:38px;background:linear-gradient(150deg,color-mix(in srgb,var(--cyan) 12%,transparent),transparent 55%),linear-gradient(330deg,color-mix(in srgb,var(--pink) 10%,transparent),transparent 50%),var(--surface)}
+.curious-tag{color:var(--cyan);text-transform:uppercase}
+.curious h3{font-family:var(--f-display);font-size:clamp(1.7rem,3.4vw,2.3rem);font-weight:600;letter-spacing:-.01em;line-height:1.12;margin:10px 0 14px}
+.curious h3 em{color:var(--cyan)}
+.curious p{color:var(--muted);max-width:760px;margin-bottom:14px}
+.curious p b{color:var(--text)}
+.curious .btn{margin-top:8px}
+@media(max-width:760px){.curious{padding:26px 20px;border-radius:22px}}
 .discover{margin-top:48px;border:1px solid var(--line);border-radius:28px;padding:38px;background:linear-gradient(150deg,color-mix(in srgb,var(--violet) 12%,transparent),transparent 55%),linear-gradient(330deg,color-mix(in srgb,var(--lime) 8%,transparent),transparent 50%),var(--surface)}
 .discover h3{font-family:var(--f-display);font-size:clamp(1.5rem,3vw,2rem);font-weight:600;letter-spacing:-.01em;line-height:1.15}
 .discover>p{color:var(--muted);max-width:700px;margin:12px 0 26px}

@@ -569,7 +569,7 @@ const PARCOURS=[
 ];
 function renderParcours(){
  if(!$('#pcards'))return;
- $('#pcards').innerHTML=PARCOURS.map(p=>`<article class="pcard reveal">
+ $('#pcards').innerHTML=PARCOURS.map(p=>`<article class="pcard reveal" id="parcours-${p.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-')}">
   <header><div class="pav">${p.name.split(' ').map(w=>w[0]).join('')}</div><div><h3>${p.name}</h3><p>${p.hook}</p></div></header>
   <ol class="psteps">${p.steps.map(([k,t,d])=>`<li style="--kc:${KIND[k][1]}"><span class="pk">${KIND[k][0]}</span><b>${t}</b>${d?`<small>${d}</small>`:''}</li>`).join('')}</ol>
   ${p.note?`<p class="pnote">${p.note}</p>`:''}
