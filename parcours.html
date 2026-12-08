@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parcours — Maths appliquées</title>
+<meta name="description" content="Des maths du lycée à l'IA, l'actuariat et la finance quantitative : la carte interactive des études et des métiers des maths appliquées.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&display=swap">
+<script src="js/theme-init.js"></script>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="progress"></div>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="index.html"><b>maths</b> appliquées</a>
+    <div class="links"><a href="idees.html">Idées</a><a href="salaires.html">Salaires</a><a href="carte.html">Carte</a><a href="parcours.html" class="active">Parcours</a><a href="metiers.html">Métiers</a><a href="conseils.html">Conseils</a><a href="partager.html">Partager</a></div>
+    <button id="theme" aria-label="Changer de thème" title="Mode clair / sombre">☀</button>
+  </div>
+</nav>
+
+<section id="parcours">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num mono">Exemples de parcours</span>
+      <h2>Des chemins <em>pas toujours tout droits</em></h2>
+      <p>De vraies personnes, de vrais parcours. On peut changer de voie, bifurquer, revenir : les maths ouvrent des portes à chaque étape.</p>
+    </div>
+    <div class="pcards" id="pcards"></div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Fait avec des maths, du code et un peu d'amour du risque · Félix</span><span>Forum des métiers</span></div></footer>
+
+<div id="modal"><div class="mbox" id="mbox"></div></div>
+<script src="js/main.js"></script>
+</body>
+</html>

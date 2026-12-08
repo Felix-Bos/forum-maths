@@ -1,0 +1,524 @@
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const DEFAULT_URL='https://felix-bos.github.io/forum-maths/';
+
+/* ================= DATA ================= */
+const FAM={
+ act:{l:'Actuariat',c:'var(--coral)',d:'Les maths du risque et de l’assurance : fixer le prix des contrats, prévoir les sinistres, garantir que l’assureur pourra toujours payer. Plusieurs branches selon le type de risque.'},
+ fin:{l:'Finance de marché',c:'var(--amber)',d:'Les métiers des salles de marché, des hedge funds et des sociétés de trading : modéliser, coder, négocier, gérer le risque.'},
+ data:{l:'Data',c:'var(--cyan)',d:'Collecter, organiser et analyser les données pour aider les entreprises à décider. Ces métiers existent dans presque tous les secteurs.'},
+ ia:{l:'IA',c:'var(--lime)',d:'Construire, entraîner et inventer des modèles d’intelligence artificielle, du produit à la recherche fondamentale.'}
+};
+
+const SAL_NOTE='Ordres de grandeur pour un premier poste en région parisienne, salaire fixe brut annuel (45 k€ brut par an, soit environ 2 900 € net par mois). Sources : grilles de cabinets de recrutement et sites d’emploi, 2026.';
+
+const JOBS={
+ /* ---- Actuariat ---- */
+ act_nonvie:{ex:[["Après une tempête", "Quand une tempête traverse la France, il faut estimer en quelques jours combien elle va coûter : combien de toits arrachés, de voitures écrasées, de maisons inondées. L’actuaire croise les données météo et la carte des clients."], ["Assurer des risques nouveaux", "Comment fixer le prix d’une assurance contre les cyberattaques, pour une entreprise piratée ? Il n’existe presque pas d’historique : il faut inventer le modèle."], ["Assurer une fusée", "Un lancement de fusée peut échouer, et le satellite à bord vaut des centaines de millions d’euros. Comment fixer le prix d’un risque qui ne se produit que quelques fois, mais qui coûte une fortune ?"]],t:'Actuaire non-vie (IARD)',fam:'act',
+  role:'Travaille sur les assurances de biens et de responsabilité : auto, habitation, entreprises, catastrophes naturelles. Fixe le prix des contrats et estime l’argent à mettre de côté pour les sinistres à venir.',
+  day:'Mesurer le coût d’une tempête ou d’une inondation, construire des modèles sur des millions de contrats, présenter ses résultats à la direction.',
+  sal:'45 à 55 k€ au début · 70 à 100 k€ après 8 à 10 ans',
+  co:'AXA, Allianz, Generali, Covéa (MAAF, MMA, GMF), Groupama, MACIF, Crédit Agricole Assurances',
+  skills:'Statistiques, probabilités, machine learning, Python ou R, SQL'},
+ act_vie:{ex:[["Vivre jusqu’à 100 ans", "Un enfant né aujourd’hui a de bonnes chances de devenir centenaire. Pour une caisse de retraite, chaque année de vie en plus coûte des milliards : l’actuaire modélise l’évolution de l’espérance de vie sur 50 ans."], ["Quand les taux remontent", "En 2022, les taux d’intérêt ont fortement augmenté. Les épargnants allaient-ils retirer leur argent de l’assurance vie pour le placer ailleurs ? L’actuaire simule ce comportement pour que l’assureur ne soit pas pris de court."], ["Prouver qu’on est solide", "Chaque année, l’assureur doit démontrer au régulateur qu’il pourrait survivre à une crise très grave. C’est l’actuaire qui fait les calculs et qui les défend."]],t:'Actuaire vie & retraite',fam:'act',
+  role:'Travaille sur l’assurance vie, l’épargne et la retraite : des engagements qui durent 20, 30 ou 50 ans. Modélise la durée de vie, les taux d’intérêt et le comportement des épargnants.',
+  day:'Projeter un portefeuille d’épargne sur 40 ans, calculer les réserves réglementaires, tester la solidité de l’assureur face à une crise financière.',
+  sal:'45 à 55 k€ au début · 70 à 100 k€ après 8 à 10 ans',
+  co:'CNP Assurances, BNP Paribas Cardif, AXA, Generali, Swiss Life, AG2R La Mondiale',
+  skills:'Probabilités, maths financières, réglementation (Solvabilité II), Python'},
+ act_sante:{ex:[["Créer une mutuelle", "Une startup comme Alan conçoit ses offres santé de zéro : quels soins rembourser, à quel niveau, pour quel prix ? L’actuaire teste chaque idée sur les données de remboursement."], ["Les lunettes et le dentaire à 100 %", "Quand l’État a créé le « 100 % santé » (lunettes, prothèses dentaires et auditives sans reste à charge), les mutuelles ont dû recalculer leurs prix. Ce sont des actuaires qui ont chiffré l’impact."], ["Les arrêts de travail", "Une entreprise de 5 000 salariés veut protéger ses équipes en cas d’arrêt maladie ou d’invalidité. L’actuaire prévoit combien d’arrêts il y aura, et combien de temps ils dureront."]],t:'Actuaire santé & prévoyance',fam:'act',
+  role:'Travaille sur la complémentaire santé et la prévoyance (arrêts de travail, invalidité, décès). Conçoit les garanties et fixe leur prix, souvent pour des entreprises et leurs salariés.',
+  day:'Analyser les dépenses de santé d’une entreprise cliente, construire une nouvelle offre, suivre la rentabilité des contrats.',
+  sal:'45 à 55 k€ au début · 70 à 100 k€ après 8 à 10 ans',
+  co:'Alan, Harmonie Mutuelle, MGEN, Malakoff Humanis, AXA, Swiss Life',
+  skills:'Statistiques, machine learning, données de santé, Python ou R, sens du produit'},
+ act_reass:{ex:[["Les ouragans en Floride", "Chaque été, les réassureurs se demandent combien coûterait un ouragan majeur sur Miami. On simule des milliers d’ouragans possibles, avec leur trajectoire et leur force, pour fixer le prix de la protection."], ["Les incendies de Los Angeles", "En janvier 2025, des incendies ont détruit des milliers de maisons à Los Angeles. Pour un réassureur, ces risques liés au climat changent la donne : les modèles du passé ne suffisent plus."], ["Une pandémie mondiale", "En 2020, le tournoi de Wimbledon a été annulé à cause du Covid. Il était assuré contre les pandémies et a été indemnisé. Derrière, des réassureurs avaient chiffré ce risque qui semblait improbable."]],t:'Actuaire en réassurance',fam:'act',
+  role:'Assure les assureurs : quand un ouragan, un séisme ou une pandémie coûte des milliards, c’est le réassureur qui en paie une partie. Modélise ces risques extrêmes à l’échelle mondiale.',
+  day:'Évaluer le risque d’un portefeuille d’assureurs japonais face aux séismes, négocier les conditions d’un traité, travailler avec des climatologues.',
+  sal:'45 à 55 k€ au début · une des branches les mieux payées de l’actuariat',
+  co:'SCOR, Swiss Re, Munich Re, Hannover Re, CCR ; courtiers comme Aon, Gallagher Re ou Guy Carpenter',
+  skills:'Théorie des valeurs extrêmes, modèles catastrophes, anglais courant'},
+ act_conseil:{ex:[["Un nouveau client chaque mission", "Un mois chez un grand assureur pour vérifier ses modèles, puis chez une mutuelle pour construire un outil de tarification, puis chez une entreprise pour chiffrer la retraite de ses salariés."], ["Le risque climatique", "Les régulateurs demandent aux assureurs ce qui se passerait avec un climat à +2 ou +4 °C. Le consultant construit ces scénarios et calcule leur impact sur les comptes."], ["Être l’expert dans la salle", "Expliquer à un comité de direction pourquoi un modèle se trompe, et ce qu’il faut changer. Il faut être solide en maths et savoir le dire simplement."]],t:'Actuaire conseil',fam:'act',
+  role:'Travaille en cabinet pour plusieurs clients : assureurs, mutuelles, banques, entreprises. Change de sujet à chaque mission : tarification, réglementation, retraite des salariés, risque climatique.',
+  day:'Auditer le modèle d’un assureur, construire un outil pour un client, animer un atelier, rédiger des recommandations.',
+  sal:'45 à 50 k€ au début · progression rapide',
+  co:'Milliman, WTW, Forvis Mazars, PwC, Deloitte, EY, KPMG, Addactis, Nexialog, Optimind',
+  skills:'Polyvalence, communication, Excel et Python, rédaction'},
+ act_fin:{ex:[["Des milliers de futurs possibles", "Pour savoir si un assureur pourra payer ses clients dans 30 ans, on génère des milliers de scénarios économiques : bourse, taux, inflation. Et on regarde ce qui se passe dans chacun."], ["Placer 100 milliards", "Un assureur vie gère des sommes énormes. Faut-il plus d’actions, plus d’obligations, plus d’immobilier ? L’actuaire ALM aide à trouver le bon équilibre entre rendement et sécurité."], ["Se protéger contre les taux", "Quand les taux bougent, l’actif et le passif de l’assureur ne réagissent pas pareil. L’actuaire mesure cet écart et propose des couvertures."]],t:'Actuaire financier / ALM',fam:'act',
+  role:'Fait le lien entre l’assurance et les marchés financiers : s’assure que les placements de l’assureur (l’actif) permettront toujours de payer ses engagements (le passif).',
+  day:'Simuler des milliers de scénarios économiques, optimiser l’allocation des placements, mesurer le risque de taux.',
+  sal:'45 à 55 k€ au début',
+  co:'Assureurs vie (CNP Assurances, BNP Paribas Cardif, AXA), sociétés de gestion, cabinets de conseil',
+  skills:'Calcul stochastique, simulation Monte-Carlo, maths financières, Python'},
+
+ /* ---- Finance de marché ---- */
+ quant_res:{ex:[["Les parkings vus du ciel", "Des fonds analysent des images satellites de parkings de supermarchés pour estimer les ventes avant leur publication officielle. Trouver ce genre de signal caché dans les données, c’est le cœur du métier."], ["Lire des millions d’articles", "Utiliser l’IA pour analyser en temps réel les actualités et les rapports d’entreprises, et en tirer un signal d’achat ou de vente."], ["Ne pas se faire piéger par le hasard", "Une stratégie qui aurait gagné de l’argent sur le passé peut n’être qu’une coïncidence. Le quant researcher passe beaucoup de temps à se convaincre qu’il ne se trompe pas : c’est de la statistique pure."]],t:'Quant researcher',fam:'fin',
+  role:'Cherche dans les données de marché des régularités qui permettent de construire des stratégies d’investissement automatiques. Un métier proche de la recherche scientifique.',
+  day:'Tester une idée de stratégie sur 20 ans d’historique, vérifier qu’elle n’est pas due au hasard, la transmettre aux équipes de trading.',
+  sal:'Banque : 48 à 70 k€ hors bonus · Hedge funds et sociétés de trading : 70 à 100 k€ et plus, + bonus',
+  co:'CFM (Capital Fund Management), QRT, Squarepoint, Citadel, Jane Street, Millennium',
+  skills:'Statistiques, machine learning, Python, beaucoup de rigueur'},
+ quant_trader:{ex:[["Market making", "Proposer en permanence un prix d’achat et un prix de vente sur des milliers d’options, et gagner un peu sur chaque échange. Il faut des probabilités rapides et justes."], ["Le jour d’une annonce", "Quand la Banque centrale européenne annonce ses taux, les prix bougent en quelques millisecondes. Les stratégies doivent réagir avant tout le monde, et le trader surveille que tout se passe bien."], ["Des entretiens qui ressemblent à des jeux", "Les sociétés comme Optiver ou Jane Street recrutent avec des paris, des jeux de dés et du calcul mental. C’est un métier où l’on pense en probabilités toute la journée."]],t:'Quant trader',fam:'fin',
+  role:'Prend des décisions de trading en s’appuyant sur des modèles et des algorithmes, souvent à très grande vitesse. Ajuste en temps réel les stratégies qui tournent sur les marchés.',
+  day:'Surveiller les stratégies automatiques, ajuster les paramètres quand le marché change, analyser les résultats de la journée.',
+  sal:'Hedge funds et sociétés de trading : 70 à 100 k€ et plus, + bonus importants · Banque : 48 à 70 k€ hors bonus',
+  co:'Optiver, IMC, Jane Street, Citadel Securities, Flow Traders, banques d’investissement',
+  skills:'Probabilités, calcul mental, théorie des jeux, sang-froid'},
+ quant_ana:{ex:[["Donner un prix à une promesse", "Un client veut un produit qui rapporte 8 % par an si le CAC 40 ne baisse pas trop. Combien ça vaut aujourd’hui ? Le quant écrit le modèle mathématique qui répond."], ["Le sourire de la volatilité", "Les prix des options du marché ne collent pas aux formules simples des manuels. Le quant construit des modèles plus fins qui reproduisent ce que l’on observe vraiment."], ["Des maths qui servent tout de suite", "Calcul stochastique, équations aux dérivées partielles, simulations Monte-Carlo : ce qu’on apprend en master est utilisé directement par les traders, le jour même."]],t:'Quant analyst (pricing)',fam:'fin',
+  role:'Le « quant » classique des banques : construit les modèles mathématiques qui donnent un prix aux produits dérivés (options, swaps…) et mesurent leurs risques.',
+  day:'Calibrer un modèle de volatilité sur les prix du marché, coder un pricer, expliquer aux traders comment réagit leur position.',
+  sal:'50 à 70 k€ + bonus',
+  co:'BNP Paribas, Société Générale, Natixis, Crédit Agricole CIB, J.P. Morgan, Goldman Sachs',
+  skills:'Calcul stochastique, EDP, Monte-Carlo, C++ et Python'},
+ quant_dev:{ex:[["Gagner des microsecondes", "Dans le trading à haute fréquence, un programme plus rapide de quelques microsecondes peut faire la différence. Le quant dev optimise chaque ligne de code."], ["Calculer toute la nuit", "Chaque nuit, une banque recalcule le prix et le risque de millions de produits. Faire passer ce calcul de 8 heures à 1 heure grâce aux GPU, c’est un vrai défi d’ingénierie."], ["Zéro bug", "Une erreur dans le code peut coûter des millions en quelques minutes. Le métier mêle algorithmique, maths et une grande rigueur."]],t:'Quant developer',fam:'fin',
+  role:'Écrit le code des systèmes de pricing et de trading : il faut que ce soit juste, rapide et fiable, car des milliards passent par ces programmes.',
+  day:'Optimiser un moteur de calcul pour qu’il tourne 10 fois plus vite, intégrer un nouveau modèle, corriger un bug avant l’ouverture des marchés.',
+  sal:'50 à 70 k€ en banque · 70 à 100 k€ et plus en hedge fund ou société de trading',
+  co:'Banques d’investissement, hedge funds, sociétés de trading, éditeurs comme Murex',
+  skills:'C++, Python, algorithmique, bases de maths financières'},
+ quant_risk:{ex:[["La faillite d’une banque", "En 2023, la banque américaine SVB s’est effondrée en quelques jours, en partie à cause d’un risque de taux mal géré. Éviter ce scénario, c’est exactement le travail du risk manager."], ["Rejouer les crises", "Que se passerait-il si on revivait mars 2020, quand la bourse a chuté de plus de 30 % en quelques semaines ? On applique ces scénarios extrêmes au portefeuille de la banque."], ["Challenger les modèles", "Le risk manager vérifie les modèles des autres quants et cherche leurs failles. C’est un rôle de contre-pouvoir, indépendant."]],t:'Quant risk / Risk manager',fam:'fin',
+  role:'Vérifie que la banque ne prend pas de risques démesurés : mesure les pertes possibles en cas de crise, contrôle les modèles des autres quants, donne l’alerte.',
+  day:'Calculer la perte possible dans un scénario de krach, challenger un modèle de pricing, préparer un rapport pour le régulateur.',
+  sal:'48 à 60 k€ hors bonus',
+  co:'Banques (BNP Paribas, Société Générale, Natixis), gestionnaires d’actifs, régulateurs (ACPR, Banque de France)',
+  skills:'Statistiques, probabilités extrêmes, esprit critique, indépendance'},
+ struct:{ex:[["Le produit sur mesure", "Un épargnant veut profiter de la hausse de la bourse sans risquer de perdre son capital. Le structureur assemble des obligations et des options pour créer exactement ce produit."], ["Protéger une entreprise", "Airbus vend ses avions en dollars mais paie une grande partie de ses salariés en euros. Une variation du taux de change peut coûter cher : on construit des solutions de couverture."], ["Créatif et technique", "C’est le métier le plus « créatif » de la finance de marché : imaginer, pricer, puis convaincre le client avec les sales."]],t:'Structureur',fam:'fin',
+  role:'Conçoit des produits financiers sur mesure pour des clients (entreprises, assureurs, banques privées), en assemblant des briques de base comme les options.',
+  day:'Imaginer un produit qui protège un client d’une baisse de la bourse tout en lui laissant du rendement, le pricer, le présenter avec l’équipe commerciale.',
+  sal:'48 à 58 k€ + bonus',
+  co:'BNP Paribas, Société Générale, Natixis, Crédit Agricole CIB, banques américaines',
+  skills:'Produits dérivés, pricing, créativité, aisance à l’oral'},
+ trader:{ex:[["Le jour de la BCE", "Un trader de taux prépare l’annonce de la Banque centrale européenne pendant des jours. En quelques secondes après l’annonce, il doit ajuster des positions de plusieurs centaines de millions."], ["La crise de l’énergie", "En 2022, le prix du gaz en Europe a été multiplié par dix en quelques mois. Les traders de matières premières ont vécu des journées hors normes."], ["Décider vite", "Un client appelle et demande un prix : il faut répondre en quelques secondes, en tenant compte du marché, du risque et de ses positions."]],t:'Trader',fam:'fin',
+  role:'Achète et vend des actifs financiers (actions, taux, devises, matières premières) pour la banque ou ses clients, et gère les risques de ses positions en temps réel.',
+  day:'Préparer l’ouverture, suivre l’actualité, coter des prix aux clients en quelques secondes, ajuster ses positions.',
+  sal:'48 à 60 k€ fixe + bonus (très variable selon les années)',
+  co:'BNP Paribas, Société Générale, Natixis, Crédit Agricole CIB, banques américaines, sociétés de trading',
+  skills:'Rapidité, calcul mental, gestion du stress, prise de décision'},
+ sales:{ex:[["Conseiller les plus gros investisseurs", "Un fonds de pension doit verser des retraites pendant 40 ans et craint l’inflation. Le sales lui propose des solutions de couverture et organise l’opération avec les traders."], ["L’homme ou la femme de terrain", "Comprendre ce qui inquiète un client, lui expliquer en deux minutes ce qui vient de se passer sur les marchés, et lui proposer une idée au bon moment."], ["Un métier international", "On travaille souvent en anglais avec des clients de toute l’Europe, depuis Paris ou Londres."]],t:'Sales (vente sur les marchés)',fam:'fin',
+  role:'Fait le lien entre la salle de marché et les clients (fonds, assureurs, entreprises) : comprend leurs besoins, leur propose des produits, leur transmet les prix des traders.',
+  day:'Appeler des clients, expliquer l’actualité des marchés, négocier une opération avec le trader et le structureur.',
+  sal:'48 à 60 k€ fixe + bonus',
+  co:'Banques d’investissement françaises et internationales',
+  skills:'Relationnel, persuasion, compréhension des produits, anglais'},
+ gerant:{ex:[["Choisir où va l’épargne", "Un fonds investit l’épargne de milliers de personnes. Faut-il miser sur l’IA, l’énergie, la santé ? Le gérant analyse les entreprises et prend la décision."], ["La transition énergétique", "Certains fonds ne financent que des entreprises qui réduisent leurs émissions. Le gérant doit trouver celles qui sont à la fois rentables et utiles."], ["La gestion quantitative", "Chez CFM, on gère des milliards avec des modèles mathématiques plutôt qu’à l’intuition. Un pont direct entre les maths et l’investissement."]],t:'Gérant·e de portefeuille',fam:'fin',
+  role:'Investit l’argent de clients (épargnants, caisses de retraite, assureurs) : décide dans quoi placer, quand acheter et quand vendre, pour obtenir le meilleur rendement pour un risque donné.',
+  day:'Analyser des entreprises et l’économie, ajuster la répartition du portefeuille, expliquer ses choix aux clients.',
+  sal:'48 à 55 k€ au début (souvent comme analyste) + bonus',
+  co:'Amundi, BNP Paribas Asset Management, AXA IM, Natixis IM, Carmignac, CFM',
+  skills:'Analyse financière, statistiques, économie, conviction'},
+
+ /* ---- Data ---- */
+ data_analyst:{ex:[["Pourquoi les ventes baissent ?", "Une enseigne voit ses ventes chuter dans le Sud-Ouest. Est-ce la météo, un concurrent, une rupture de stock ? Le data analyst mène l’enquête dans les données."], ["Les trains bondés", "Quels trajets sont pleins, à quelles heures, quels jours ? Ces analyses aident à décider où ajouter des trains et comment fixer les prix."], ["Le tableau de bord du patron", "Construire l’écran que la direction regarde chaque matin pour savoir comment va l’entreprise."]],t:'Data analyst',fam:'data',
+  role:'Rend les données lisibles et utiles : construit des tableaux de bord, répond aux questions des équipes (« pourquoi les ventes baissent ? »), suit les indicateurs clés.',
+  day:'Écrire une requête SQL, construire un tableau de bord, présenter une analyse à l’équipe marketing.',
+  sal:'40 à 45 k€ au début',
+  co:'Partout : Decathlon, SNCF, L’Oréal, Doctolib, banques, assureurs, e-commerce',
+  skills:'SQL, Excel, outils de visualisation (Power BI, Tableau), statistiques, sens métier'},
+ ds:{ex:[["Arrêter la fraude", "Chaque paiement par carte est analysé en une fraction de seconde : est-ce bien toi ? Le data scientist construit le modèle qui repère les paiements suspects."], ["Prévoir la consommation d’électricité", "Combien d’électricité la France consommera demain à 19 h ? Il faut le prévoir précisément pour produire juste assez. Météo, jour de la semaine, vacances : tout compte."], ["Recommander la bonne musique", "Les plateformes comme Deezer analysent ce que tu écoutes pour te proposer de nouveaux morceaux. Derrière, il y a des modèles de data science."]],t:'Data scientist',fam:'data',
+  role:'Construit des modèles pour prédire et expliquer : quels clients vont partir, combien on va vendre, quel prix proposer.',
+  day:'Nettoyer des données (beaucoup !), entraîner un modèle de prédiction, mesurer s’il est fiable, présenter les résultats.',
+  sal:'42 à 50 k€ au début',
+  co:'Criteo, Doctolib, BlaBlaCar, EDF, Renault, banques et assureurs',
+  skills:'Statistiques, machine learning, Python, SQL, communication'},
+ dataeng:{ex:[["Des millions de rendez-vous", "Une plateforme comme Doctolib gère des millions de rendez-vous médicaux. Le data engineer fait en sorte que ces données arrivent, propres et à jour, à ceux qui les analysent."], ["Le temps réel", "Savoir à chaque instant combien de vélos restent dans chaque station Vélib : il faut des systèmes qui traitent des flux de données en continu."], ["La fondation de tout", "Sans données fiables, pas de data science ni d’IA. Le data engineer construit les fondations sur lesquelles tout le reste repose."]],t:'Data engineer',fam:'data',
+  role:'Construit les « tuyaux » qui collectent, stockent et transportent les données jusqu’aux analystes et aux data scientists. Sans lui, pas de data.',
+  day:'Concevoir un pipeline qui récupère chaque nuit des millions de lignes, l’optimiser, surveiller que tout fonctionne.',
+  sal:'40 à 50 k€ au début',
+  co:'Qonto, Back Market, Doctolib, grands groupes, sociétés de services (Capgemini, Sopra Steria)',
+  skills:'SQL, Python, cloud, bases de données, algorithmique'},
+
+ /* ---- IA ---- */
+ ai_eng:{ex:[["Un assistant pour les avocats", "Construire un assistant capable de chercher dans des milliers de décisions de justice et de citer les bonnes sources. Le défi : qu’il ne s’invente jamais une réponse."], ["Lire une déclaration de sinistre", "Un client envoie la photo de sa voiture accidentée : l’IA estime les dégâts et prépare le dossier. L’AI engineer assemble les modèles et les met en production."], ["Des agents qui agissent", "Des IA qui ne se contentent plus de répondre, mais qui remplissent des formulaires, envoient des mails, codent. Un domaine qui change tous les mois."]],t:'AI engineer',fam:'ia',
+  role:'Intègre l’IA dans des produits : assistants, agents, recherche dans des documents, analyse d’images. Utilise des modèles existants et les adapte à un besoin précis.',
+  day:'Connecter un modèle de langage aux documents d’une entreprise, mesurer la qualité de ses réponses, le mettre en production.',
+  sal:'42 à 55 k€ au début · davantage dans les startups d’IA très financées',
+  co:'Mistral AI, Hugging Face, Dataiku, Doctolib, Qonto, grands groupes (BNP Paribas, L’Oréal)',
+  skills:'Python, modèles de langage, développement logiciel, évaluation de modèles'},
+ ml_eng:{ex:[["La publicité en 100 millisecondes", "Chez Criteo, un modèle doit décider quelle publicité afficher pendant le chargement d’une page, des milliards de fois par jour."], ["Une IA dans ton téléphone", "Faire tourner un modèle sur un smartphone, sans connexion, sans vider la batterie. Il faut le compresser sans perdre en qualité."], ["Entraîner sur des milliers de GPU", "Entraîner un grand modèle de langage coûte des millions d’euros de calcul. Le ML engineer fait en sorte que rien ne soit gaspillé."]],t:'ML engineer',fam:'ia',
+  role:'Entraîne, optimise et déploie des modèles de machine learning à grande échelle, pour qu’ils fonctionnent vite et bien pour des millions d’utilisateurs.',
+  day:'Entraîner un modèle sur des GPU, le rendre plus rapide et moins coûteux, surveiller qu’il ne se dégrade pas en production.',
+  sal:'42 à 55 k€ au début',
+  co:'Criteo, Mistral AI, Hugging Face, Owkin, Doctolib',
+  skills:'Python, PyTorch, algèbre linéaire, optimisation, cloud et GPU'},
+ ai_res:{ex:[["Comprendre pourquoi ça marche", "Personne ne sait vraiment expliquer pourquoi les grands réseaux de neurones fonctionnent aussi bien. Les mathématiques ont un rôle central pour répondre à cette question."], ["Inventer de nouveaux modèles", "Les modèles qui génèrent des images à partir de texte viennent de travaux de recherche publiés il y a quelques années seulement, avec beaucoup de probabilités derrière."], ["Publier et voyager", "Les résultats sont présentés dans de grandes conférences internationales (NeurIPS, ICML, ICLR) qui réunissent des milliers de chercheurs."]],t:'AI researcher',fam:'ia',
+  role:'Invente les modèles d’IA de demain et cherche à comprendre pourquoi ceux d’aujourd’hui fonctionnent. Publie ses résultats dans des conférences internationales. Passe le plus souvent par un doctorat.',
+  day:'Lire les derniers articles, formuler une idée, la tester par des expériences, écrire un article scientifique.',
+  sal:'Très variable : grille de la recherche publique dans les laboratoires publics, beaucoup plus dans les grands laboratoires privés',
+  co:'Inria, CNRS, universités, Google DeepMind, Meta (FAIR), Mistral AI, Kyutai',
+  skills:'Maths (optimisation, probabilités), deep learning, créativité, anglais',
+  apps:[
+   ['Santé & biologie','Prédire la forme des protéines (AlphaFold, prix Nobel de chimie 2024), accélérer la découverte de médicaments, lire des images médicales.'],
+   ['Climat & météo','Des modèles d’IA font des prévisions météo plus vite que les méthodes classiques, et aident à anticiper les catastrophes.'],
+   ['Langage','Assistants conversationnels, traduction automatique, résumé de documents.'],
+   ['Robotique','Robots qui apprennent à saisir des objets, véhicules autonomes.'],
+   ['Mathématiques','Des IA résolvent des problèmes d’olympiades internationales et aident les chercheurs à vérifier des preuves.'],
+   ['Énergie & matériaux','Découvrir de nouveaux matériaux pour les batteries ou les panneaux solaires.']
+  ]},
+
+};
+
+const NODES=[
+ {id:'spe-maths',c:0,t:'Spé maths',tag:'quasi obligatoire',d:'Quasi obligatoire : c’est la base de tout ce qui suit sur cette carte. Garde-la jusqu’en terminale.'},
+ {id:'expertes',c:0,t:'Maths expertes',tag:'fortement recommandé',d:'L’option de terminale fortement recommandée, surtout pour la prépa et les licences de maths : arithmétique, nombres complexes, matrices.'},
+ {id:'pc',c:0,t:'Physique-chimie',tag:'au choix',d:'Une bonne option, indispensable pour la prépa scientifique. Mais ce n’est pas le plus important : ce qui compte, c’est un profil scientifique solide.'},
+ {id:'ses',c:0,t:'SES',tag:'au choix',d:'Une bonne option pour la prépa ECG, l’économie et la finance. Mais ce n’est pas le plus important : ce qui compte, c’est un profil scientifique solide.'},
+ {id:'mpsi',c:1,t:'Prépa scientifique (MPSI, MP2I, MP)',d:'Deux ans de classe préparatoire pour préparer les concours des grandes écoles. Très exigeant, mais c’est la voie la plus classique vers les écoles d’ingénieurs et les ENS.',more:[['1re année','MPSI (maths, physique, sciences de l’ingénieur) ou MP2I (maths, physique, informatique)'],['2e année','MP en général, ou MPI après une MP2I'],['Le rythme','Beaucoup de cours, des devoirs surveillés réguliers et des « colles », des interrogations orales chaque semaine'],['Les concours','X-ENS, Mines-Ponts, CentraleSupélec, CCINP… et le BECEAS pour les écoles d’actuariat, passés en fin de 2e année'],['Et après','Grandes écoles d’ingénieurs, ENS, écoles d’actuariat, écoles de commerce, ou une équivalence pour entrer en L3 à la fac'],['Pour qui','Si tu aimes les maths, que tu es prêt·e à travailler régulièrement et que tu veux garder un maximum de portes ouvertes']]},
+ {id:'ecg',c:1,t:'Prépa ECG maths appro.',d:'Prépa économique et commerciale en 2 ans, avec l’option maths approfondies : elle mène aux écoles de commerce et aux ENS.'},
+ {id:'lmaths',c:1,t:'Licence de maths (L1-L2)',d:'À la fac, les deux premières années de maths ou de maths-info. Plus de liberté qu’en prépa, et des passerelles dès bac+2 vers les écoles d’actuariat et les ENS. Les grandes écoles d’ingénieurs et de commerce, elles, ne s’ouvrent qu’à partir de la L3.'},
+ {id:'dlic',c:1,t:'Double licence (L1-L2)',d:'Deux licences en même temps, dans une promo sélective. Les trois grandes combinaisons : maths-informatique, maths-physique et maths-économie. Exigeant, mais ça ouvre énormément de portes.',more:[['Maths-informatique','Maths + programmation et algorithmique : idéal pour la data, l’IA et la finance quantitative'],['Maths-physique','Maths + physique : la voie vers la modélisation, l’ingénierie et la recherche'],['Maths-économie','Maths + économie : la voie vers l’actuariat, la finance et l’économétrie'],['Comment y entrer','Ça dépend des universités : parfois directement sur Parcoursup, parfois plus tard. À Sorbonne Université par exemple, la L1 est un tronc commun et la double licence commence en L2'],['Le rythme','Plus d’heures de cours qu’une licence classique, un rythme souvent proche de la prépa'],['Et après','L3 de double licence, L3 maths appliquées, école d’actuariat, ENS…']]},
+ {id:'miashs',c:1,t:'Licence MIASHS (L1-L2)',d:'Maths et informatique appliquées aux sciences humaines et sociales : statistiques, économie, programmation. Une bonne porte vers la data et l’actuariat. Les grandes écoles de commerce ne s’ouvrent qu’après la L3.'},
+ {id:'but',c:1,t:'BUT Science des données',d:'3 ans à l’IUT, très concret : statistiques, bases de données, programmation. On peut travailler directement, ou poursuivre en master ou en école d’ingénieurs.'},
+ {id:'ingepb',c:1,t:'École d’ingé post-bac',d:'Une école d’ingénieurs en 5 ans directement après le bac, avec prépa intégrée. Mon conseil dans cette catégorie : l’ESILV (Paris La Défense) ou l’INSA.',more:[['Le cursus','2 ans de prépa intégrée, puis 3 ans de cycle ingénieur où l’on choisit sa spécialité'],['L’ESILV','École privée à Paris La Défense, avec des majeures en ingénierie financière, data et IA, et actuariat'],['L’INSA','Un réseau d’écoles publiques (Lyon, Toulouse, Rennes, Rouen…), dont plusieurs proposent une spécialité en mathématiques appliquées'],['La majeure actuariat','Elle prépare au métier d’actuaire et ouvre des doubles diplômes avec des écoles d’actuariat'],['Les doubles diplômes','Une spécificité de l’ESILV parmi les écoles post-bac : des doubles diplômes avec l’ISUP, l’EURIA, Paris-Dauphine et le DUAS, dès la 4e année, pour une vingtaine d’élèves par an. On sort ingénieur et actuaire']]},
+ {id:'dlic3',c:2,t:'Double licence (L3)',d:'La 3e année de double licence. Avec deux disciplines et un très bon dossier, elle ouvre les admissions parallèles en grandes écoles d’ingénieurs et de commerce, ou la suite en M1.',more:[['Écoles d’ingénieurs : GEI-UNIV','La procédure commune d’admission par voie universitaire, après une L3 ou un M1 : 15 grandes écoles dont Polytechnique, Mines Paris, les Ponts, Télécom Paris, l’ENSTA, l’ENSAE, ISAE-SUPAERO…'],['HEC, ESSEC, ESCP','Chacune a sa propre admission sur titre : test de management, test d’anglais, dossier puis entretien, pour entrer en 1re année de master'],['Autres écoles de commerce','Les concours communs Passerelle 2 et Ecricome Tremplin bac+3']]},
+ {id:'l3maths',c:2,t:'L3 maths appliquées',d:'La 3e année de licence, souvent avec une coloration : maths appliquées, statistiques, maths-info, MIASHS… Elle ouvre le M1, mais aussi les admissions parallèles en grandes écoles d’ingénieurs et de commerce.',more:[['Écoles d’ingénieurs : GEI-UNIV','La procédure commune d’admission par voie universitaire, après une L3 ou un M1 : 15 grandes écoles dont Polytechnique, Mines Paris, les Ponts, Télécom Paris, l’ENSTA, l’ENSAE, ISAE-SUPAERO…'],['HEC, ESSEC, ESCP','Chacune a sa propre admission sur titre : test de management, test d’anglais, dossier puis entretien, pour entrer en 1re année de master'],['Autres écoles de commerce','Les concours communs Passerelle 2 et Ecricome Tremplin bac+3']]},
+ {id:'l3act',c:2,t:'École d’actuariat (L3)',d:'Beaucoup de cursus d’actuariat commencent à bac+3 et durent 3 ans, jusqu’au M2 : ISUP (Sorbonne), ISFA (Lyon), EURIA (Brest), DUAS (Strasbourg)… On y entre après une prépa ou une L2 scientifique, sur concours ou sur dossier.',more:[['Le concours BECEAS','La Banque d’épreuves des concours des écoles d’actuariat et statistique : un écrit de maths commun en mai, puis un entretien dans chaque école choisie'],['Les écoles','ISUP (Paris), ISFA (Lyon), EURIA (Brest), DUAS (Strasbourg), l’Université Paris-Dauphine, et l’ENSAE Paris (sur ses propres concours, hors BECEAS)'],['Pour qui','Surtout les élèves de prépa scientifique, mais le concours est aussi ouvert à d’autres étudiants à bac+2'],['L’autre voie','L’admission sur dossier, avec entretien, après une L2 à dominante maths'],['Et après','Le M1 actuariat de l’école, mais la L3 donne aussi accès aux M1 de maths appliquées ou de data science'],['Plus d’infos','ceas.fr']]},
+ {id:'inge',c:2,t:'Grandes écoles d’ingé',d:'Sur concours après la prépa (ou sur titre après une licence) : Polytechnique (l’X), ENSAE, Mines Paris, Télécom Paris, CentraleSupélec, ENSTA… 3 ans d’école : on se spécialise en dernière année.',more:[['Après la prépa','Concours X-ENS, Mines-Ponts, CentraleSupélec, CCINP…'],['Après une L3 ou un M1 : GEI-UNIV','La procédure commune d’admission par voie universitaire, après une L3 ou un M1 : 15 grandes écoles dont Polytechnique, Mines Paris, les Ponts, Télécom Paris, l’ENSTA, l’ENSAE, ISAE-SUPAERO…']]},
+ {id:'ens',c:2,t:'ENS',d:'ENS Paris (Ulm), ENS Paris-Saclay, ENS de Lyon : elles forment à la recherche et à l’enseignement, souvent jusqu’à la thèse. On y entre après la prépa, ou sur dossier après une licence.'},
+ {id:'commerce',c:2,t:'Grandes écoles de commerce',d:'HEC, ESSEC, ESCP, EDHEC, emlyon : on y entre après une prépa, ou par les admissions parallèles après une licence. Des parcours finance de marché très recherchés par les banques.',more:[['Après la prépa','Les concours de la BCE et d’Ecricome'],['HEC, ESSEC, ESCP','Chacune a sa propre admission sur titre : test de management, test d’anglais, dossier puis entretien, pour entrer en 1re année de master'],['Autres écoles de commerce','Les concours communs Passerelle 2 et Ecricome Tremplin bac+3']]},
+ {id:'m1maths',c:3,t:'M1 maths appliquées',d:'À l’université (Sorbonne, Paris Cité, Dauphine, Paris-Saclay…) : probabilités, statistiques, optimisation. On reste généraliste et on choisit sa spécialité en M2.'},
+ {id:'m1act',c:3,t:'M1 actuariat',d:'La suite du cursus d’actuariat, jusqu’au M2. Certaines formations, comme Dauphine, commencent l’actuariat directement en M1. Pour obtenir le titre d’actuaire, il faut un diplôme reconnu par l’Institut des Actuaires, puis soutenir un mémoire devant son jury.',more:[['Les formations reconnues','ISUP (Sorbonne), ISFA (Lyon), EURIA (Brest), DUAS (Strasbourg), Université Paris-Dauphine, ENSAE Paris, ESSEC, et quelques autres'],['ISUP × ESSEC','La filière actuariat de l’ESSEC : un semestre de cours à l’ISUP, pour une année de plus après le cursus ESSEC'],['ISUP × Télécom SudParis','Après 4 semestres à Télécom SudParis, entrée à l’ISUP sur dossier et entretien, puis 3 semestres de filière actuariat : double diplôme ingénieur et actuaire'],['ESILV × ISUP, EURIA, Dauphine, DUAS','La majeure actuariat de l’ESILV ouvre des doubles diplômes ingénieur-actuaire dès la 4e année, pour une vingtaine d’élèves par an'],['ENSAE Paris','L’actuariat est l’une des voies de spécialisation de l’école, en dernière année'],['Le titre d’actuaire','Diplôme reconnu + mémoire soutenu devant un jury de l’Institut des Actuaires = actuaire associé']]},
+ {id:'m1data',c:3,t:'M1 data science / statistique',d:'Un M1 déjà orienté données : statistique, machine learning, programmation. Il prépare aux M2 data et IA.'},
+ {id:'m2act',c:4,t:'M2 actuariat',d:'La dernière année du cursus d’actuariat, souvent en alternance, avec un mémoire. On y entre uniquement après un M1 actuariat. Des formations reconnues par l’Institut des Actuaires.'},
+ {id:'mfin',c:4,t:'M2 maths financières',d:'Les masters de référence pour devenir quant : Probabilités et Finance « El Karoui » (Sorbonne / Polytechnique), M2MO (Université Paris Cité), MASEF (Dauphine), MFD (Ponts / Université Gustave Eiffel)…'},
+ {id:'mia',c:4,t:'M2 IA / data science',d:'MVA (ENS Paris-Saclay), MS2A (Sorbonne Université), IASD (PSL), Data Science (IP Paris), Visual & Creative AI (Polytechnique)… Statistiques, machine learning, deep learning.'},
+ {id:'spe_inge',c:4,t:'Dernière année d’école d’ingé',d:'En dernière année d’école d’ingénieurs, on choisit sa majeure : finance de marché, data, IA, actuariat (à l’ENSAE)… Beaucoup d’élèves la combinent avec un M2 de l’université en double diplôme.'},
+ {id:'spe_co',c:4,t:'Dernière année d’école de commerce',d:'En dernière année d’école de commerce, on choisit sa majeure : finance de marché, gestion d’actifs, data et business analytics… Certains la combinent avec un M2 de maths financières en double diplôme.'},
+ {id:'phd',c:5,t:'Doctorat (bac+8)',d:'3 ans de thèse pour faire avancer la connaissance sur un problème ouvert. Indispensable pour la recherche, très apprécié en IA et en finance quantitative.'},
+ ...Object.entries(JOBS).map(([id,j])=>({id,c:6,t:j.t,dom:j.fam,d:j.role,job:true}))
+];
+const ACT=['act_nonvie','act_vie','act_sante','act_reass','act_conseil','act_fin'];
+const SCH_U={"su": ["Sorbonne Université", "https://sciences.sorbonne-universite.fr"], "ups": ["Université Paris-Saclay", "https://www.universite-paris-saclay.fr"], "upc": ["Université Paris Cité", "https://u-paris.fr"], "dau": ["Université Paris-Dauphine – PSL", "https://dauphine.psl.eu"], "p1": ["Université Paris 1 Panthéon-Sorbonne", "https://www.pantheonsorbonne.fr"], "nan": ["Université Paris Nanterre", "https://www.parisnanterre.fr"], "isup": ["ISUP (Sorbonne Université)", "https://sciences.sorbonne-universite.fr/faculte/ufr-instituts-observatoires-ecoles/institut-de-statistique-de-sorbonne-universite-isup"], "isupm": ["Master actuariat ISUP", "https://sciences.sorbonne-universite.fr/formation-sciences/offre-de-formation/masters/master-actuariat"], "isfa": ["ISFA (Lyon)", "https://isfa.univ-lyon1.fr"], "euria": ["EURIA (Brest)", "https://euria.univ-brest.fr"], "duas": ["DUAS (Strasbourg)", "https://mathinfo.unistra.fr"], "dauact": ["Master actuariat Dauphine", "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications/m2-actuariat"], "ensae": ["ENSAE Paris", "https://www.ensae.fr"], "essecact": ["Filière actuariat ESSEC × ISUP", "https://isup-risk-actuarial.essec.edu"], "ceas": ["Concours BECEAS", "https://www.ceas.fr"], "x": ["École polytechnique", "https://www.polytechnique.edu"], "mines": ["Mines Paris – PSL", "https://www.minesparis.psl.eu"], "tp": ["Télécom Paris", "https://www.telecom-paris.fr"], "tsp": ["Télécom SudParis", "https://www.telecom-sudparis.eu"], "cs": ["CentraleSupélec", "https://www.centralesupelec.fr"], "ensta": ["ENSTA", "https://www.ensta.fr"], "ponts": ["École des Ponts", "https://www.ecoledesponts.fr"], "ensu": ["ENS – PSL (Ulm)", "https://www.ens.psl.eu"], "enss": ["ENS Paris-Saclay", "https://ens-paris-saclay.fr"], "ensl": ["ENS de Lyon", "https://www.ens-lyon.fr"], "hec": ["HEC Paris", "https://www.hec.edu"], "essec": ["ESSEC", "https://www.essec.edu"], "escp": ["ESCP", "https://escp.eu"], "edhec": ["EDHEC", "https://www.edhec.edu"], "em": ["emlyon business school", "https://em-lyon.com"], "esilv": ["ESILV", "https://www.esilv.fr"], "insa": ["Groupe INSA", "https://www.groupe-insa.fr"], "llg": ["Lycée Louis-le-Grand", "https://www.louis-le-grand.org"], "h4": ["Lycée Henri-IV", "https://lycee-henri4.com"], "stan": ["Collège Stanislas", "https://www.stanislas.fr"], "hoche": ["Lycée Hoche (Versailles)", "https://www.lycee-hoche.org"], "ipesup": ["Ipesup", "https://www.ipesup.fr"], "psup": ["Toutes les formations sur Parcoursup", "https://www.parcoursup.gouv.fr"], "iut": ["IUT de Paris – Rives de Seine", "https://iutparis-seine.u-paris.fr"], "onisep": ["Tous les BUT sur l’Onisep", "https://www.onisep.fr"], "elk": ["Probabilités et Finance « El Karoui »", "https://sciences.sorbonne-universite.fr/formation-sciences/offre-de-formation/masters/master-maths-applications/m2-proba-fi"], "m2mo": ["M2MO (Université Paris Cité)", "https://u-paris.fr"], "masef": ["MASEF (Dauphine)", "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications/m2-mathematiques-assurance-economie-et-finance"], "mfd": ["MFD (Université Gustave Eiffel / Ponts)", "https://www.univ-gustave-eiffel.fr"], "mva": ["MVA (ENS Paris-Saclay)", "https://www.universite-paris-saclay.fr/formation/master/mathematiques-et-applications/m2-mathematiques-vision-apprentissage"], "ms2a": ["MS2A (Sorbonne Université)", "https://sciences.sorbonne-universite.fr/formation-sciences/offre-de-formation/masters/master-mathematiques-et-applications-offre-2025-3"], "m2a": ["M2A (Sorbonne Université)", "https://m2a.lip6.fr"], "iasd": ["IASD (PSL – Dauphine)", "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications/m2-intelligence-artificielle-systemes-donnees"], "ipds": ["Data Science (IP Paris)", "https://www.ip-paris.fr"], "vcai": ["Visual & Creative AI (Polytechnique)", "https://programmes.polytechnique.edu/en/master/all-msct-programs/artificial-intelligence-advanced-visual-computing-master"], "theses": ["theses.fr (sujets de thèse)", "https://theses.fr"], "inria": ["Inria", "https://www.inria.fr"], "ens_ens": ["Devenir enseignant", "https://www.devenirenseignant.gouv.fr"]};
+const SCHOOLS={"mpsi": ["llg", "h4", "stan", "hoche", "psup"], "ecg": ["hoche", "h4", "stan", "ipesup", "psup"], "lmaths": ["su", "ups", "upc", "dau"], "dlic": ["su", "ups", "upc", "p1"], "miashs": ["p1", "upc", "nan"], "but": ["iut", "onisep"], "ingepb": ["esilv", "insa"], "dlic3": ["su", "ups", "upc", "p1"], "l3maths": ["su", "ups", "upc", "dau"], "l3act": ["isup", "isfa", "euria", "duas", "ceas"], "inge": ["x", "ensae", "mines", "tp", "cs", "ensta", "ponts", "tsp"], "ens": ["ensu", "enss", "ensl"], "commerce": ["hec", "essec", "escp", "edhec", "em"], "m1maths": ["su", "ups", "upc", "dau"], "m1act": ["isupm", "isfa", "euria", "duas", "dauact", "ensae", "essecact"], "m1data": ["ups", "upc", "su", "dau"], "m2act": ["isupm", "isfa", "euria", "duas", "dauact", "ensae"], "mfin": ["elk", "m2mo", "masef", "mfd"], "mia": ["mva", "ms2a", "m2a", "iasd", "ipds", "vcai"], "spe_inge": ["x", "ensae", "tp", "cs", "mines", "esilv"], "spe_co": ["hec", "essec", "escp", "edhec", "em"], "phd": ["theses", "inria"]};
+const FINJ=['quant_res','quant_trader','quant_ana','quant_dev','quant_risk','struct','trader','sales','gerant'];
+const OUT={
+ 'spe-maths':['mpsi','ecg','lmaths','dlic','miashs','but','ingepb'],
+ expertes:['mpsi','ecg','lmaths','dlic','ingepb'],
+ pc:['mpsi','ingepb','dlic'],
+ ses:['ecg','miashs','dlic'],
+ mpsi:['inge','ens','l3act','l3maths','commerce'],
+ ecg:['commerce','ens'],
+ lmaths:['l3maths','l3act','ens'],
+ dlic:['dlic3','l3maths','l3act','ens'],
+ dlic3:['inge','commerce','m1maths','m1act','m1data'],
+ miashs:['l3maths','l3act'],
+ but:['inge','m1data','data_analyst','dataeng'],
+ ingepb:['spe_inge','m1act','mfin','mia'],
+ l3maths:['m1maths','m1act','m1data','inge','commerce'],
+ l3act:['m1act','m1maths','m1data'],
+ inge:['spe_inge','m1act','mfin','mia'],
+ ens:['mfin','mia'],
+ commerce:['spe_co','mfin'],
+ m1maths:['mfin','mia'],
+ m1act:['m2act','mfin'],
+ m1data:['mia'],
+ m2act:[...ACT,'quant_risk','ds','phd'],
+ mfin:['act_fin',...FINJ,'phd'],
+ mia:['data_analyst','ds','dataeng','ai_eng','ml_eng','quant_res','phd'],
+ spe_inge:[...ACT,...FINJ,'data_analyst','ds','dataeng','ai_eng','ml_eng','phd'],
+ spe_co:['trader','sales','gerant'],
+ phd:Object.keys(JOBS)
+};
+const EDGES=[];Object.entries(OUT).forEach(([a,l])=>l.forEach(b=>EDGES.push([a,b])));
+const IN={};EDGES.forEach(([a,b])=>(IN[b]=IN[b]||[]).push(a));
+const N=Object.fromEntries(NODES.map(n=>[n.id,n]));
+const famJobs=f=>Object.keys(JOBS).filter(k=>JOBS[k].fam===f);
+
+/* ================= HERO ================= */
+const phrases=['pricer une option.','assurer des millions de personnes.','entraîner une IA.','prédire la forme d’une protéine.','anticiper la prochaine tempête.','détecter une fraude en 10 millisecondes.'];
+(function typed(){const t=$('#typed');if(!t)return;let i=0,j=0,del=false;function tick(){const p=phrases[i];t.textContent=p.slice(0,j);if(!del&&j<p.length){j++;setTimeout(tick,55)}else if(!del){del=true;setTimeout(tick,1600)}else if(j>0){j--;setTimeout(tick,25)}else{del=false;i=(i+1)%phrases.length;setTimeout(tick,300)}}tick()})();
+
+const cvc=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+(function heroCanvas(){
+ const cv=$('#bg');if(!cv)return;const cx=cv.getContext('2d');const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let W,H,dpr,pts=[],mouse={x:-999,y:-999};
+ function init(){dpr=Math.min(devicePixelRatio||1,2);W=cv.offsetWidth;H=cv.offsetHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  const n=Math.round(Math.min(90,W*H/14000));pts=Array.from({length:n},(_,i)=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.6+.8}))}
+ cv.parentElement.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});
+ cv.parentElement.addEventListener('mouseleave',()=>{mouse.x=mouse.y=-999});
+ let CL,CH,CD,fc=0;function frame(){if(fc++%30===0){CL=cvc('--cv-line');CH=cvc('--cv-hi');CD=cvc('--cv-dot')}cx.clearRect(0,0,W,H);
+  for(const p of pts){if(!reduce){p.x+=p.vx;p.y+=p.vy;const dx=mouse.x-p.x,dy=mouse.y-p.y,d=Math.hypot(dx,dy);if(d<180){p.x+=dx*.004;p.y+=dy*.004}
+   if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}}
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<130){cx.strokeStyle=`rgba(${CL},${(1-d/130)*.35})`;cx.lineWidth=1;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+  for(const p of pts){const dm=Math.hypot(mouse.x-p.x,mouse.y-p.y);if(dm<150){cx.strokeStyle=`rgba(${CH},${(1-dm/150)*.6})`;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(mouse.x,mouse.y);cx.stroke()}
+   cx.fillStyle=`rgba(${CD},.6)`;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}
+  if(!reduce)requestAnimationFrame(frame)}
+ init();frame();addEventListener('resize',()=>{init();if(reduce)frame()});
+})();
+
+/* ================= MAP ================= */
+let locked=null;
+function nodeEl(id){return $(`.node[data-id="${id}"]`)}
+function renderMap(){
+ const inner=$('#mapInner');if(!inner)return;
+ const COLS=[{t:'Au lycée'},{t:'Bac+1 à +2'},{t:'Bac+3'},{t:'Bac+4'},{t:'Bac+5'},{t:'Au-delà'},{t:'Métiers'}];
+ const mk=n=>{const b=el('button','node c'+n.c+(n.dom?' dom-'+n.dom:''),`<span class="dot"></span><span>${n.t}</span>${n.c===0?'':`<span class="eye" role="button" title="Voir la fiche" aria-label="Voir la fiche"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></span>`}`);b.dataset.id=n.id;
+   b.addEventListener('mouseenter',()=>{if(mode==='explore'&&!locked)highlight([n.id])});b.addEventListener('mouseleave',()=>{if(mode==='explore'&&!locked)highlight(null)});b.addEventListener('click',e=>{if(e.target.closest('.eye')){openDetail(n.id);return}select(n.id)});return b};
+ COLS.forEach((c,i)=>{const col=el('div','map-col'+(i===6?' jobs-col':''),`<div class="col-head"><span class="mono">0${i+1}</span><b>${c.t}</b></div>`);
+  if(i<6){NODES.filter(n=>n.c===i).forEach(n=>col.appendChild(mk(n)));if(i===0)col.appendChild(el('p','col-note','L’essentiel : un parcours au lycée avec une forte composante mathématique et scientifique. Le choix exact des autres spécialités compte moins.'))}
+  else Object.entries(FAM).forEach(([f,F])=>{const h=el('button','fam-head',`<i></i><span>${F.l}</span><b>${famJobs(f).length}</b><span class="chev">›</span>`);h.dataset.f=f;h.style.setProperty('--fc',F.c);h.title='Afficher / masquer les métiers';h.onclick=()=>toggleFam(f);col.appendChild(h);famJobs(f).forEach(id=>col.appendChild(mk(N[id])))});
+  inner.appendChild(col)});
+}
+let folded=new Set(Object.keys(FAM));
+function applyFold(){
+ $$('.jobs-col .node').forEach(n=>n.classList.toggle('folded',folded.has(JOBS[n.dataset.id].fam)));
+ $$('.fam-head').forEach(h=>h.classList.toggle('open',!folded.has(h.dataset.f)));
+ drawEdges();
+}
+function toggleFam(f){folded.has(f)?folded.delete(f):folded.add(f);applyFold()}
+const tgtEl=id=>{const e=nodeEl(id);return e.classList.contains('folded')?$(`.fam-head[data-f="${JOBS[id].fam}"]`):e};
+function drawEdges(){
+ const svg=$('#mapSvg'),inner=$('#mapInner');if(!svg||!inner)return;const box=inner.getBoundingClientRect();svg.setAttribute('width',box.width);svg.setAttribute('height',box.height);
+ svg.innerHTML='';if(getComputedStyle(svg).display==='none'){refresh();return}const NS='http://www.w3.org/2000/svg';
+ EDGES.forEach(([a,b])=>{if(nodeEl(a).classList.contains('gone')||nodeEl(b).classList.contains('gone'))return;const ra=nodeEl(a).getBoundingClientRect(),rb=tgtEl(b).getBoundingClientRect();
+  const x1=ra.right-box.left,y1=ra.top+ra.height/2-box.top,x2=rb.left-box.left,y2=rb.top+rb.height/2-box.top,dx=(x2-x1)*.5;
+  const same=Math.abs(ra.left-rb.left)<4,xr=rb.right-box.left;const p=document.createElementNS(NS,'path');p.setAttribute('d',same?`M${x1},${y1} C${x1+28},${y1} ${xr+28},${y2} ${xr},${y2}`:`M${x1},${y1} C${x1+dx},${y1} ${x2-dx},${y2} ${x2},${y2}`);p.setAttribute('class','edge');p.dataset.a=a;p.dataset.b=b;svg.appendChild(p)});
+ refresh();
+}
+const cur=()=>!locked?null:locked.startsWith('fam:')?famJobs(locked.slice(4)):[locked];
+function bfs(starts,adj){const seen=new Set(starts),q=[...starts];while(q.length){const x=q.shift();(adj[x]||[]).forEach(y=>{if(!seen.has(y)){seen.add(y);q.push(y)}})}return seen}
+function highlight(ids){
+ const inner=$('#mapInner');if(!inner)return;inner.classList.toggle('has-focus',!!ids);
+ $$('.node').forEach(n=>n.classList.remove('on','sel'));$$('.edge').forEach(e=>e.classList.remove('on'));$$('.fam-head').forEach(h=>h.classList.remove('on'));
+ if(!ids)return;const up=bfs(ids,IN),down=bfs(ids,OUT);
+ $$('.node').forEach(n=>{if(up.has(n.dataset.id)||down.has(n.dataset.id))n.classList.add('on')});ids.forEach(id=>nodeEl(id).classList.add('sel'));
+ $$('.fam-head').forEach(h=>{if(famJobs(h.dataset.f).some(j=>up.has(j)||down.has(j)))h.classList.add('on')});
+ $$('.edge').forEach(e=>{const a=e.dataset.a,b=e.dataset.b;if((up.has(a)&&up.has(b))||(down.has(a)&&down.has(b)))e.classList.add('on')});
+}
+function syncChips(){
+ const f=locked?(locked.startsWith('fam:')?locked.slice(4):(JOBS[locked]&&JOBS[locked].fam)):null;
+ const sub=$('#subChips');if(!sub)return;
+ if(!f){sub.innerHTML='';sub.classList.remove('show');return}
+ sub.innerHTML=famJobs(f).map(id=>`<button class="chip${locked===id?' on':''}" data-id="${id}">${JOBS[id].t}</button>`).join('');sub.classList.add('show');
+ sub.querySelectorAll('.chip').forEach(c=>c.onclick=()=>select(c.dataset.id,true));
+}
+const detailOpen=()=>{const l=$('.map-layout');return !!(l&&l.classList.contains('has-detail'))&&getComputedStyle($('#panel')).display!=='none'};
+function select(id,force,show){
+ if(locked===id&&!force){locked=filter?'fam:'+filter:null;highlight(cur());if(detailOpen())showPanel(null);syncChips();return}
+ if(filter&&nodeEl(id).classList.contains('gone')){filter=null;applyFilter()}
+ if(N[id].job&&folded.has(JOBS[id].fam)){folded.delete(JOBS[id].fam);applyFold()}
+ locked=id;highlight(cur());if(show||detailOpen())showPanel(id);syncChips();
+}
+function openDetail(id){if(N[id].job){select(id,true);openJob(id);return}select(id,true,true);focusPanel()}
+let filter=null;
+function applyFilter(){
+ const keep=filter?bfs(famJobs(filter),IN):null;
+ if(filter)folded.delete(filter);
+ $$('.jobs-col .node').forEach(n=>n.classList.toggle('folded',folded.has(JOBS[n.dataset.id].fam)));$$('.fam-head').forEach(h=>h.classList.toggle('open',!folded.has(h.dataset.f)));
+ $$('.node').forEach(n=>n.classList.toggle('gone',!!keep&&!keep.has(n.dataset.id)));
+ $$('.fam-head').forEach(h=>h.classList.toggle('gone',!!filter&&h.dataset.f!==filter));
+ $$('#famChips .chip').forEach(c=>c.classList.toggle('on',filter?c.dataset.f===filter:c.dataset.f==='all'));
+ drawEdges();
+}
+function selectFam(f){
+ if(f==='all'||filter===f&&locked==='fam:'+f){resetMap();return}
+ filter=f;locked='fam:'+f;applyFilter();highlight(cur());showPanel(locked);syncChips();
+}
+function chipList(ids){return ids&&ids.length?`<div class="chips">${ids.map(i=>`<button class="chip" data-sel="${i}">${N[i].t}</button>`).join('')}</div>`:'<span class="empty">C’est le point de départ !</span>'}
+const STAGE=['Au lycée','Bac+1 à +2','Bac+3','Bac+4','Bac+5','Après bac+5','Métier'];
+const STAGEC=['var(--c0)','var(--c1)','var(--c2)','var(--c3)','var(--cyan)','var(--pink)'];
+const ncol=id=>{const n=N[id];return n.job?FAM[JOBS[id].fam].c:STAGEC[n.c]};
+const mini=id=>{const n=N[id];if(n.c===0)return `<div class="mini static" style="--mc:${ncol(id)}"><small>${STAGE[n.c]}</small><b>${n.t}</b></div>`;return `<button class="mini" data-sel="${id}" style="--mc:${ncol(id)}"><small>${n.job?FAM[JOBS[id].fam].l:STAGE[n.c]}</small><b>${n.t}</b></button>`};
+const focusPanel=()=>{};
+function showPanel(id){
+ const p=$('#mbox');if(!p)return;
+ if(!id||id.startsWith('fam:')){if(p.classList.contains('wide'))closeModal();return}
+ const n=N[id],col=ncol(id);
+ if(!n.job){
+  const grpLbl=ids=>{const st=[...new Set(ids.map(i=>N[i].job?'Métiers':STAGE[N[i].c]))];return st.length===1?st[0]:''};
+  const chip=i=>{const m=N[i];return m.c===0?`<span class="fx-chip static" style="--mc:${ncol(i)}">${m.t}</span>`:`<button class="fx-chip" data-sel="${i}" style="--mc:${ncol(i)}">${m.t}</button>`};
+  const prev=IN[id]||[],next=OUT[id]||[];
+  const grp=(t,ids)=>ids.length?`<div class="fx-grp"><span class="fx-lbl">${t}${grpLbl(ids)?` <em>${grpLbl(ids)}</em>`:''}</span><div class="fx-chips">${ids.map(chip).join('')}</div></div>`:'';
+  p.classList.add('wide','study');p.style.setProperty('--mc',col);
+  p.innerHTML=`<button class="x" aria-label="Fermer">✕</button>
+  <header class="fx-head"><span class="fx-stage">${STAGE[n.c]}</span><h3>${n.t}</h3><p>${n.d}</p></header>
+  <div class="fx-flow">${grp('On y arrive après',prev)}${prev.length&&next.length?'<span class="fx-arrow">→</span>':''}${grp('Ensuite',next)}</div>
+  ${SCHOOLS[id]?`<div class="fx-sch"><h4>Où étudier</h4><div class="fx-sgrid">${SCHOOLS[id].map(k=>{const [nm,u]=SCH_U[k];return `<a class="fx-s" href="${u}" target="_blank" rel="noopener"><b>${nm}</b><small>${u.replace(/^https?:\/\/(www\.)?/,'').split('/')[0]} ↗</small></a>`}).join('')}</div></div>`:''}
+  ${n.more?`<dl class="fx-dl">${n.more.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`:''}
+  <div class="mactions"><button class="btn small" id="seeMap">Voir les chemins sur la carte</button></div>`;
+  $('#modal').classList.add('open','light');document.body.style.overflow='hidden';
+  p.querySelector('#seeMap').onclick=closeModal;p.querySelector('.x').onclick=closeModal;
+  p.querySelectorAll('[data-sel]').forEach(b=>b.onclick=()=>openDetail(b.dataset.sel));
+  p.scrollTop=0;return;
+ }
+ p.classList.remove('study');
+ const head=`<div class="pv-main" style="--mc:${col}"><span class="stage-badge">${n.job?'Métier · '+FAM[JOBS[id].fam].l:STAGE[n.c]}</span><h3>${n.t}</h3>${n.tag?`<span class="pv-tag">${n.tag}</span>`:''}<p>${n.d}</p>${n.job?`<div class="pv-sal"><small>Salaire d’embauche</small><b>${JOBS[id].sal}</b></div>`:''}</div>`;
+ let mid='',right='';
+ if(n.job){
+  mid=`<div class="pv-col"><h4>On y arrive après</h4><div class="minis">${(IN[id]||[]).map(mini).join('')}</div></div>`;
+  right=`<div class="pv-col"><h4>Exemples d’employeurs</h4><p class="pv-txt">${JOBS[id].co}</p><button class="btn small primary" data-job="${id}" style="margin-top:14px">Fiche complète →</button></div>`;
+ }else{
+  const prev=IN[id]||[];
+  mid=`<div class="pv-col">${prev.length?`<h4>On y arrive après</h4><div class="minis">${prev.map(mini).join('')}</div>`:''}<h4${prev.length?' style="margin-top:16px"':''}>Étape suivante</h4><div class="minis">${(OUT[id]||[]).map(mini).join('')}</div></div>`;
+  right='';
+ }
+ p.classList.add('wide');p.style.removeProperty('--jc');p.innerHTML=`<button class="x" aria-label="Fermer">✕</button><div class="pv${right?'':' two'}">${head}${mid}${right}${n.more?`<dl class="pv-more">${n.more.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`:''}</div><div class="mactions"><button class="btn small" id="seeMap">Voir les chemins sur la carte</button></div>`;
+ $('#modal').classList.add('open','light');document.body.style.overflow='hidden';
+ p.querySelector('#seeMap').onclick=closeModal;
+ p.querySelector('.x').onclick=closeModal;
+ p.querySelectorAll('[data-sel]').forEach(b=>b.onclick=()=>openDetail(b.dataset.sel));
+ p.querySelectorAll('[data-job]').forEach(b=>b.onclick=()=>openJob(b.dataset.job));
+ p.querySelectorAll('[data-fam]').forEach(b=>b.onclick=()=>selectFam(b.dataset.fam));
+ p.scrollTop=0;
+}
+function resetMap(){locked=null;filter=null;applyFilter();highlight(null);showPanel(null);syncChips()}
+function renderShortcuts(){
+ const box=$('#famChips');if(!box)return;
+ box.innerHTML=`<button class="chip fam on" data-f="all" style="--fc:var(--text)">Tout voir</button>`+Object.entries(FAM).map(([f,F])=>`<button class="chip fam" data-f="${f}" style="--fc:${F.c}">${F.l} <small>${famJobs(f).length}</small></button>`).join('');
+ box.querySelectorAll('.chip.fam').forEach(c=>c.onclick=()=>selectFam(c.dataset.f));
+}
+
+/* ================= PARCOURS (builder) ================= */
+let mode='explore',chain=[];
+const refresh=()=>mode==='build'?applyBuild():highlight(cur());
+function setMode(m){
+ if(!$('#mapInner'))return;
+ mode=m;$$('#modes .mode').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+ $('#famBar').style.display=m==='build'?'none':'';$('#subChips').style.display=m==='build'?'none':'';
+ locked=null;chain=[];filter=null;applyFilter();syncChips();
+ if(m==='build'){applyBuild();buildPanel()}else{highlight(null);showPanel(null)}
+}
+function buildClick(id){
+ const last=chain[chain.length-1];
+ if(!chain.length||N[id].c===0&&!chain.includes(id)){if(N[id].c!==0){nudge(id);return}chain=[id]}
+ else if(chain.includes(id))chain=chain.slice(0,chain.indexOf(id)+1);
+ else if((OUT[last]||[]).includes(id))chain.push(id);
+ else{nudge(id);return}
+ applyBuild();buildPanel();
+}
+function nudge(id){const e=nodeEl(id);e.classList.remove('nope');void e.offsetWidth;e.classList.add('nope');
+ const h=$('#buildMsg');if(h){h.textContent=!chain.length?'Commence par une spécialité du lycée (1re colonne).':`Pas de passage direct depuis « ${N[chain[chain.length-1]].t} » vers « ${N[id].t} ». Choisis une case qui clignote.`;h.classList.add('show')}}
+function applyBuild(){
+ const inner=$('#mapInner');if(!inner)return;inner.classList.add('has-focus');
+ $$('.node').forEach(n=>n.classList.remove('on','sel','next'));$$('.edge').forEach(e=>e.classList.remove('on','chain'));$$('.fam-head').forEach(h=>h.classList.remove('on'));
+ const last=chain[chain.length-1];
+ const next=chain.length?(OUT[last]||[]):NODES.filter(n=>n.c===0).map(n=>n.id);
+ const reach=chain.length?bfs([last],OUT):new Set();
+ reach.forEach(id=>{if(N[id].job)nodeEl(id).classList.add('on')});
+ next.forEach(id=>nodeEl(id).classList.add('on','next'));
+ chain.forEach(id=>nodeEl(id).classList.add('on','sel'));
+ const pairs=new Set(chain.slice(1).map((b,i)=>chain[i]+'>'+b));
+ $$('.edge').forEach(e=>{const k=e.dataset.a+'>'+e.dataset.b;if(pairs.has(k))e.classList.add('on','chain');else if(e.dataset.a===last&&next.includes(e.dataset.b))e.classList.add('on')});
+}
+function buildPanel(){
+ const p=$('#panel');if(!p)return;p.classList.toggle('open',chain.length>0);document.body.classList.toggle('panel-open',chain.length>0);
+ const last=chain[chain.length-1];
+ const crumbs=chain.length?`<div class="crumbs">${chain.map((id,i)=>`<button class="crumb" data-i="${i}">${N[id].t}</button>`).join('<span class="arr">→</span>')}</div>`:'';
+ let body;
+ if(!chain.length){body=`<p>Choisis ta (ou tes) spécialité(s) au lycée dans la première colonne pour commencer.</p><div class="rows"><div><h4>Pour commencer</h4>${chipList(NODES.filter(n=>n.c===0).map(n=>n.id))}</div></div>`}
+ else if(N[last].job){body=`<p class="arrived">🎯 Tu es arrivé·e : <b>${N[last].t}</b>. ${JOBS[last].sal}</p><div class="tbtns"><button class="btn small primary" data-job="${last}">Voir la fiche métier →</button></div>`}
+ else{const next=OUT[last]||[];const jobs=[...bfs([last],OUT)].filter(x=>N[x].job);
+  body=`<p>${N[last].d}</p><div class="rows"><div><h4>Étape suivante possible</h4>${chipList(next)}</div><div><h4>Métiers encore accessibles (${jobs.length})</h4>${chipList(jobs)}</div></div>`}
+ p.innerHTML=`<button class="pclose" aria-label="Fermer">✕</button><span class="mono" style="color:var(--lime)">TON PARCOURS</span><h3>${chain.length?'Étape '+chain.length:'Par où commencer ?'}</h3>${crumbs}<p class="build-msg" id="buildMsg"></p>${body}
+ ${chain.length?`<div class="tbtns" style="margin-top:18px"><button class="btn small" id="bUndo">← Retirer la dernière étape</button><button class="btn small" id="bReset">↺ Recommencer</button></div>`:''}`;
+ p.querySelector('.pclose').onclick=()=>{chain=[];applyBuild();buildPanel()};
+ p.querySelectorAll('[data-sel]').forEach(b=>b.onclick=()=>{const id=b.dataset.sel;if(N[id].job&&!(OUT[last]||[]).includes(id))openJob(id);else buildClick(id)});
+ p.querySelectorAll('[data-job]').forEach(b=>b.onclick=()=>openJob(b.dataset.job));
+ p.querySelectorAll('.crumb').forEach(b=>b.onclick=()=>{chain=chain.slice(0,+b.dataset.i+1);applyBuild();buildPanel()});
+ if(chain.length){$('#bUndo').onclick=()=>{chain.pop();applyBuild();buildPanel()};$('#bReset').onclick=()=>{chain=[];applyBuild();buildPanel()}}
+}
+$$('#modes .mode').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+
+/* ================= JOBS ================= */
+function renderJobs(){
+ const f=$('#filters');if(!f||!$('#jobs'))return;[['all','Tous'],...Object.entries(FAM).map(([k,v])=>[k,v.l])].forEach(([k,l],i)=>{const b=el('button','chip'+(i?'':' on'),l);b.onclick=()=>{$$('#filters .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');$$('.job').forEach(j=>j.classList.toggle('hide',k!=='all'&&j.dataset.fam!==k));$$('.job-group').forEach(g=>g.classList.toggle('hide',k!=='all'&&g.dataset.fam!==k))};f.appendChild(b)});
+ const g=$('#jobs');
+ Object.entries(FAM).forEach(([fk,F])=>{
+  const h=el('h3','job-group',F.l);h.dataset.fam=fk;h.style.setProperty('--jc',F.c);g.appendChild(h);
+  famJobs(fk).forEach(id=>{const j=JOBS[id];const c=el('button','job',`<span class="tag">${F.l}</span><h3>${j.t}</h3><p>${j.role}</p><span class="sal">${j.sal}</span><span class="more">Voir la fiche →</span>`);c.style.setProperty('--jc',F.c);c.dataset.fam=fk;c.onclick=()=>openJob(id);g.appendChild(c)});
+ });
+}
+function openJob(id){
+ const j=JOBS[id],F=FAM[j.fam];
+ const box=$('#mbox');box.classList.remove('wide','study');$('#modal').classList.remove('light');box.style.setProperty('--jc',F.c);
+ box.innerHTML=`<button class="x" aria-label="Fermer">✕</button><span class="fiche-dom" style="color:${F.c}">${F.l}</span><h3>${j.t}</h3>
+ <div class="mgrid">
+  <div class="full"><h4>Le rôle</h4><p>${j.role}</p></div>
+  <div class="full"><h4>Au quotidien</h4><p>${j.day}</p></div>
+  ${j.ex?`<div class="full"><h4>Des exemples concrets</h4><div class="exs">${j.ex.map(([a,b])=>`<div class="exi"><b>${a}</b><span>${b}</span></div>`).join('')}</div></div>`:''}
+  <div class="full salbox"><h4>Salaire</h4><p class="salv">${j.sal}</p><p class="saln">${SAL_NOTE}</p></div>
+  <div><h4>Exemples d’employeurs</h4><p>${j.co}</p></div>
+  <div><h4>Compétences clés</h4><p>${j.skills}</p></div>
+  ${j.apps?`<div class="full"><h4>Applications de la recherche en IA</h4><div class="apps">${j.apps.map(([a,b])=>`<div class="app"><b>${a}</b><span>${b}</span></div>`).join('')}</div></div>`:''}
+ </div>
+ <div class="mactions"><button class="btn primary" id="mPath">Voir les chemins sur la carte →</button></div>`;
+ $('#modal').classList.add('open');document.body.style.overflow='hidden';
+ box.querySelector('.x').onclick=closeModal;box.scrollTop=0;
+ $('#mPath').onclick=()=>{if($('#carte')){closeModal();setMode('explore');$('#carte').scrollIntoView();setTimeout(()=>select(id,true),400)}else location.href='carte.html?sel='+encodeURIComponent(id)};
+}
+function closeModal(){if(!$('#mbox')||!$('#modal'))return;$('#mbox').classList.remove('wide','study');$('#modal').classList.remove('open','light');document.body.style.overflow=''}
+if($('#modal'))$('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+
+/* ================= SALAIRES ================= */
+function setupSalary(){
+ if(!$('#salBars')||!$('#salaires'))return;
+ const ROWS=[['Actuariat','',45,55,'var(--coral)',''],['Data','',40,50,'var(--cyan)',''],['IA','',42,55,'var(--lime)',''],['Finance','en banque',48,70,'var(--amber)',''],['Finance','hedge funds, trading',70,100,'var(--amber)','+']];
+ const MIN=30,MAX=115,pct=v=>(v-MIN)/(MAX-MIN)*100;
+ const box=$('#salBars');
+ box.innerHTML=ROWS.map(([l,sub,a,b,c,plus])=>`<div class="bar-row"><div class="blab">${l}${sub?`<small>${sub}</small>`:''}</div><div class="track"><div class="fill" style="--bc:${c};left:${pct(a)}%" data-w="${pct(b)-pct(a)}"></div><span class="val" style="${b>=95?`left:${pct(a)}%;width:${pct(b)-pct(a)}%;text-align:center;color:var(--bg);font-weight:500`:`left:calc(${pct(b)}% + 8px)`}">${a}–${b}${plus}${b>=95?'':' k€'}</span></div></div>`).join('')+
+  `<div class="line50" style="left:calc(164px + (100% - 164px) * ${pct(50)/100})"><span>50 k€</span></div>`;
+ const axis=el('div','axis',[30,50,70,90,110].map(v=>`<span>${v}</span>`).join(''));box.after(axis);
+ const fix=()=>{const w=matchMedia('(max-width:860px)').matches?115:164;$('.line50').style.left=`calc(${w}px + (100% - ${w}px) * ${pct(50)/100})`};fix();addEventListener('resize',fix);
+ let done=false;
+ new IntersectionObserver(es=>{if(done||!es.some(e=>e.isIntersecting))return;done=true;$('.sal-chart').classList.add('go');
+  $$('#salBars .fill').forEach((f,i)=>setTimeout(()=>f.style.width=f.dataset.w+'%',120*i));
+  const t0=performance.now(),D=1400,c=$('#salCount');(function tick(t){const k=Math.min(1,(t-t0)/D);c.textContent=Math.round(50*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(tick)})(t0);
+ },{threshold:.3}).observe($('#salaires'));
+}
+
+/* ================= PARCOURS (exemples) ================= */
+const KIND={lycee:['Lycée','var(--c0)'],licence:['Licence','var(--c1)'],master:['Master','var(--cyan)'],stage:['Stage','var(--amber)'],these:['Thèse','var(--pink)'],job:['Métier','var(--lime)']};
+const PARCOURS=[
+ {name:'Félix Bos',hook:'De la fac à l’actuariat, avec l’IA en parallèle',
+  steps:[
+   ['lycee','Bac général, spé maths','Ici, dans ce lycée'],
+   ['licence','Licence maths-info','Sorbonne Université · L1 science des données'],
+   ['licence','L3 actuariat','ISUP (Sorbonne) · top 3 de la promo'],
+   ['master','Deux M1 en parallèle','Actuariat à l’ISUP + maths / data science à la Sorbonne · major des deux'],
+   ['stage','Stages','Addactis (actuariat financier), puis Nexialog Consulting (modélisation ALM)'],
+   ['master','M2 actuariat en alternance','ISUP · major de promo, mémoire sur le risque climatique'],
+   ['master','M2 maths & IA (MS2A)','Sorbonne Université, en parallèle'],
+   ['job','Consultant en modélisation des risques','PwC Advisory'],
+   ['job','Insurance Graduate Program','Alan · à partir de janvier 2027']
+  ],
+  note:'Pas de prépa : la fac, une école d’actuariat, l’alternance, puis l’IA en parallèle. La preuve que la fac mène aussi très loin.'},
+ {name:'Anthony Pierre',hook:'De l’économie à la physique quantique',
+  steps:[
+   ['lycee','Bac économique',''],
+   ['licence','Licence d’économie',''],
+   ['master','Master Quantitative Economics','Université Paris Dauphine-PSL'],
+   ['master','Master of Science, data et corporate finance','École polytechnique'],
+   ['stage','Stage en astrophysique',''],
+   ['stage','Stage en finance quantitative / actuariat',''],
+   ['these','Thèse en physique quantique','Appliquée à la cryptographie']
+  ],
+  note:'Parti d’un bac éco, il fait aujourd’hui une thèse en physique quantique : la preuve qu’avec des maths, on peut bifurquer à chaque étape.'}
+];
+function renderParcours(){
+ if(!$('#pcards'))return;
+ $('#pcards').innerHTML=PARCOURS.map(p=>`<article class="pcard reveal">
+  <header><div class="pav">${p.name.split(' ').map(w=>w[0]).join('')}</div><div><h3>${p.name}</h3><p>${p.hook}</p></div></header>
+  <ol class="psteps">${p.steps.map(([k,t,d])=>`<li style="--kc:${KIND[k][1]}"><span class="pk">${KIND[k][0]}</span><b>${t}</b>${d?`<small>${d}</small>`:''}</li>`).join('')}</ol>
+  ${p.note?`<p class="pnote">${p.note}</p>`:''}
+ </article>`).join('');
+}
+/* ================= GLOBAL ================= */
+function setupReveal(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.reveal').forEach(r=>io.observe(r))}
+function setupNav(){
+ const page=location.pathname.split('/').pop()||'index.html';
+ $$('nav .links a').forEach(l=>l.classList.toggle('active',l.getAttribute('href')===page));
+ addEventListener('scroll',()=>{const h=document.documentElement,p=$('#progress');if(p)p.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+}
+function setupQR(){
+ if(!$('#qr')||!$('#qrurl'))return;
+ const url=location.protocol.startsWith('http')?new URL('index.html',location.href).href:DEFAULT_URL;$('#qrurl').textContent=url.replace(/^https?:\/\//,'');
+ if(window.QRCode)new QRCode($('#qr'),{text:url,width:200,height:200,colorDark:'#0a0b14',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});else $('#qr').style.display='none';
+}
+
+renderMap();applyFold();renderShortcuts();renderParcours();renderJobs();showPanel(null);setupSalary();setupReveal();setupNav();setupQR();
+const selParam=new URLSearchParams(location.search).get('sel');if(selParam&&N[selParam]&&$('#mapInner'))setTimeout(()=>select(selParam,true),400);
+function syncTheme(){$('#theme').textContent=document.documentElement.dataset.theme==='light'?'☾':'☀'}
+syncTheme();
+$('#theme').onclick=()=>{const t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}syncTheme()};
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(drawEdges,120)});
+requestAnimationFrame(drawEdges);if(document.fonts)document.fonts.ready.then(drawEdges);addEventListener('load',drawEdges);

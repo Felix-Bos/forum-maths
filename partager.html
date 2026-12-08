@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partager — Maths appliquées</title>
+<meta name="description" content="Des maths du lycée à l'IA, l'actuariat et la finance quantitative : la carte interactive des études et des métiers des maths appliquées.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&display=swap">
+<script src="js/theme-init.js"></script>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="progress"></div>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="index.html"><b>maths</b> appliquées</a>
+    <div class="links"><a href="idees.html">Idées</a><a href="salaires.html">Salaires</a><a href="carte.html">Carte</a><a href="parcours.html">Parcours</a><a href="metiers.html">Métiers</a><a href="conseils.html">Conseils</a><a href="partager.html" class="active">Partager</a></div>
+    <button id="theme" aria-label="Changer de thème" title="Mode clair / sombre">☀</button>
+  </div>
+</nav>
+
+<section id="partager" class="share-section">
+  <div class="wrap">
+    <div class="share reveal">
+      <div id="qr"></div>
+      <div>
+        <span class="sec-num mono">Garde ce site</span>
+        <h2>Scanne, <em>explore</em>, reviens.</h2>
+        <div class="url" id="qrurl"></div>
+        <p class="share-note">Une question sur les études ou les métiers ? Retrouve-moi sur <a href="https://felix-bos.github.io" target="_blank" rel="noopener">felix-bos.github.io</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Fait avec des maths, du code et un peu d'amour du risque · Félix</span><span>Forum des métiers</span></div></footer>
+
+<div id="modal"><div class="mbox" id="mbox"></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

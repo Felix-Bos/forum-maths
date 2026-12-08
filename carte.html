@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La carte des possibles — Maths appliquées</title>
+<meta name="description" content="Des maths du lycée à l'IA, l'actuariat et la finance quantitative : la carte interactive des études et des métiers des maths appliquées.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&display=swap">
+<script src="js/theme-init.js"></script>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="progress"></div>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="index.html"><b>maths</b> appliquées</a>
+    <div class="links"><a href="idees.html">Idées</a><a href="salaires.html">Salaires</a><a href="carte.html" class="active">Carte</a><a href="parcours.html">Parcours</a><a href="metiers.html">Métiers</a><a href="conseils.html">Conseils</a><a href="partager.html">Partager</a></div>
+    <button id="theme" aria-label="Changer de thème" title="Mode clair / sombre">☀</button>
+  </div>
+</nav>
+
+<section id="carte">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num mono">01 / La carte</span>
+      <h2>Le champ des <em>possibles</em></h2>
+    </div>
+    <div class="map-tools reveal" id="famBar"><span class="lbl mono">Filtrer par domaine →</span><div id="famChips" class="chiprow"></div></div>
+    <div class="map-tools sub" id="subChips"></div>
+    <div class="map-layout">
+      <div class="map-main">
+        <div class="map-shell reveal">
+          <p class="hint-swipe mono">← fais défiler horizontalement →</p>
+          <div class="map-scroll"><div id="mapInner"><svg id="mapSvg"></svg></div></div>
+        </div>
+        <div class="legend"><span class="lg-act">Actuariat</span><span class="lg-fin">Finance de marché</span><span class="lg-data">Data</span><span class="lg-ia">IA</span></div>
+      </div>
+      <aside id="panel"></aside>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Fait avec des maths, du code et un peu d'amour du risque · Félix</span><span>Forum des métiers</span></div></footer>
+
+<div id="modal"><div class="mbox" id="mbox"></div></div>
+<script src="js/main.js"></script>
+</body>
+</html>
