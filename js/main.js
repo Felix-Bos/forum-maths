@@ -589,7 +589,23 @@ const PARCOURS=[
    ['stage','Finance quantitative / actuariat','Nexialog Consulting'],
    ['these','Thèse en physique quantique chez IBM','Appliquée à la cryptographie']
   ],
-  note:'Parti d’un bac éco, il fait aujourd’hui une thèse en physique quantique : la preuve qu’avec des maths, on peut bifurquer à chaque étape.'}
+  note:'Parti d’un bac éco, il fait aujourd’hui une thèse en physique quantique : la preuve qu’avec des maths, on peut bifurquer à chaque étape.'},
+ {name:'Sam Gournail',hook:'De Polytechnique à l’assurance chez Alan',
+  steps:[
+   ['master','École Polytechnique',''],
+   ['stage','Chercheur stagiaire','MIT'],
+   ['master','Mines Paris – PSL','École d’application, après Polytechnique'],
+   ['stage','Stage de fin d’études','Alan · CEO Founder Associate'],
+   ['job','Insurance Graduate Program','Alan · équipe Insurance']
+  ],
+  note:'Un parcours d’ingénieur très généraliste, de la recherche au MIT jusqu’à l’assurance chez Alan.'},
+ {name:'Julie Meunier',hook:'De Polytechnique et Columbia à Alan',
+  steps:[
+   ['master','École Polytechnique (X)',''],
+   ['master','Columbia Engineering',''],
+   ['job','Alan','']
+  ],
+  note:'Un parcours international, entre la France et les États-Unis, qui mène chez Alan.'}
 ];
 function renderParcours(){
  if(!$('#pcards'))return;
