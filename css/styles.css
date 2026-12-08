@@ -584,3 +584,5 @@ button.fx-chip:hover{border-color:var(--mc)}
 .job-hook{font-size:1.12rem;line-height:1.55;color:var(--text);border-left:3px solid var(--jc,var(--lime));padding:4px 0 4px 16px;margin:14px 0 22px}
 
 .fx-next{display:flex;flex-direction:column;gap:2px}.fx-nx{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;padding:8px 2px;border:none;border-bottom:1px solid var(--line);background:none;width:100%;cursor:pointer;color:inherit}.fx-nx b{font-weight:500;font-size:.95rem}.fx-nx:hover b{text-decoration:underline;text-underline-offset:3px}.fx-nx .ori{font-size:.82rem;color:var(--muted);line-height:1.35}.fx-nx .ori em{font-style:normal;color:var(--mc);font-weight:600}
+
+.fx-note{font-size:.85rem;color:var(--muted);line-height:1.5;margin-top:10px}

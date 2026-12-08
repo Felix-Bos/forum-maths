@@ -387,7 +387,7 @@ const ORIENT={
  commerce:['Finance + management','finance, économie, management, maths'],m1maths:['Maths','probabilités, statistique, optimisation, analyse numérique'],
  m1act:['Maths + finance','probabilités, statistique, finance, droit de l’assurance'],m1data:['Maths + info','statistique, machine learning, Python, bases de données'],
  m2act:['Maths + finance','mathématiques de l’assurance, finance, réglementation'],mfin:['Maths + finance','calcul stochastique, probabilités, statistiques, EDP, finance de marché'],
- mia:['Maths + info','Python pour la data science, statistique paramétrique et non paramétrique, optimisation, machine learning'],
+ mia:['Maths + info','Python pour la data science, statistique paramétrique et non paramétrique, optimisation, apprentissage statistique, optimisation'],
  spe_inge:['Selon le métier visé','finance : maths et finance · data/IA : informatique et machine learning · actuariat : probabilités et finance'],
  spe_co:['Finance','finance de marché, gestion d’actifs, économie'],phd:['Maths + recherche','le sujet de thèse, probabilités, statistique ou informatique selon le labo'],
  act_nonvie:['Maths + finance','probabilités, statistique, modélisation des risques'],act_vie:['Maths + finance','probabilités, mathématiques financières, démographie'],
@@ -416,7 +416,7 @@ function showPanel(id){
   const chip=i=>{const m=N[i];return m.c===0?`<span class="fx-chip static" style="--mc:${ncol(i)}">${m.t}</span>`:`<button class="fx-chip" data-sel="${i}" style="--mc:${ncol(i)}">${m.t}</button>`};
   const prev=IN[id]||[],next=OUT[id]||[];
   const grp=(t,ids)=>ids.length?`<div class="fx-grp"><span class="fx-lbl">${t}${grpLbl(ids)?` <em>${grpLbl(ids)}</em>`:''}</span><div class="fx-chips">${ids.map(chip).join('')}</div></div>`:'';
-  const grpNext=ids=>ids.length?`<div class="fx-grp"><span class="fx-lbl">Ensuite <em>matières à privilégier</em></span><div class="fx-next">${ids.map(i=>`<button class="fx-nx" data-sel="${i}" style="--mc:${ncol(i)}"><b>${N[i].t}</b>${ORIENT[i]?`<span class="ori"><em>${ORIENT[i][0]}</em> · ${ORIENT[i][1]}</span>`:''}</button>`).join('')}</div></div>`:'';
+  const grpNext=ids=>ids.length?`<div class="fx-grp"><span class="fx-lbl">Ensuite <em>coloration à donner à ton parcours</em></span><div class="fx-next">${ids.map(i=>`<button class="fx-nx" data-sel="${i}" style="--mc:${ncol(i)}"><b>${N[i].t}</b>${ORIENT[i]?`<span class="ori"><em>${ORIENT[i][0]}</em> · ${ORIENT[i][1]}</span>`:''}</button>`).join('')}</div><p class="fx-note">Le socle reste le même : maths (statistique, probabilités, calcul stochastique) et informatique (Python). C’est la coloration que tu donnes à ton parcours, par tes choix de matières, qui te rapproche d’un métier. L’actuariat et la finance quantitative ont leurs particularités, mais ce socle maths + info ouvre tous ces métiers.</p></div>`:'';
   p.classList.add('wide','study');p.style.setProperty('--mc',col);
   p.innerHTML=`<button class="x" aria-label="Fermer">✕</button>
   <header class="fx-head"><span class="fx-stage">${STAGE[n.c]}</span><h3>${n.t}</h3><p>${n.d}</p></header>
