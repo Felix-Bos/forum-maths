@@ -566,7 +566,7 @@ function setupSalary(){
 /* ================= PARCOURS (exemples) ================= */
 const KIND={lycee:['Lycée','var(--c0)'],licence:['Licence','var(--c1)'],master:['Master','var(--cyan)'],stage:['Stage','var(--amber)'],these:['Thèse','var(--pink)'],job:['Métier','var(--lime)']};
 const PARCOURS=[
- {name:'Félix Bos',hook:'De la fac à l’actuariat, avec l’IA en parallèle',
+ {name:'Félix B.',hook:'De la fac à l’actuariat, avec l’IA en parallèle',
   steps:[
    ['lycee','Bac général, spé maths','Lycée Eugène-Ionesco'],
    ['licence','Licence maths-info','Sorbonne Université · L1 science des données'],
@@ -579,7 +579,7 @@ const PARCOURS=[
    ['job','Insurance Graduate Program','Alan · à partir de janvier 2027']
   ],
   note:'Pas de prépa : la fac, une école d’actuariat, l’alternance, puis l’IA en parallèle. La preuve que la fac mène aussi très loin.'},
- {name:'Anthony Pierre',hook:'De l’économie à la physique quantique',
+ {name:'Anthony P.',hook:'De l’économie à la physique quantique',
   steps:[
    ['lycee','Bac économique','Lycée Institution Saint-Victor'],
    ['licence','Licence d’économie','Clermont-Ferrand'],
@@ -590,7 +590,7 @@ const PARCOURS=[
    ['these','Thèse en physique quantique chez IBM','Appliquée à la cryptographie']
   ],
   note:'Parti d’un bac éco, il fait aujourd’hui une thèse en physique quantique : la preuve qu’avec des maths, on peut bifurquer à chaque étape.'},
- {name:'Sam Gournail',hook:'De Polytechnique à l’assurance chez Alan',
+ {name:'Sam G.',hook:'De Polytechnique à l’assurance chez Alan',
   steps:[
    ['master','École Polytechnique',''],
    ['stage','Chercheur stagiaire','MIT'],
@@ -599,7 +599,7 @@ const PARCOURS=[
    ['job','Insurance Graduate Program','Alan · équipe Insurance']
   ],
   note:'Un parcours d’ingénieur très généraliste, de la recherche au MIT jusqu’à l’assurance chez Alan.'},
- {name:'Julie Meunier',hook:'De Polytechnique et Columbia à Alan',
+ {name:'Julie M.',hook:'De Polytechnique et Columbia à Alan',
   steps:[
    ['master','École Polytechnique (X)',''],
    ['master','Columbia Engineering',''],
