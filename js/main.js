@@ -157,6 +157,32 @@ const JOBS={
 
 };
 
+
+/* Accroches « en pratique » : l’intuition du métier, en une phrase, pour un lycéen. */
+const HOOKS={
+ act_nonvie:'Quand une tempête arrache des toits ou qu’une rivière déborde, c’est toi qui chiffres les dégâts avant même qu’ils arrivent — et qui fixes le prix pour protéger les gens contre le climat, les accidents, et même les fusées.',
+ act_vie:'Tu projettes la vie des gens sur 50 ans : combien vivront jusqu’à 100 ans, combien il faudra mettre de côté pour leur retraite. Des probabilités qui engagent des milliards.',
+ act_sante:'Tu conçois les mutuelles de demain : quels soins rembourser, à quel prix, pour que se soigner ne coûte pas une fortune. Les maths au service de la santé.',
+ act_reass:'Ouragans en Floride, séismes au Japon, pandémies : tu assures les assureurs contre les catastrophes qui coûtent des milliards, en simulant des milliers de scénarios extrêmes.',
+ act_conseil:'Un mois tu audites un assureur, le suivant tu modélises le risque climatique pour un autre. Le métier d’expert qui change de mission — et de client — tout le temps.',
+ act_fin:'Tu génères des milliers de futurs économiques possibles pour vérifier qu’un assureur pourra toujours payer ses clients, même dans 30 ans.',
+ quant_res:'Des images satellites de parkings, des millions d’articles lus par une IA : tu cherches dans les données des signaux cachés que personne d’autre n’a vus.',
+ quant_trader:'Penser en probabilités toute la journée, décider en une fraction de seconde quand les marchés s’affolent : un jeu d’échecs contre le monde entier, en temps réel.',
+ quant_ana:'Un client veut un produit qui rapporte si la bourse ne baisse pas trop : combien vaut cette promesse aujourd’hui ? Tu écris les maths qui répondent.',
+ quant_dev:'Ton code fait passer des milliards et doit répondre en microsecondes. Gagner un cheveu de vitesse, c’est parfois gagner tout court.',
+ quant_risk:'Tu rejoues les pires crises — krachs, faillites de banques — sur les positions d’aujourd’hui, pour éviter que l’histoire se répète.',
+ struct:'Tu assembles des briques financières comme des Lego pour créer le produit exact qu’un client demande : profiter de la hausse sans risquer de tout perdre.',
+ trader:'Une annonce de la Banque centrale, quelques secondes pour ajuster des positions de plusieurs centaines de millions : décider vite, et assumer.',
+ sales:'Tu es le visage de la salle de marché : comprendre ce qui inquiète un gros investisseur et lui proposer, au bon moment, la solution qui le protège.',
+ gerant:'Où va l’épargne de milliers de personnes ? IA, énergie, santé… tu analyses les entreprises et tu choisis où investir leur argent.',
+ data_analyst:'Pourquoi les ventes baissent-elles dans le Sud-Ouest ? Météo, concurrent, rupture de stock ? Tu mènes l’enquête dans les données.',
+ ds:'Bloquer une fraude bancaire en une fraction de seconde, prévoir la consommation d’électricité de la France demain à 19 h : tu construis les modèles qui prédisent.',
+ dataeng:'Des millions de rendez-vous, de trajets, de paiements : tu construis les tuyaux qui font arriver les données, propres et à jour, à tous ceux qui en ont besoin.',
+ ai_eng:'Tu branches une IA sur de vrais documents pour créer un assistant qui répond juste — et qui ne s’invente jamais une réponse.',
+ ml_eng:'Une publicité choisie en 100 millisecondes, une IA qui tourne dans ton téléphone sans vider la batterie : tu rends les modèles rapides et utilisables par des millions de gens.',
+ ai_res:'Personne ne sait vraiment pourquoi les grands réseaux de neurones marchent si bien. Toi, tu cherches la réponse — et tu inventes les modèles de demain.'
+};
+
 const NODES=[
  {id:'spe-maths',c:0,t:'Spé maths',tag:'quasi obligatoire',d:'Quasi obligatoire : c’est la base de tout ce qui suit sur cette carte. Garde-la jusqu’en terminale.'},
  {id:'expertes',c:0,t:'Maths expertes',tag:'fortement recommandé',d:'L’option de terminale fortement recommandée, surtout pour la prépa et les licences de maths : arithmétique, nombres complexes, matrices.'},
@@ -187,7 +213,7 @@ const NODES=[
  ...Object.entries(JOBS).map(([id,j])=>({id,c:6,t:j.t,dom:j.fam,d:j.role,job:true}))
 ];
 const ACT=['act_nonvie','act_vie','act_sante','act_reass','act_conseil','act_fin'];
-const SCH_U={"su": ["Sorbonne Université", "https://sciences.sorbonne-universite.fr"], "ups": ["Université Paris-Saclay", "https://www.universite-paris-saclay.fr"], "upc": ["Université Paris Cité", "https://u-paris.fr"], "dau": ["Université Paris-Dauphine – PSL", "https://dauphine.psl.eu"], "p1": ["Université Paris 1 Panthéon-Sorbonne", "https://www.pantheonsorbonne.fr"], "nan": ["Université Paris Nanterre", "https://www.parisnanterre.fr"], "isup": ["ISUP (Sorbonne Université)", "https://sciences.sorbonne-universite.fr/faculte/ufr-instituts-observatoires-ecoles/institut-de-statistique-de-sorbonne-universite-isup"], "isupm": ["Master actuariat ISUP", "https://sciences.sorbonne-universite.fr/formation-sciences/offre-de-formation/masters/master-actuariat"], "isfa": ["ISFA (Lyon)", "https://isfa.univ-lyon1.fr"], "euria": ["EURIA (Brest)", "https://euria.univ-brest.fr"], "duas": ["DUAS (Strasbourg)", "https://mathinfo.unistra.fr"], "dauact": ["Master actuariat Dauphine", "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications/m2-actuariat"], "ensae": ["ENSAE Paris", "https://www.ensae.fr"], "essecact": ["Filière actuariat ESSEC × ISUP", "https://isup-risk-actuarial.essec.edu"], "ceas": ["Concours BECEAS", "https://www.ceas.fr"], "x": ["École polytechnique", "https://www.polytechnique.edu"], "mines": ["Mines Paris – PSL", "https://www.minesparis.psl.eu"], "tp": ["Télécom Paris", "https://www.telecom-paris.fr"], "tsp": ["Télécom SudParis", "https://www.telecom-sudparis.eu"], "cs": ["CentraleSupélec", "https://www.centralesupelec.fr"], "ensta": ["ENSTA", "https://www.ensta.fr"], "ponts": ["École des Ponts", "https://www.ecoledesponts.fr"], "ensu": ["ENS – PSL (Ulm)", "https://www.ens.psl.eu"], "enss": ["ENS Paris-Saclay", "https://ens-paris-saclay.fr"], "ensl": ["ENS de Lyon", "https://www.ens-lyon.fr"], "hec": ["HEC Paris", "https://www.hec.edu"], "essec": ["ESSEC", "https://www.essec.edu"], "escp": ["ESCP", "https://escp.eu"], "edhec": ["EDHEC", "https://www.edhec.edu"], "em": ["emlyon business school", "https://em-lyon.com"], "esilv": ["ESILV", "https://www.esilv.fr"], "insa": ["Groupe INSA", "https://www.groupe-insa.fr"], "llg": ["Lycée Louis-le-Grand", "https://www.louis-le-grand.org"], "h4": ["Lycée Henri-IV", "https://lycee-henri4.com"], "stan": ["Collège Stanislas", "https://www.stanislas.fr"], "hoche": ["Lycée Hoche (Versailles)", "https://www.lycee-hoche.org"], "ipesup": ["Ipesup", "https://www.ipesup.fr"], "psup": ["Toutes les formations sur Parcoursup", "https://www.parcoursup.gouv.fr"], "iut": ["IUT de Paris – Rives de Seine", "https://iutparis-seine.u-paris.fr"], "onisep": ["Tous les BUT sur l’Onisep", "https://www.onisep.fr"], "elk": ["Probabilités et Finance « El Karoui »", "https://sciences.sorbonne-universite.fr/formation-sciences/offre-de-formation/masters/master-maths-applications/m2-proba-fi"], "m2mo": ["M2MO (Université Paris Cité)", "https://u-paris.fr"], "masef": ["MASEF (Dauphine)", "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications/m2-mathematiques-assurance-economie-et-finance"], "mfd": ["MFD (Université Gustave Eiffel / Ponts)", "https://www.univ-gustave-eiffel.fr"], "mva": ["MVA (ENS Paris-Saclay)", "https://www.universite-paris-saclay.fr/formation/master/mathematiques-et-applications/m2-mathematiques-vision-apprentissage"], "ms2a": ["MS2A (Sorbonne Université)", "https://sciences.sorbonne-universite.fr/formation-sciences/offre-de-formation/masters/master-mathematiques-et-applications-offre-2025-3"], "m2a": ["M2A (Sorbonne Université)", "https://m2a.lip6.fr"], "iasd": ["IASD (PSL – Dauphine)", "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications/m2-intelligence-artificielle-systemes-donnees"], "ipds": ["Data Science (IP Paris)", "https://www.ip-paris.fr"], "vcai": ["Visual & Creative AI (Polytechnique)", "https://programmes.polytechnique.edu/en/master/all-msct-programs/artificial-intelligence-advanced-visual-computing-master"], "theses": ["theses.fr (sujets de thèse)", "https://theses.fr"], "inria": ["Inria", "https://www.inria.fr"], "ens_ens": ["Devenir enseignant", "https://www.devenirenseignant.gouv.fr"]};
+const SCH_U={"su": ["Sorbonne Université", "https://sciences.sorbonne-universite.fr"], "ups": ["Université Paris-Saclay", "https://www.universite-paris-saclay.fr"], "upc": ["Université Paris Cité", "https://u-paris.fr"], "dau": ["Université Paris-Dauphine – PSL", "https://dauphine.psl.eu"], "p1": ["Université Paris 1 Panthéon-Sorbonne", "https://www.pantheonsorbonne.fr"], "nan": ["Université Paris Nanterre", "https://www.parisnanterre.fr"], "isup": ["ISUP (Sorbonne Université)", "https://sciences.sorbonne-universite.fr/faculte/ufr-instituts-observatoires-ecoles/institut-de-statistique-de-sorbonne-universite-isup"], "isupm": ["Master actuariat ISUP", "https://sciences.sorbonne-universite.fr/formation-sciences/offre-de-formation/masters/master-actuariat"], "isfa": ["ISFA (Lyon)", "https://isfa.univ-lyon1.fr"], "euria": ["EURIA (Brest)", "https://www.univ-brest.fr/euria/fr/page/presentation"], "duas": ["DUAS (Strasbourg)", "https://mathinfo.unistra.fr"], "dauact": ["Master actuariat Dauphine", "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications/m2-actuariat"], "ensae": ["ENSAE Paris", "https://www.ensae.fr"], "essecact": ["Filière actuariat ESSEC × ISUP", "https://isup-risk-actuarial.essec.edu"], "ceas": ["Concours BECEAS", "https://www.ceas.fr"], "x": ["École polytechnique", "https://www.polytechnique.edu"], "mines": ["Mines Paris – PSL", "https://www.minesparis.psl.eu"], "tp": ["Télécom Paris", "https://www.telecom-paris.fr"], "tsp": ["Télécom SudParis", "https://www.telecom-sudparis.eu"], "cs": ["CentraleSupélec", "https://www.centralesupelec.fr"], "ensta": ["ENSTA", "https://www.ensta.fr"], "ponts": ["École des Ponts", "https://www.ecoledesponts.fr"], "ensu": ["ENS – PSL (Ulm)", "https://www.ens.psl.eu"], "enss": ["ENS Paris-Saclay", "https://ens-paris-saclay.fr"], "ensl": ["ENS de Lyon", "https://www.ens-lyon.fr"], "hec": ["HEC Paris", "https://www.hec.edu"], "essec": ["ESSEC", "https://www.essec.edu"], "escp": ["ESCP", "https://escp.eu"], "edhec": ["EDHEC", "https://www.edhec.edu"], "em": ["emlyon business school", "https://em-lyon.com"], "esilv": ["ESILV", "https://www.esilv.fr"], "insa": ["Groupe INSA", "https://www.groupe-insa.fr"], "llg": ["Lycée Louis-le-Grand", "https://louislegrand.fr"], "h4": ["Lycée Henri-IV", "https://lycee-henri4.com"], "stan": ["Collège Stanislas", "https://www.stanislas.fr"], "hoche": ["Lycée Hoche (Versailles)", "https://lyc-hoche-versailles.ac-versailles.fr"], "ipesup": ["Ipesup", "https://www.ipesup.fr"], "psup": ["Toutes les formations sur Parcoursup", "https://www.parcoursup.gouv.fr"], "iut": ["IUT de Paris – Rives de Seine", "https://iutparis-seine.u-paris.fr"], "onisep": ["Tous les BUT sur l’Onisep", "https://www.onisep.fr"], "elk": ["Probabilités et Finance « El Karoui »", "https://sciences.sorbonne-universite.fr/formation-sciences/offre-de-formation/masters/master-maths-applications/m2-proba-fi"], "m2mo": ["M2MO (Université Paris Cité)", "https://u-paris.fr"], "masef": ["MASEF (Dauphine)", "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications/m2-mathematiques-assurance-economie-et-finance"], "mfd": ["MFD (Université Gustave Eiffel / Ponts)", "https://www.univ-gustave-eiffel.fr"], "mva": ["MVA (ENS Paris-Saclay)", "https://www.universite-paris-saclay.fr/formation/master/mathematiques-et-applications/m2-mathematiques-vision-apprentissage"], "ms2a": ["MS2A (Sorbonne Université)", "https://sciences.sorbonne-universite.fr/formation-sciences/offre-de-formation/masters/master-mathematiques-et-applications-offre-2025-3"], "m2a": ["M2A (Sorbonne Université)", "https://fc.sorbonne-universite.fr/nos-offres/master-2-mathematiques-et-applications-parcours-apprentissage-et-algorithmes/"], "iasd": ["IASD (PSL – Dauphine)", "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications/m2-intelligence-artificielle-systemes-donnees"], "ipds": ["Data Science (IP Paris)", "https://www.ip-paris.fr"], "vcai": ["Visual & Creative AI (Polytechnique)", "https://programmes.polytechnique.edu/en/master/all-msct-programs/artificial-intelligence-advanced-visual-computing-master"], "theses": ["theses.fr (sujets de thèse)", "https://theses.fr"], "inria": ["Inria", "https://www.inria.fr"], "ens_ens": ["Devenir enseignant", "https://www.devenirenseignant.gouv.fr"]};
 const SCHOOLS={"mpsi": ["llg", "h4", "stan", "hoche", "psup"], "ecg": ["hoche", "h4", "stan", "ipesup", "psup"], "lmaths": ["su", "ups", "upc", "dau"], "dlic": ["su", "ups", "upc", "p1"], "miashs": ["p1", "upc", "nan"], "but": ["iut", "onisep"], "ingepb": ["esilv", "insa"], "dlic3": ["su", "ups", "upc", "p1"], "l3maths": ["su", "ups", "upc", "dau"], "l3act": ["isup", "isfa", "euria", "duas", "ceas"], "inge": ["x", "ensae", "mines", "tp", "cs", "ensta", "ponts", "tsp"], "ens": ["ensu", "enss", "ensl"], "commerce": ["hec", "essec", "escp", "edhec", "em"], "m1maths": ["su", "ups", "upc", "dau"], "m1act": ["isupm", "isfa", "euria", "duas", "dauact", "ensae", "essecact"], "m1data": ["ups", "upc", "su", "dau"], "m2act": ["isupm", "isfa", "euria", "duas", "dauact", "ensae"], "mfin": ["elk", "m2mo", "masef", "mfd"], "mia": ["mva", "ms2a", "m2a", "iasd", "ipds", "vcai"], "spe_inge": ["x", "ensae", "tp", "cs", "mines", "esilv"], "spe_co": ["hec", "essec", "escp", "edhec", "em"], "phd": ["theses", "inria"]};
 const FINJ=['quant_res','quant_trader','quant_ana','quant_dev','quant_risk','struct','trader','sales','gerant'];
 const OUT={
@@ -199,15 +225,15 @@ const OUT={
  ecg:['commerce','ens'],
  lmaths:['l3maths','l3act','ens'],
  dlic:['dlic3','l3maths','l3act','ens'],
- dlic3:['inge','commerce','m1maths','m1act','m1data'],
+ dlic3:['inge','ens','commerce','m1maths','m1act','m1data'],
  miashs:['l3maths','l3act'],
- but:['inge','m1data','data_analyst','dataeng'],
+ but:['inge','m1data','data_analyst','ds','dataeng'],
  ingepb:['spe_inge','m1act','mfin','mia'],
- l3maths:['m1maths','m1act','m1data','inge','commerce'],
+ l3maths:['m1maths','m1act','m1data','inge','ens','commerce'],
  l3act:['m1act','m1maths','m1data'],
  inge:['spe_inge','m1act','mfin','mia'],
- ens:['mfin','mia'],
- commerce:['spe_co','mfin'],
+ ens:['mfin','mia','phd'],
+ commerce:['spe_co','mfin','m1act'],
  m1maths:['mfin','mia'],
  m1act:['m2act','mfin'],
  m1data:['mia'],
@@ -215,7 +241,7 @@ const OUT={
  mfin:['act_fin',...FINJ,'phd'],
  mia:['data_analyst','ds','dataeng','ai_eng','ml_eng','quant_res','phd'],
  spe_inge:[...ACT,...FINJ,'data_analyst','ds','dataeng','ai_eng','ml_eng','phd'],
- spe_co:['trader','sales','gerant'],
+ spe_co:['trader','sales','gerant','struct'],
  phd:Object.keys(JOBS)
 };
 const EDGES=[];Object.entries(OUT).forEach(([a,l])=>l.forEach(b=>EDGES.push([a,b])));
@@ -253,8 +279,9 @@ function renderMap(){
  const COLS=[{t:'Au lycée'},{t:'Bac+1 à +2'},{t:'Bac+3'},{t:'Bac+4'},{t:'Bac+5'},{t:'Au-delà'},{t:'Métiers'}];
  const mk=n=>{const b=el('button','node c'+n.c+(n.dom?' dom-'+n.dom:''),`<span class="dot"></span><span>${n.t}</span>${n.c===0?'':`<span class="eye" role="button" title="Voir la fiche" aria-label="Voir la fiche"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></span>`}`);b.dataset.id=n.id;
    b.addEventListener('mouseenter',()=>{if(mode==='explore'&&!locked)highlight([n.id])});b.addEventListener('mouseleave',()=>{if(mode==='explore'&&!locked)highlight(null)});b.addEventListener('click',e=>{if(e.target.closest('.eye')){openDetail(n.id);return}select(n.id)});return b};
+ const ORDER={1:['mpsi','ecg','dlic','lmaths','miashs','but','ingepb'],2:['inge','ens','commerce','dlic3','l3maths','l3act'],3:['m1maths','m1data','m1act'],4:['mfin','mia','spe_inge','spe_co','m2act']};
  COLS.forEach((c,i)=>{const col=el('div','map-col'+(i===6?' jobs-col':''),`<div class="col-head"><span class="mono">0${i+1}</span><b>${c.t}</b></div>`);
-  if(i<6){NODES.filter(n=>n.c===i).forEach(n=>col.appendChild(mk(n)));if(i===0)col.appendChild(el('p','col-note','L’essentiel : un parcours au lycée avec une forte composante mathématique et scientifique. Le choix exact des autres spécialités compte moins.'))}
+  if(i<6){NODES.filter(n=>n.c===i).sort((a,b)=>((ORDER[i]||[]).indexOf(a.id)+99)%99-((ORDER[i]||[]).indexOf(b.id)+99)%99).forEach(n=>col.appendChild(mk(n)));if(i===0)col.appendChild(el('p','col-note','L’essentiel : un parcours au lycée avec une forte composante mathématique et scientifique. Le choix exact des autres spécialités compte moins.'))}
   else Object.entries(FAM).forEach(([f,F])=>{const h=el('button','fam-head',`<i></i><span>${F.l}</span><b>${famJobs(f).length}</b><span class="chev">›</span>`);h.dataset.f=f;h.style.setProperty('--fc',F.c);h.title='Afficher / masquer les métiers';h.onclick=()=>toggleFam(f);col.appendChild(h);famJobs(f).forEach(id=>col.appendChild(mk(N[id])))});
   inner.appendChild(col)});
 }
@@ -269,9 +296,14 @@ const tgtEl=id=>{const e=nodeEl(id);return e.classList.contains('folded')?$(`.fa
 function drawEdges(){
  const svg=$('#mapSvg'),inner=$('#mapInner');if(!svg||!inner)return;const box=inner.getBoundingClientRect();svg.setAttribute('width',box.width);svg.setAttribute('height',box.height);
  svg.innerHTML='';if(getComputedStyle(svg).display==='none'){refresh();return}const NS='http://www.w3.org/2000/svg';
- EDGES.forEach(([a,b])=>{if(nodeEl(a).classList.contains('gone')||nodeEl(b).classList.contains('gone'))return;const ra=nodeEl(a).getBoundingClientRect(),rb=tgtEl(b).getBoundingClientRect();
-  const x1=ra.right-box.left,y1=ra.top+ra.height/2-box.top,x2=rb.left-box.left,y2=rb.top+rb.height/2-box.top,dx=(x2-x1)*.5;
-  const same=Math.abs(ra.left-rb.left)<4,xr=rb.right-box.left;const p=document.createElementNS(NS,'path');p.setAttribute('d',same?`M${x1},${y1} C${x1+28},${y1} ${xr+28},${y2} ${xr},${y2}`:`M${x1},${y1} C${x1+dx},${y1} ${x2-dx},${y2} ${x2},${y2}`);p.setAttribute('class','edge');p.dataset.a=a;p.dataset.b=b;svg.appendChild(p)});
+ const vis=EDGES.filter(([a,b])=>!nodeEl(a).classList.contains('gone')&&!nodeEl(b).classList.contains('gone'));
+ const outIdx={},inIdx={},outTot={},inTot={};
+ vis.forEach(([a,b])=>{outTot[a]=(outTot[a]||0)+1;inTot[b]=(inTot[b]||0)+1});
+ const spread=(idx,tot,h)=>tot<2?0:Math.max(-h/2+5,Math.min(h/2-5,(idx-(tot-1)/2)*Math.min(7,(h-10)/Math.max(1,tot-1))));
+ vis.forEach(([a,b])=>{const ra=nodeEl(a).getBoundingClientRect(),rb=tgtEl(b).getBoundingClientRect();
+  const oi=outIdx[a]=(outIdx[a]||0),ii=inIdx[b]=(inIdx[b]||0);outIdx[a]++;inIdx[b]++;
+  const x1=ra.right-box.left,y1=ra.top+ra.height/2-box.top+spread(oi,outTot[a],ra.height),x2=rb.left-box.left,y2=rb.top+rb.height/2-box.top+spread(ii,inTot[b],rb.height),dx=Math.max(42,(x2-x1)*.45);
+  const same=Math.abs(ra.left-rb.left)<4,xr=rb.right-box.left;const p=document.createElementNS(NS,'path');p.setAttribute('d',same?`M${x1},${y1} C${x1+34},${y1} ${xr+34},${y2} ${xr},${y2}`:`M${x1},${y1} C${x1+dx},${y1} ${x2-dx},${y2} ${x2},${y2}`);p.setAttribute('class','edge');p.dataset.a=a;p.dataset.b=b;p.style.setProperty('--ec',ncol(b));svg.appendChild(p)});
  refresh();
 }
 const cur=()=>!locked?null:locked.startsWith('fam:')?famJobs(locked.slice(4)):[locked];
@@ -424,13 +456,16 @@ function renderJobs(){
  const g=$('#jobs');
  Object.entries(FAM).forEach(([fk,F])=>{
   const h=el('h3','job-group',F.l);h.dataset.fam=fk;h.style.setProperty('--jc',F.c);g.appendChild(h);
-  famJobs(fk).forEach(id=>{const j=JOBS[id];const c=el('button','job',`<span class="tag">${F.l}</span><h3>${j.t}</h3><p>${j.role}</p><span class="sal">${j.sal}</span><span class="more">Voir la fiche →</span>`);c.style.setProperty('--jc',F.c);c.dataset.fam=fk;c.onclick=()=>openJob(id);g.appendChild(c)});
+  famJobs(fk).forEach(id=>{const j=JOBS[id];const c=el('button','job',`<span class="tag">${F.l}</span><h3>${j.t}</h3><p>${HOOKS[id]||j.role}</p><span class="sal">${j.sal}</span><span class="more">Voir la fiche →</span>`);c.style.setProperty('--jc',F.c);c.dataset.fam=fk;c.onclick=()=>openJob(id);g.appendChild(c)});
  });
 }
 function openJob(id){
  const j=JOBS[id],F=FAM[j.fam];
  const box=$('#mbox');box.classList.remove('wide','study');$('#modal').classList.remove('light');box.style.setProperty('--jc',F.c);
+ const paths=(IN[id]||[]).filter(x=>!N[x].job);
+ const near=famJobs(j.fam).filter(x=>x!==id);
  box.innerHTML=`<button class="x" aria-label="Fermer">✕</button><span class="fiche-dom" style="color:${F.c}">${F.l}</span><h3>${j.t}</h3>
+ ${HOOKS[id]?`<p class="job-hook">${HOOKS[id]}</p>`:''}
  <div class="mgrid">
   <div class="full"><h4>Le rôle</h4><p>${j.role}</p></div>
   <div class="full"><h4>Au quotidien</h4><p>${j.day}</p></div>
@@ -439,11 +474,15 @@ function openJob(id){
   <div><h4>Exemples d’employeurs</h4><p>${j.co}</p></div>
   <div><h4>Compétences clés</h4><p>${j.skills}</p></div>
   ${j.apps?`<div class="full"><h4>Applications de la recherche en IA</h4><div class="apps">${j.apps.map(([a,b])=>`<div class="app"><b>${a}</b><span>${b}</span></div>`).join('')}</div></div>`:''}
+  <div class="full"><h4>Comment on y arrive</h4><p>Les étapes juste avant ce métier, sur la carte :</p><div class="fx-chips" style="margin-top:8px">${paths.map(x=>`<button class="fx-chip" data-path="${x}" style="--mc:${ncol(x)}">${N[x].t}</button>`).join('')}</div></div>
+  <div class="full"><h4>Métiers proches en ${F.l}</h4><div class="fx-chips">${near.map(x=>`<button class="fx-chip" data-near="${x}" style="--mc:${F.c}">${JOBS[x].t}</button>`).join('')}</div></div>
  </div>
- <div class="mactions"><button class="btn primary" id="mPath">Voir les chemins sur la carte →</button></div>`;
+ <div class="mactions"><button class="btn primary" id="mPath">Voir les chemins sur la carte →</button><a class="btn" href="parcours.html">Voir des parcours réels</a></div>`;
  $('#modal').classList.add('open');document.body.style.overflow='hidden';
  box.querySelector('.x').onclick=closeModal;box.scrollTop=0;
  $('#mPath').onclick=()=>{if($('#carte')){closeModal();setMode('explore');$('#carte').scrollIntoView();setTimeout(()=>select(id,true),400)}else location.href='carte.html?sel='+encodeURIComponent(id)};
+ box.querySelectorAll('[data-near]').forEach(b=>b.onclick=()=>openJob(b.dataset.near));
+ box.querySelectorAll('[data-path]').forEach(b=>b.onclick=()=>{if($('#carte')){openDetail(b.dataset.path)}else location.href='carte.html?sel='+encodeURIComponent(b.dataset.path)});
 }
 function closeModal(){if(!$('#mbox')||!$('#modal'))return;$('#mbox').classList.remove('wide','study');$('#modal').classList.remove('open','light');document.body.style.overflow=''}
 if($('#modal'))$('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
