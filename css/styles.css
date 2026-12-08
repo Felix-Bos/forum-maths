@@ -259,8 +259,8 @@ canvas.plot{width:100%;height:150px;display:block}
 #qr img,#qr canvas{display:block}
 .share .url{font-family:var(--f-mono);color:var(--lime);word-break:break-all;margin:12px 0 20px}
 @media(max-width:700px){.share{grid-template-columns:1fr;padding:28px;justify-items:center;text-align:center}}
-footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-size:.9rem}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+footer{border-top:1px solid var(--line);padding:16px 0;color:var(--muted);font-size:.82rem}
+footer .wrap{display:flex;justify-content:center;text-align:center}
 
 
 .chiprow{display:flex;flex-wrap:wrap;gap:8px}
