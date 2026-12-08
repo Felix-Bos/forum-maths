@@ -32,8 +32,12 @@ em{font-style:italic}
 #progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--violet),var(--lime));z-index:100}
 nav{position:sticky;top:0;z-index:50;background:var(--navbg);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:22px;height:58px}
-nav .logo{font-family:var(--f-display);font-size:1.25rem;white-space:nowrap;text-decoration:none}
-nav .logo b{color:var(--lime);font-weight:700}
+nav .logo{display:flex;align-items:center;gap:10px;white-space:nowrap;text-decoration:none}
+nav .logo-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--violet),var(--lime));color:#0a0b14;font-family:var(--f-display);font-size:1.15rem;font-weight:700;line-height:1;box-shadow:0 4px 14px rgba(139,108,255,.35);transition:transform .25s}
+nav .logo:hover .logo-mark{transform:rotate(-6deg) scale(1.06)}
+nav .logo-txt{display:flex;flex-direction:column;line-height:1.02;font-family:var(--f-display)}
+nav .logo-txt b{font-size:1.12rem;font-weight:700;letter-spacing:-.01em}
+nav .logo-txt i{font-size:.82rem;font-style:italic;font-weight:500;color:var(--lime);letter-spacing:.02em}
 nav .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
 nav .links::-webkit-scrollbar{display:none}
 nav .links a{text-decoration:none;font-size:.9rem;color:var(--muted);padding:6px 12px;border-radius:99px;white-space:nowrap;transition:.2s}
@@ -403,7 +407,7 @@ footer .wrap{display:flex;justify-content:center;text-align:center}
   .lead{margin:22px 0 28px}
   .btn{padding:12px 18px}
   nav .wrap{gap:12px}
-  nav .logo{font-size:1.05rem}
+  nav .logo-mark{width:30px;height:30px;font-size:1rem}nav .logo-txt b{font-size:1rem}nav .logo-txt i{font-size:.74rem}
   nav .links a{padding:5px 9px;font-size:.85rem}
   .idea{padding:22px}.idea .big{font-size:3rem}
   .map-tools .lbl{width:100%}
