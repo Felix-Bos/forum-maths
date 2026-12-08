@@ -272,7 +272,7 @@ const OUT={
  mfin:['act_fin',...FINJ,'ds','phd'],
  mia:['data_analyst','ds','dataeng','ai_eng','ml_eng','quant_res','phd'],
  spe_inge:[...ACT,...FINJ,'data_analyst','ds','dataeng','ai_eng','ml_eng','phd'],
- spe_co:['trader','sales','gerant','struct','quant_risk','data_analyst'],
+ spe_co:['trader','sales','gerant','data_analyst'],
  phd:Object.keys(JOBS)
 };
 const EDGES=[];Object.entries(OUT).forEach(([a,l])=>l.forEach(b=>EDGES.push([a,b])));
