@@ -103,7 +103,7 @@ const JOBS={
  gerant:{ex:[["Choisir où va l’épargne", "Un fonds investit l’épargne de milliers de personnes, dans le cadre fixé par son prospectus. Faut-il renforcer l’IA, l’énergie, la santé ? Le gérant analyse les entreprises et décide, en respectant les limites de risque du fonds."], ["La transition énergétique", "Certains fonds ne financent que des entreprises qui réduisent leurs émissions. Le gérant doit trouver celles qui sont à la fois rentables et utiles."], ["La gestion quantitative", "Chez CFM, des modèles mathématiques systématiques guident les décisions d’investissement, plutôt que l’intuition d’une personne. Un pont direct entre les maths et l’investissement."]],t:'Gérant·e de portefeuille / asset manager',fam:'fin',
   role:'Asset manager : investit l’argent de clients (épargnants via des fonds, caisses de retraite, assureurs) dans le cadre d’un mandat ou du prospectus d’un fonds. Il cherche la performance en respectant des contraintes précises : niveau de risque, horizon, règles d’investissement et réglementation.',
   day:'Analyser des entreprises et l’économie, ajuster la répartition du portefeuille, expliquer ses choix aux clients.',
-  sal:'48 à 55 k€ au début (souvent comme analyste) + bonus',
+  sal:'40 à 50 k€ au début (souvent comme analyste) + bonus',
   co:'Amundi, BNP Paribas Asset Management, AXA IM, Natixis IM, Carmignac, CFM',
   skills:'Analyse financière, statistiques, économie, conviction'},
 
