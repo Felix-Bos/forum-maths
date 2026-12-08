@@ -283,7 +283,7 @@ const N=Object.fromEntries(NODES.map(n=>[n.id,n]));
 const famJobs=f=>Object.keys(JOBS).filter(k=>JOBS[k].fam===f);
 
 /* ================= HERO ================= */
-const phrases=['chercher à gagner sur les marchés financiers.','prédire la prochaine pandémie.','aider à soigner une maladie avec l’IA.','prédire la forme d’une protéine.','anticiper une tempête avant qu’elle frappe.','apprendre à une IA à battre un champion du monde.'];
+const phrases=['battre les marchés financiers et se faire un max de thunes.','prédire la prochaine pandémie.','détecter un cancer avant les médecins.','prédire la forme d’une protéine.','anticiper une tempête avant qu’elle frappe.','apprendre à une IA à battre un champion du monde.'];
 (function typed(){const t=$('#typed');if(!t)return;let i=0,j=0,del=false;function tick(){const p=phrases[i];t.textContent=p.slice(0,j);if(!del&&j<p.length){j++;setTimeout(tick,55)}else if(!del){del=true;setTimeout(tick,1600)}else if(j>0){j--;setTimeout(tick,25)}else{del=false;i=(i+1)%phrases.length;setTimeout(tick,300)}}tick()})();
 
 const cvc=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
