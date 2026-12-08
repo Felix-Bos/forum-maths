@@ -575,7 +575,7 @@ const PARCOURS=[
    ['stage','Stages','Addactis (actuariat financier), puis Nexialog Consulting (modélisation ALM)'],
    ['master','M2 actuariat en alternance','ISUP · major de promo, mémoire sur le risque climatique'],
    ['master','M2 maths & IA (MS2A)','Sorbonne Université, en parallèle'],
-   ['job','Consultant en modélisation des risques','PwC Advisory'],
+   ['job','Actuarial Consulting Associate — Financial Risk Modeling','PwC'],
    ['job','Insurance Graduate Program','Alan · à partir de janvier 2027']
   ],
   note:'Pas de prépa : la fac, une école d’actuariat, l’alternance, puis l’IA en parallèle. La preuve que la fac mène aussi très loin.'},
@@ -586,8 +586,8 @@ const PARCOURS=[
    ['master','Master Quantitative Economics','Université Paris Dauphine-PSL'],
    ['master','Master of Science, data et corporate finance','École polytechnique'],
    ['stage','Stage en astrophysique',''],
-   ['stage','Stage en finance quantitative / actuariat',''],
-   ['these','Thèse en physique quantique','Appliquée à la cryptographie']
+   ['stage','Finance quantitative / actuariat','Nexialog Consulting'],
+   ['these','Thèse en physique quantique chez IBM','Appliquée à la cryptographie']
   ],
   note:'Parti d’un bac éco, il fait aujourd’hui une thèse en physique quantique : la preuve qu’avec des maths, on peut bifurquer à chaque étape.'}
 ];
