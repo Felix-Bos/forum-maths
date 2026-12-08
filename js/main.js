@@ -585,15 +585,15 @@ const PARCOURS=[
    ['licence','Licence d’économie','Clermont-Ferrand'],
    ['master','Master Quantitative Economics','Université Paris Dauphine-PSL'],
    ['master','Master of Science, data et corporate finance','École polytechnique'],
-   ['stage','Stage en astrophysique',''],
-   ['stage','Finance quantitative / actuariat','Nexialog Consulting'],
+   ['stage','Stage en astrophysique','Observatoire de Paris-PSL'],
+   ['stage','Finance quantitative / actuariat','Allianz, puis Nexialog Consulting'],
    ['these','Thèse en physique quantique chez IBM','Appliquée à la cryptographie']
   ],
   note:'Parti d’un bac éco, il fait aujourd’hui une thèse en physique quantique : la preuve qu’avec des maths, on peut bifurquer à chaque étape.'},
  {name:'Sam G.',hook:'De Polytechnique à l’assurance chez Alan',
   steps:[
    ['master','École Polytechnique',''],
-   ['stage','Chercheur stagiaire','MIT'],
+   ['stage','Chercheur stagiaire','MIT Sports Lab'],
    ['master','Mines Paris – PSL','École d’application, après Polytechnique'],
    ['stage','Stage de fin d’études','Alan · CEO Founder Associate'],
    ['job','Insurance Graduate Program','Alan · équipe Insurance']
@@ -601,18 +601,40 @@ const PARCOURS=[
   note:'Un parcours d’ingénieur très généraliste, de la recherche au MIT jusqu’à l’assurance chez Alan.'},
  {name:'Julie M.',hook:'De Polytechnique et Columbia à Alan',
   steps:[
-   ['master','École Polytechnique (X)',''],
-   ['master','Columbia Engineering',''],
+   ['master','MS in Data Science','École Polytechnique & Columbia Engineering'],
+   ['stage','Projet data science','Columbia · Northeast Big Data Innovation Hub'],
    ['job','Alan','']
   ],
   note:'Un parcours international, entre la France et les États-Unis, qui mène chez Alan.'},
  {name:'Hugo de L.',hook:'Des Mines à Alan, en Insurance Products',
   steps:[
-   ['master','MINES ParisTech',''],
-   ['master','Stanford',''],
-   ['job','Alan','Insurance Products']
+   ['master','MINES ParisTech','Diplôme d’ingénieur, 2020-2024'],
+   ['stage','Research Associate','Stanford University · Aerospace Engineering'],
+   ['stage','VC Analyst','La Maison Partners'],
+   ['stage','Associate','Simon-Kucher & Partners, Paris'],
+   ['stage','CEO Founder Associate','Alan · lancement d’Alan Canada'],
+   ['job','Insurance Products','Alan']
   ],
-  note:'Un parcours d’ingénieur des Mines, passé par Stanford, qui mène à l’assurance chez Alan.'}
+  note:'Un parcours d’ingénieur des Mines, passé par Stanford, le capital-risque et le conseil, qui mène à l’assurance chez Alan.'},
+ {name:'Adil C.',hook:'De la prépa ECS à responsable de l’actuariat chez Alan',
+  steps:[
+   ['lycee','Prépa ECS','Lycée Albert Schweitzer, Le Raincy'],
+   ['master','Double diplôme HEC Paris & ENSAE Paris','Promotion 2019 · spécialisation actuariat à l’ENSAE'],
+   ['stage','Stages','+Simple, Swiss Life France, Balance Re à Londres'],
+   ['stage','Alternance, puis premier poste','AXA France'],
+   ['job','Responsable de l’actuariat','Alan · équipe Insurance Products']
+  ],
+  note:'Le double diplôme HEC-ENSAE : commerce et maths appliquées, jusqu’à diriger l’actuariat chez Alan.'},
+ {name:'Amélie R.',hook:'De la biologie à Polytechnique, puis Alan',
+  steps:[
+   ['lycee','CPGE BCPST','Lycée Marcelin Berthelot'],
+   ['master','École Polytechnique','Diplôme d’ingénieur, biologie, 2021-2025'],
+   ['master','AgroParisTech','Double diplôme, Biotechnology'],
+   ['stage','Stage','Symrise'],
+   ['stage','Collège de France',''],
+   ['job','Insurance Graduate Program','Alan']
+  ],
+  note:'Partie de la biologie en prépa BCPST, passée par Polytechnique et AgroParisTech, jusqu’à l’assurance chez Alan.'}
 ];
 function renderParcours(){
  if(!$('#pcards'))return;
