@@ -377,6 +377,31 @@ function selectFam(f){
  filter=f;locked='fam:'+f;applyFilter();highlight(cur());showPanel(locked);syncChips();
 }
 function chipList(ids){return ids&&ids.length?`<div class="chips">${ids.map(i=>`<button class="chip" data-sel="${i}">${N[i].t}</button>`).join('')}</div>`:'<span class="empty">C’est le point de départ !</span>'}
+const ORIENT={
+ mpsi:['Maths','maths et physique à fond, informatique'],ecg:['Maths + éco','maths approfondies, économie, géopolitique'],
+ lmaths:['Maths','analyse, algèbre, probabilités'],dlic:['Maths + autre discipline','maths et la seconde discipline (info, éco, physique…)'],
+ miashs:['Maths + info + sciences humaines','maths, informatique, économie ou psychologie'],but:['Info + stats','statistique, informatique, bases de données'],
+ ingepb:['Maths + info','maths, informatique, sciences de l’ingénieur'],dlic3:['Maths + autre discipline','maths avancées et la seconde discipline'],
+ l3maths:['Maths','probabilités, statistique, analyse numérique, optimisation'],l3act:['Maths + finance','probabilités, statistique, économie, finance'],
+ inge:['Maths + info','selon la majeure : maths appliquées, informatique, data'],ens:['Maths','maths très théoriques, probabilités, informatique'],
+ commerce:['Finance + management','finance, économie, management, maths'],m1maths:['Maths','probabilités, statistique, optimisation, analyse numérique'],
+ m1act:['Maths + finance','probabilités, statistique, finance, droit de l’assurance'],m1data:['Maths + info','statistique, machine learning, Python, bases de données'],
+ m2act:['Maths + finance','mathématiques de l’assurance, finance, réglementation'],mfin:['Maths + finance','calcul stochastique, probabilités, statistiques, EDP, finance de marché'],
+ mia:['Maths + info','Python pour la data science, statistique paramétrique et non paramétrique, optimisation, machine learning'],
+ spe_inge:['Selon le métier visé','finance : maths et finance · data/IA : informatique et machine learning · actuariat : probabilités et finance'],
+ spe_co:['Finance','finance de marché, gestion d’actifs, économie'],phd:['Maths + recherche','le sujet de thèse, probabilités, statistique ou informatique selon le labo'],
+ act_nonvie:['Maths + finance','probabilités, statistique, modélisation des risques'],act_vie:['Maths + finance','probabilités, mathématiques financières, démographie'],
+ act_sante:['Maths + data','statistique, données de santé, tarification'],act_reass:['Maths + finance','probabilités, risques extrêmes, finance'],
+ act_conseil:['Maths + finance','probabilités, statistique, réglementation'],act_fin:['Maths + finance','mathématiques financières, scénarios économiques'],
+ quant_res:['Maths + info + finance','probabilités, statistique, machine learning, Python/C++'],quant_trader:['Maths + info + finance','probabilités, algorithmique, finance de marché'],
+ quant_ana:['Maths + finance','calcul stochastique, EDP, produits dérivés'],quant_dev:['Info + finance','programmation (C++, Python), algorithmique, finance'],
+ quant_risk:['Maths + finance','probabilités, statistique, mesures de risque'],struct:['Finance + maths','produits dérivés, options, calcul stochastique'],
+ trader:['Finance + maths','finance de marché, produits dérivés, probabilités'],sales:['Finance','finance de marché, produits financiers, relation client'],
+ gerant:['Finance + maths','analyse financière, économie, statistiques'],data_analyst:['Info + stats','SQL, Python, statistique descriptive, visualisation'],
+ ds:['Maths + info','statistique, machine learning, Python'],dataeng:['Info','programmation, bases de données, systèmes distribués, cloud'],
+ ai_eng:['Info + IA','programmation, modèles d’IA, API, déploiement'],ml_eng:['Info + maths','machine learning, programmation, optimisation, systèmes à grande échelle'],
+ ai_res:['Maths + info','optimisation, probabilités, deep learning, recherche']
+};
 const STAGE=['Au lycée','Bac+1 à +2','Bac+3','Bac+4','Bac+5','Après bac+5','Métier'];
 const STAGEC=['var(--c0)','var(--c1)','var(--c2)','var(--c3)','var(--cyan)','var(--pink)'];
 const ncol=id=>{const n=N[id];return n.job?FAM[JOBS[id].fam].c:STAGEC[n.c]};
@@ -391,10 +416,11 @@ function showPanel(id){
   const chip=i=>{const m=N[i];return m.c===0?`<span class="fx-chip static" style="--mc:${ncol(i)}">${m.t}</span>`:`<button class="fx-chip" data-sel="${i}" style="--mc:${ncol(i)}">${m.t}</button>`};
   const prev=IN[id]||[],next=OUT[id]||[];
   const grp=(t,ids)=>ids.length?`<div class="fx-grp"><span class="fx-lbl">${t}${grpLbl(ids)?` <em>${grpLbl(ids)}</em>`:''}</span><div class="fx-chips">${ids.map(chip).join('')}</div></div>`:'';
+  const grpNext=ids=>ids.length?`<div class="fx-grp"><span class="fx-lbl">Ensuite <em>matières à privilégier</em></span><div class="fx-next">${ids.map(i=>`<button class="fx-nx" data-sel="${i}" style="--mc:${ncol(i)}"><b>${N[i].t}</b>${ORIENT[i]?`<span class="ori"><em>${ORIENT[i][0]}</em> · ${ORIENT[i][1]}</span>`:''}</button>`).join('')}</div></div>`:'';
   p.classList.add('wide','study');p.style.setProperty('--mc',col);
   p.innerHTML=`<button class="x" aria-label="Fermer">✕</button>
   <header class="fx-head"><span class="fx-stage">${STAGE[n.c]}</span><h3>${n.t}</h3><p>${n.d}</p></header>
-  <div class="fx-flow">${grp('On y arrive après',prev)}${prev.length&&next.length?'<span class="fx-arrow">→</span>':''}${grp('Ensuite',next)}</div>
+  <div class="fx-flow">${grp('On y arrive après',prev)}${prev.length&&next.length?'<span class="fx-arrow">→</span>':''}${grpNext(next)}</div>
   ${SCHOOLS[id]?`<div class="fx-sch"><h4>Où étudier, et les passerelles pour y arriver</h4><div class="fx-sgrid">${SCHOOLS[id].map(k=>{const [nm,u]=SCH_U[k];return `<a class="fx-s" href="${u}" target="_blank" rel="noopener"><b>${nm}</b><small>${u.replace(/^https?:\/\/(www\.)?/,'').split('/')[0]} ↗</small></a>`}).join('')}</div></div>`:''}
   ${n.more?`<dl class="fx-dl">${n.more.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`:''}
   <div class="mactions"><button class="btn small" id="seeMap">Voir les chemins sur la carte</button></div>`;
