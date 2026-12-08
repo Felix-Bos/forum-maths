@@ -568,7 +568,7 @@ const KIND={lycee:['Lycée','var(--c0)'],licence:['Licence','var(--c1)'],master:
 const PARCOURS=[
  {name:'Félix Bos',hook:'De la fac à l’actuariat, avec l’IA en parallèle',
   steps:[
-   ['lycee','Bac général, spé maths','Ici, dans ce lycée'],
+   ['lycee','Bac général, spé maths','Lycée Eugène-Ionesco'],
    ['licence','Licence maths-info','Sorbonne Université · L1 science des données'],
    ['licence','L3 actuariat','ISUP (Sorbonne) · top 3 de la promo'],
    ['master','Deux M1 en parallèle','Actuariat à l’ISUP + maths / data science à la Sorbonne · major des deux'],
