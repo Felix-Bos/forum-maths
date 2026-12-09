@@ -8,15 +8,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&display=swap">
-<script src="js/theme-init.js?v=71"></script>
-<link rel="stylesheet" href="css/styles.css?v=71">
+<script src="js/theme-init.js?v=72"></script>
+<link rel="stylesheet" href="css/styles.css?v=72">
 </head>
 <body>
 <div id="progress"></div>
 <nav>
   <div class="wrap">
-    <a class="logo" href="index.html?v=71" aria-label="Parcours maths — accueil"><span class="logo-mark" aria-hidden="true">Σ</span><span class="logo-txt">Parcours <b>maths</b></span></a>
-    <div class="links"><a href="salaires.html?v=71">Salaires</a><a href="carte.html?v=71">Carte</a><a href="metiers.html?v=71">Métiers</a><a href="parcours.html?v=71">Parcours</a><a href="conseils.html?v=71">Conseils</a><a href="brainteasers.html?v=71">Teste-toi</a><a href="partager.html?v=71">Contact</a></div>
+    <a class="logo" href="index.html?v=72" aria-label="Parcours maths — accueil"><span class="logo-mark" aria-hidden="true">Σ</span><span class="logo-txt">Parcours <b>maths</b></span></a>
+    <div class="links"><a href="salaires.html?v=72">Salaires</a><a href="carte.html?v=72">Carte</a><a href="metiers.html?v=72">Métiers</a><a href="parcours.html?v=72">Parcours</a><a href="conseils.html?v=72">Conseils</a><a href="brainteasers.html?v=72">Teste-toi</a><a href="partager.html?v=72">Contact</a></div>
     <button id="theme" aria-label="Changer de thème" title="Mode clair / sombre">☀</button>
   </div>
 </nav>
@@ -28,6 +28,32 @@
       <h2>Concrètement, <em>on fait quoi</em> ?</h2>
       <p>Actuariat, finance de marché, data, IA : derrière ces noms, des gens qui chiffrent des tempêtes, prédisent des fraudes en une fraction de seconde ou entraînent des IA. Pour chaque métier, ce qu’on y fait vraiment, des exemples concrets, le salaire en début de carrière et comment on y arrive. Clique sur une carte pour ouvrir sa fiche.</p>
     </div>
+    <div class="linked reveal">
+      <div class="linked-head">
+        <span class="linked-tag">Attention</span>
+        <h3>Tous ces métiers sont <em>reliés</em></h3>
+        <p>Actuariat, finance de marché, data, IA : ce ne sont pas des mondes séparés. Les méthodes derrière sont les mêmes, les équipes se mélangent, et on passe souvent de l’un à l’autre au cours d’une carrière.</p>
+      </div>
+      <div class="linked-base">
+        <span class="linked-lbl">Le même socle pour tous</span>
+        <div class="base-grid">
+          <div><b>Probabilités</b><span>jusqu’au calcul stochastique : les maths du hasard qui évolue dans le temps</span></div>
+          <div><b>Statistique</b><span>tirer des conclusions fiables à partir des données</span></div>
+          <div><b>Python</b><span>le langage commun pour modéliser, simuler et automatiser</span></div>
+          <div><b>Machine learning et IA</b><span>les modèles qui apprennent à partir des données</span></div>
+        </div>
+      </div>
+      <span class="linked-lbl">Quelques passerelles</span>
+      <div class="bridges">
+        <div class="bridge"><span class="pair"><i style="--c:var(--coral)">Actuariat</i>⇄<i style="--c:var(--cyan)">Data</i></span><p>Formé à la statistique, un actuaire est aussi data scientist et data analyst : il construit des modèles sur des millions de contrats.</p></div>
+        <div class="bridge"><span class="pair"><i style="--c:var(--coral)">Actuariat</i>⇄<i style="--c:var(--amber)">Finance</i></span><p>L’actuaire financier gère les placements de l’assureur et travaille avec les asset managers : il a des connaissances poussées en finance de marché.</p></div>
+        <div class="bridge"><span class="pair"><i style="--c:var(--coral)">Actuariat</i>⇄<i style="--c:var(--lime)">IA</i></span><p>Un actuaire peut utiliser le machine learning pour fixer le prix des contrats. Il suit donc les derniers articles de recherche en IA, comme un AI researcher.</p></div>
+        <div class="bridge"><span class="pair"><i style="--c:var(--amber)">Finance</i>⇄<i style="--c:var(--lime)">IA</i></span><p>Le quant researcher se tient au courant des dernières avancées en machine learning et en IA : elles servent à calculer des prix ou à construire des stratégies d’investissement.</p></div>
+        <div class="bridge"><span class="pair"><i style="--c:var(--cyan)">Data</i><i style="--c:var(--lime)">IA</i>⇄<i style="--c:var(--coral)">Actuariat</i><i style="--c:var(--amber)">Finance</i></span><p>Data scientists et ML engineers travaillent aussi dans les équipes d’actuaires, dans les banques et les assurances, où ils se retrouvent sur des problèmes de quant.</p></div>
+        <div class="bridge"><span class="pair"><i style="--c:var(--amber)">Finance</i>⇄<i style="--c:var(--cyan)">Data</i></span><p>Un risk manager ou un gérant quantitatif passe ses journées dans les données : statistique, Python, machine learning, exactement comme un data scientist.</p></div>
+      </div>
+      <p class="linked-foot">La bonne nouvelle : en apprenant ce socle, tu ne choisis pas une seule porte, tu en ouvres plusieurs.</p>
+    </div>
     <div class="filters reveal" id="filters"></div>
     <div class="jobs" id="jobs"></div>
   </div>
@@ -36,6 +62,6 @@
 <footer><div class="wrap"><span>© 2026 Félix · Fait avec des maths et du code</span></div></footer>
 
 <div id="modal"><div class="mbox" id="mbox"></div></div>
-<script src="js/main.js?v=71"></script>
+<script src="js/main.js?v=72"></script>
 </body>
 </html>

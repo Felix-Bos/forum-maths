@@ -153,6 +153,26 @@ h2 em{color:var(--lime)}
 .job p{color:var(--muted);font-size:.93rem;flex:1}
 .job .more{font-size:.85rem;color:var(--jc)}
 .job.hide{display:none}
+.linked{position:relative;overflow:hidden;border:1px solid var(--line2);border-radius:22px;padding:30px 32px;margin:0 0 34px;background:linear-gradient(135deg,color-mix(in srgb,var(--coral) 9%,var(--surface)),color-mix(in srgb,var(--amber) 6%,var(--surface)) 35%,color-mix(in srgb,var(--cyan) 7%,var(--surface)) 70%,color-mix(in srgb,var(--lime) 8%,var(--surface)))}
+.linked-head{max-width:760px;margin-bottom:24px}
+.linked-tag{display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--bg);background:var(--lime);border-radius:999px;padding:4px 10px;margin-bottom:12px}
+.linked-head h3{font-size:1.8rem;font-weight:600;letter-spacing:-.02em;line-height:1.15;margin-bottom:10px}
+.linked-head h3 em{color:var(--lime);font-style:italic}
+.linked-head p{color:var(--muted);font-size:1rem;line-height:1.6}
+.linked-lbl{display:block;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:10px}
+.linked-base{margin-bottom:24px}
+.base-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.base-grid div{border:1px solid var(--line2);border-radius:14px;padding:14px 16px;background:color-mix(in srgb,var(--bg) 45%,transparent)}
+.base-grid b{display:block;font-size:1.05rem;font-weight:600;margin-bottom:4px}
+.base-grid span{display:block;font-size:.84rem;color:var(--muted);line-height:1.4}
+.bridges{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.bridge{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:color-mix(in srgb,var(--bg) 35%,transparent)}
+.bridge .pair{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.8rem;color:var(--muted);margin-bottom:8px}
+.bridge .pair i{font-style:normal;font-weight:600;font-size:.74rem;padding:2px 9px;border-radius:999px;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 10%,transparent)}
+.bridge p{font-size:.9rem;line-height:1.5}
+.linked-foot{margin-top:20px;font-weight:500}
+@media(max-width:860px){.base-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.linked{padding:22px 18px}.base-grid{grid-template-columns:1fr}.linked-head h3{font-size:1.45rem}}
 .job-like{display:flex;flex-wrap:wrap;gap:6px}
 .job-like small{width:100%;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .job-like span,.job-tags span{font-size:.78rem;padding:3px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--jc) 45%,transparent);background:color-mix(in srgb,var(--jc) 8%,transparent);color:var(--text)}
