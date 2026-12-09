@@ -725,87 +725,136 @@ function setupSalary(){
 }
 
 /* ================= PARCOURS (exemples) ================= */
-const KIND={lycee:['Lycée','var(--c0)'],prepa:['Prépa','var(--c1)'],licence:['Licence','var(--c1)'],ecole:['Grande école','var(--c2)'],master:['Master','var(--cyan)'],stage:['Stage','var(--amber)'],these:['Thèse','var(--pink)'],job:['Métier','var(--lime)']};
-/* Chaque étape : [type, titre, précision, petite explication de ce que c’est] */
+const KIND={lycee:['Lycée','var(--c0)'],prepa:['Prépa','var(--c1)'],licence:['Licence','var(--c1)'],ecole:['Grande école','var(--c2)'],du:['Formation','var(--c2)'],master:['Master','var(--cyan)'],stage:['Stage','var(--amber)'],these:['Thèse','var(--pink)'],job:['Métier','var(--lime)']};
+/* Chaque étape : [type, titre, précision, petite explication, formation ou métier de la carte associé].
+   metier : le métier de la carte associé à la personne. sum : lycée, prépa, écoles, stages. Sources : profils LinkedIn. */
 const PARCOURS=[
- {name:'Félix B.',hook:'De la fac à l’actuariat, avec l’IA en parallèle',
+ {name:'Félix B.',hook:'De la fac à l’actuariat, avec l’IA en parallèle',metier:'act_conseil',
+  sum:[['Lycée','Lycée Eugène-Ionesco, bac général spé maths et physique'],['Prépa','Non'],['Écoles','Sorbonne Université · ISUP'],['Stages','addactis · Nexialog Consulting']],
   steps:[
-   ['lycee','Bac général, spé maths','Lycée Eugène-Ionesco','Le point de départ : garder les maths au lycée pour ouvrir la suite.'],
-   ['licence','Licence maths-info','Sorbonne Université · L1 science des données','Les premières années à la fac : maths, informatique et données.'],
-   ['licence','L3 actuariat','ISUP (Sorbonne) · top 3 de la promo','L’entrée dans une école d’actuariat, pour apprendre à mesurer les risques des assureurs.'],
-   ['master','Deux M1 en parallèle','Actuariat à l’ISUP + maths / data science à la Sorbonne','Deux masters en même temps : actuariat d’un côté, maths et data de l’autre.'],
-   ['stage','Stages','Addactis (actuariat financier), puis Nexialog Consulting (modélisation ALM)','Des stages en entreprise pour appliquer les modèles à de vrais assureurs.'],
-   ['master','M2 actuariat en alternance','ISUP · major de promo, mémoire sur le risque climatique','La dernière année du cursus d’actuaire, en travaillant en entreprise en parallèle.'],
-   ['master','M2 maths & IA (MS2A)','Sorbonne Université, en parallèle','Un master de recherche en intelligence artificielle, en plus de l’actuariat.'],
-   ['job','Actuarial Consulting Associate — Financial Risk Modeling','PwC','Premier poste : modéliser les risques financiers pour des clients assureurs.'],
-   ['job','Insurance Graduate Program','Alan · à partir de janvier 2027','Un programme pour jeunes diplômés chez Alan, l’assureur santé.']
+   ['lycee','Bac général, spé maths et physique','Lycée Eugène-Ionesco','Le point de départ : garder les maths au lycée pour ouvrir la suite.','spe-maths'],
+   ['prepa','Pas de prépa','Direction la fac','Une licence à l’université plutôt qu’une classe préparatoire.'],
+   ['licence','Licence maths-info','Sorbonne Université','Les premières années à la fac : maths, informatique et données.','dlic'],
+   ['licence','L3 actuariat','ISUP (Sorbonne Université)','L’entrée dans une école d’actuariat, pour apprendre à mesurer les risques des assureurs.','l3act'],
+   ['stage','Stage en ALM, actuariat financier','addactis','Modéliser l’actif et le passif d’un assureur pour piloter ses placements et ses engagements.','act_fin'],
+   ['master','Deux M1 en parallèle','Actuariat à l’ISUP + maths appliquées à la Sorbonne','Deux masters en même temps : actuariat d’un côté, maths et data de l’autre.',['m1act','m1maths']],
+   ['stage','Stage en finance quantitative et actuariat financier','Nexialog Consulting','Construire des modèles de marchés financiers pour les assureurs, dans un cabinet de conseil.',['quant_ana','act_fin']],
+   ['master','M2 actuariat en alternance','ISUP','La dernière année du cursus d’actuaire, en travaillant en entreprise en parallèle.','m2act'],
+   ['master','M2 maths & IA (MS2A)','Sorbonne Université','Un master en intelligence artificielle, en plus de l’actuariat.','mia'],
+   ['job','Actuarial Consulting Associate, Financial Risk Modeling','PwC','Premier poste : modéliser les risques financiers pour des clients assureurs.','act_conseil'],
+   ['job','Insurance Graduate Program','Alan · à partir de janvier 2027','Un programme pour jeunes diplômés chez Alan, l’assureur santé.','act_sante']
   ],
-  note:'Pas de prépa : la fac, une école d’actuariat, l’alternance, puis l’IA en parallèle. La preuve que la fac mène aussi très loin.'},
- {name:'Anthony P.',hook:'De l’économie à la physique quantique',
+  note:'Sans prépa : la fac, une école d’actuariat, l’alternance, puis l’IA en parallèle.'},
+ {name:'Anthony P.',hook:'De l’économie à la physique quantique',metier:'quant_ana',
+  sum:[['Lycée','Institution Saint-Victor, bac ES spécialité maths'],['Prépa','Non'],['Écoles','Université Clermont Auvergne · UPEC · Université Paris Dauphine-PSL · École polytechnique · Observatoire de Paris'],['Stages','Mayane Labs · Nexialog Consulting · Allianz France']],
   steps:[
-   ['lycee','Bac économique','Lycée Institution Saint-Victor','Un départ en filière économique, pas scientifique.'],
-   ['licence','Licence d’économie','Clermont-Ferrand','Les premières années à la fac, en économie.'],
-   ['master','Master Quantitative Economics','Université Paris Dauphine-PSL','Un master d’économie quantitative : beaucoup de maths et de statistique.'],
+   ['lycee','Bac ES, spécialité maths','Institution Saint-Victor','Un départ en filière économique, pas scientifique.',['ses','spe-maths']],
+   ['prepa','Pas de prépa','Direction la fac','Une licence à l’université plutôt qu’une classe préparatoire.'],
+   ['licence','Licence d’économie','Université Clermont Auvergne, puis UPEC','Les premières années à la fac, en économie.'],
+   ['master','M1 et M2 économie quantitative et data science','Université Paris Dauphine-PSL','Beaucoup de maths, de statistique et de programmation, appliquées à l’économie.',['m1data','mia']],
+   ['stage','Stage en data science','Mayane Labs','Analyser des données climatiques pour mesurer des risques.','ds'],
    ['master','Master of Science, data et corporate finance','École polytechnique','Un master à Polytechnique, entre données et finance d’entreprise.'],
-   ['stage','Stage en astrophysique','Observatoire de Paris-PSL','Un stage de recherche sur l’espace, loin de la finance.'],
-   ['stage','Finance quantitative / actuariat','Allianz, puis Nexialog Consulting','Des stages en finance quantitative et en actuariat, chez un assureur puis en conseil.'],
-   ['these','Thèse en physique quantique chez IBM','Appliquée à la cryptographie','Un doctorat de recherche : la physique quantique pour sécuriser les communications.']
+   ['du','DU d’astronomie et astrophysique','Observatoire de Paris-PSL','Une formation courte sur l’espace, en parallèle, loin de la finance.'],
+   ['stage','Stage en finance quantitative et actuariat','Nexialog Consulting','Construire des modèles de marchés financiers pour les assureurs.','quant_ana'],
+   ['stage','Stage en data science, risque inondation','Allianz France','Modéliser les dégâts d’une crue de la Seine pour un assureur.','act_nonvie'],
+   ['job','Chargé de recherche','Nexialog Consulting','Un premier poste en R&D, sur des modèles financiers pour les assureurs.','act_fin'],
+   ['these','Thèse en physique quantique chez IBM','Appliquée à la cryptographie','Un doctorat de recherche : la physique quantique pour sécuriser les communications.','phd']
   ],
-  note:'Parti d’un bac éco, il fait aujourd’hui une thèse en physique quantique : la preuve qu’avec des maths, on peut bifurquer à chaque étape.'},
- {name:'Sam G.',hook:'De Polytechnique à l’assurance chez Alan',
+  note:'Parti d’un bac éco, il fait aujourd’hui une thèse en physique quantique : avec des maths, on peut bifurquer à chaque étape.'},
+ {name:'Victor L.',hook:'D’un bac STMG au master actuariat',metier:'act_fin',
+  sum:[['Lycée','Bac STMG'],['Prépa','Non'],['Écoles','Université de Lille · Université Paris Dauphine-PSL'],['Stages','Nexialog Consulting']],
   steps:[
-   ['ecole','École Polytechnique','Diplôme d’ingénieur','Une grande école d’ingénieur généraliste, après la prépa.'],
-   ['stage','Chercheur stagiaire','MIT Sports Lab','Un stage de recherche aux États-Unis, sur les données du sport.'],
-   ['ecole','Mines Paris – PSL','École d’application, après Polytechnique','Une deuxième école d’ingénieur, pour se spécialiser après Polytechnique.'],
-   ['stage','Stage de fin d’études','Alan · CEO Founder Associate','Un stage auprès de la direction d’Alan, sur des sujets stratégiques.'],
-   ['job','Insurance Graduate Program','Alan · équipe Insurance','Un programme pour jeunes diplômés dans l’équipe assurance d’Alan.']
+   ['lycee','Bac STMG','Bac technologique','Un bac technologique, pas un bac général.'],
+   ['prepa','Pas de prépa','Direction la fac','Une licence à l’université plutôt qu’une classe préparatoire.'],
+   ['licence','Licence MIASHS, maths, économie et finance','Université de Lille','Une licence de maths appliquées aux sciences sociales, ouverte à tous les bacs.',['miashs','l3maths']],
+   ['master','M1 maths appliquées','Université Paris Dauphine-PSL','Probabilités, statistique et finance, avant de se spécialiser.','m1maths'],
+   ['master','M2 actuariat','Université Paris Dauphine-PSL','La dernière année du cursus d’actuaire.','m2act'],
+   ['stage','Stage en ALM, actuariat financier','Nexialog Consulting','Modéliser l’actif et le passif d’un assureur, avec les règles de Solvabilité II.','act_fin']
   ],
-  note:'Un parcours d’ingénieur très généraliste, de la recherche au MIT jusqu’à l’assurance chez Alan.'},
- {name:'Julie M.',hook:'De Polytechnique et Columbia à Alan',
+  note:'Un bac technologique n’empêche pas les maths : la licence MIASHS mène jusqu’au master actuariat.'},
+ {name:'Adil C.',hook:'De la prépa ECS à responsable de l’actuariat chez Alan',metier:'act_sante',
+  sum:[['Lycée','Non indiqué'],['Prépa','ECS, lycée Albert-Schweitzer (Le Raincy)'],['Écoles','HEC Paris · ENSAE Paris'],['Stages','+Simple · Swiss Life France · Balance Re · AXA France (alternance)']],
   steps:[
-   ['ecole','Diplôme d’ingénieur','École Polytechnique','Une grande école d’ingénieur généraliste, après la prépa.'],
-   ['master','MS in Data Science','Columbia Engineering','Un master de science des données dans une université américaine.'],
-   ['stage','Projet data science','Columbia · Northeast Big Data Innovation Hub','Un projet de data science appliqué, pendant le master.'],
-   ['job','Alan','','Le premier poste, chez l’assureur santé Alan.']
-  ],
-  note:'Un parcours international, entre la France et les États-Unis, qui mène chez Alan.'},
- {name:'Hugo de L.',hook:'Des Mines à Alan, en Insurance Products',
-  steps:[
-   ['ecole','MINES ParisTech','Diplôme d’ingénieur, 2020-2024','Une grande école d’ingénieur généraliste, après la prépa.'],
-   ['stage','Research Associate','Stanford University · Aerospace Engineering','Un stage de recherche aux États-Unis, en ingénierie aérospatiale.'],
-   ['stage','VC Analyst','La Maison Partners','Un stage en capital-risque : investir dans des start-up.'],
-   ['stage','Associate','Simon-Kucher & Partners, Paris','Un passage en conseil en stratégie.'],
-   ['stage','CEO Founder Associate','Alan · lancement d’Alan Canada','Un stage auprès de la direction d’Alan, pour lancer Alan au Canada.'],
-   ['job','Insurance Products','Alan','Le poste actuel, dans l’équipe produits d’assurance d’Alan.']
-  ],
-  note:'Un parcours d’ingénieur des Mines, passé par Stanford, le capital-risque et le conseil, qui mène à l’assurance chez Alan.'},
- {name:'Adil C.',hook:'De la prépa ECS à responsable de l’actuariat chez Alan',
-  steps:[
-   ['prepa','Prépa ECS','Lycée Albert Schweitzer, Le Raincy','La classe préparatoire économique et commerciale, avant les grandes écoles.'],
-   ['ecole','Double diplôme HEC Paris & ENSAE Paris','Promotion 2019 · spécialisation actuariat à l’ENSAE','Deux grandes écoles en même temps : commerce à HEC, maths appliquées et actuariat à l’ENSAE.'],
-   ['stage','Stages','+Simple, Swiss Life France, Balance Re à Londres','Des stages en assurance et réassurance, en France et à Londres.'],
-   ['stage','Alternance, puis premier poste','AXA France','L’alternance en fin d’études, qui débouche sur un premier poste chez AXA.'],
-   ['job','Responsable de l’actuariat','Alan · équipe Insurance Products','Le poste actuel : diriger l’actuariat chez Alan.']
+   ['prepa','Prépa ECS','Lycée Albert-Schweitzer, Le Raincy','La classe préparatoire économique et commerciale, avant les grandes écoles.','ecg'],
+   ['ecole','Double diplôme HEC Paris & ENSAE Paris','Spécialisation actuariat à l’ENSAE','Deux grandes écoles en même temps : commerce à HEC, maths appliquées et actuariat à l’ENSAE.',['commerce','inge']],
+   ['stage','Stage en data science','+Simple','Un premier stage dans une start-up de l’assurance.','ds'],
+   ['stage','Stage en actuariat','Swiss Life France','Des études actuarielles chez un assureur vie.','act_vie'],
+   ['stage','Stage en réassurance','Balance Re, Londres','La réassurance : assurer les assureurs.','act_reass'],
+   ['stage','Alternance en réassurance','AXA France','L’alternance en fin d’études, dans l’équipe rentabilité et réassurance.','act_reass'],
+   ['job','Actuaire','EB Partners','Un premier poste d’actuaire dans un cabinet de conseil.','act_conseil'],
+   ['job','Responsable de l’actuariat','Alan · équipe Insurance Products','Le poste actuel : diriger l’actuariat chez Alan.','act_sante']
   ],
   note:'Le double diplôme HEC-ENSAE : commerce et maths appliquées, jusqu’à diriger l’actuariat chez Alan.'},
- {name:'Amélie R.',hook:'De la biologie à Polytechnique, puis Alan',
+ {name:'Sam G.',hook:'De Polytechnique à l’assurance chez Alan',metier:'act_sante',
+  sum:[['Lycée','École alsacienne, Paris'],['Prépa','MPSI au lycée Henri-IV, puis PSI* au lycée Louis-le-Grand'],['Écoles','École polytechnique · Mines Paris – PSL'],['Stages','Gendarmerie nationale · echOpen · MIT Sports Lab · ecosystem · Alan']],
   steps:[
-   ['prepa','CPGE BCPST','Lycée Marcelin Berthelot','La classe préparatoire biologie, chimie, physique et sciences de la Terre.'],
-   ['ecole','École Polytechnique','Diplôme d’ingénieur, biologie, 2021-2025','Une grande école d’ingénieur, avec une spécialisation en biologie.'],
-   ['ecole','AgroParisTech','Double diplôme, Biotechnology','Une deuxième école, spécialisée en biotechnologies.'],
-   ['stage','Stage','Symrise','Un stage en entreprise, dans les arômes et parfums.'],
-   ['stage','Collège de France','','Un stage de recherche dans un grand établissement de recherche parisien.'],
-   ['job','Insurance Graduate Program','Alan','Un programme pour jeunes diplômés chez Alan, l’assureur santé.']
+   ['lycee','Bac','École alsacienne, Paris','Un bac général, avant la prépa.','spe-maths'],
+   ['prepa','MPSI puis PSI*','Lycée Henri-IV, puis lycée Louis-le-Grand','Deux ans de classe préparatoire scientifique, pour les concours des grandes écoles.','mpsi'],
+   ['ecole','École polytechnique','Diplôme d’ingénieur','Une grande école d’ingénieur généraliste, après la prépa.','inge'],
+   ['stage','Stage de formation humaine','Gendarmerie nationale','La première année de Polytechnique commence par un stage de formation humaine.'],
+   ['stage','Stage chief of staff','echOpen','Une start-up médicale qui développe des échographes accessibles.'],
+   ['stage','Stage de recherche','MIT Sports Lab','Un stage de recherche aux États-Unis, sur les données du sport.'],
+   ['ecole','Mines Paris – PSL','Double diplôme, après Polytechnique','Une deuxième école d’ingénieur, pour se spécialiser.','spe_inge'],
+   ['stage','Stage en développement durable','ecosystem','Travailler sur la durabilité des équipements électroniques.'],
+   ['stage','Stage de fin d’études','Alan · CEO Founder Associate','Un stage auprès de la direction d’Alan, sur des sujets stratégiques.','data_analyst'],
+   ['job','Insurance Graduate Program','Alan · équipe Insurance','Un programme pour jeunes diplômés dans l’équipe assurance d’Alan.','act_sante']
+  ],
+  note:'Un parcours d’ingénieur très généraliste, de la recherche au MIT jusqu’à l’assurance chez Alan.'},
+ {name:'Julie M.',hook:'De Polytechnique et Columbia à Alan',metier:'act_sante',
+  sum:[['Lycée','Non indiqué'],['Prépa','Maths, lycée Hoche (Versailles)'],['Écoles','École polytechnique · Columbia Engineering'],['Stages','Collège Lamartine · Naval Group · Faurecia · Northeast Big Data Innovation Hub']],
+  steps:[
+   ['prepa','Prépa maths','Lycée Hoche, Versailles','Deux ans de classe préparatoire scientifique, pour les concours des grandes écoles.','mpsi'],
+   ['ecole','École polytechnique','Diplôme d’ingénieur, data science','Une grande école d’ingénieur généraliste, après la prépa.','inge'],
+   ['stage','Stage d’enseignement','Collège Lamartine, Bischheim','Enseigner les maths et la physique à des collégiens.'],
+   ['stage','Stage ingénieur','Naval Group','Modéliser numériquement un équipement de sous-marin.'],
+   ['stage','Stage de recherche','Faurecia','Analyser des données de production et construire des tableaux de bord.','data_analyst'],
+   ['master','MS in Data Science','Columbia Engineering','Un master de science des données dans une université américaine.','mia'],
+   ['stage','Projet data science','Columbia · Northeast Big Data Innovation Hub','Un projet de data science appliqué, pendant le master.','ds'],
+   ['job','Insurance Products','Alan','Le premier poste, chez l’assureur santé Alan.','act_sante']
+  ],
+  note:'Un parcours international, entre la France et les États-Unis, qui mène chez Alan.'},
+ {name:'Hugo de L.',hook:'Des Mines à Alan, en Insurance Products',metier:'act_sante',
+  sum:[['Lycée','Non indiqué'],['Prépa','PCSI puis PSI*, Collège Stanislas (Paris)'],['Écoles','Mines Paris – PSL · Stanford University'],['Stages','Stanford University · La Maison Partners · Simon-Kucher · Alan']],
+  steps:[
+   ['prepa','PCSI puis PSI*','Collège Stanislas, Paris','Deux ans de classe préparatoire scientifique, pour les concours des grandes écoles.','mpsi'],
+   ['ecole','Mines Paris – PSL','Diplôme d’ingénieur','Une grande école d’ingénieur généraliste, après la prépa.','inge'],
+   ['stage','Stage de recherche','Stanford University · ingénierie aérospatiale','Un stage de recherche aux États-Unis, sur la simulation d’écoulements.'],
+   ['stage','Stage en capital-risque','La Maison Partners','Investir dans des start-up.'],
+   ['stage','Stage en conseil en stratégie','Simon-Kucher & Partners','Un passage en conseil, sur la croissance et les prix.'],
+   ['stage','CEO Founder Associate','Alan · lancement d’Alan Canada','Un stage auprès de la direction d’Alan, pour lancer Alan au Canada.'],
+   ['job','Insurance Products','Alan','Le poste actuel, dans l’équipe produits d’assurance d’Alan.','act_sante']
+  ],
+  note:'Un parcours d’ingénieur des Mines, passé par Stanford, le capital-risque et le conseil, qui mène à l’assurance chez Alan.'},
+ {name:'Amélie R.',hook:'De la biologie à Polytechnique, puis Alan',metier:'act_sante',
+  sum:[['Lycée','Non indiqué'],['Prépa','BCPST, lycée Marcelin-Berthelot'],['Écoles','École polytechnique · AgroParisTech'],['Stages','Cité éducative de Creil · Eurofins · Institut Helmholtz · Symrise · Collège de France']],
+  steps:[
+   ['prepa','Prépa BCPST','Lycée Marcelin-Berthelot','La classe préparatoire biologie, chimie, physique et sciences de la Terre.'],
+   ['ecole','École polytechnique','Diplôme d’ingénieur, biologie','Une grande école d’ingénieur, avec une spécialisation en biologie.','inge'],
+   ['stage','Stage de formation humaine','Cité éducative de Creil','La première année de Polytechnique commence par un stage de formation humaine.'],
+   ['stage','Stage sécurité et environnement','Eurofins','Améliorer la sécurité d’un site de production.'],
+   ['stage','Stage de recherche','Institut Helmholtz, Sarrebruck','Chercher de nouvelles molécules antibactériennes.'],
+   ['ecole','AgroParisTech','Double diplôme, biotechnologies','Une deuxième école, spécialisée en biotechnologies.','spe_inge'],
+   ['stage','Stage en financement de l’innovation','Symrise','Financer les projets de recherche d’une entreprise d’arômes et parfums.'],
+   ['stage','Stage en statistique','Collège de France','Analyser statistiquement des données cliniques.','data_analyst'],
+   ['job','Insurance Graduate Program','Alan','Un programme pour jeunes diplômés chez Alan, l’assureur santé.','act_sante']
   ],
   note:'Partie de la biologie en prépa BCPST, passée par Polytechnique et AgroParisTech, jusqu’à l’assurance chez Alan.'}
 ];
+const pSlug=n=>'parcours-'+n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+const pInit=n=>n.replace(/\./g,'').split(' ').filter(w=>w&&w[0]===w[0].toUpperCase()).map(w=>w[0]).join('');
+function pOpen(id){if(N[id].job){openJob(id);return}if($('#carte'))openDetail(id);else location.href='carte.html?sel='+encodeURIComponent(id)}
+const pTo=to=>(to?[].concat(to):[]).filter(id=>N[id]).map(id=>`<button class="plink" data-open="${id}" style="--mc:${ncol(id)}" title="Voir sur la carte">${N[id].job?'Métier : ':''}${N[id].t}</button>`).join('');
 function renderParcours(){
  if(!$('#pcards'))return;
- $('#pcards').innerHTML=PARCOURS.map(p=>`<article class="pcard reveal" id="parcours-${p.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}">
-  <header><div class="pav">${p.name.split(' ').map(w=>w[0]).join('')}</div><div><h3>${p.name}</h3><p>${p.hook}</p></div></header>
-  <ol class="psteps">${p.steps.map(([k,t,d,e])=>`<li style="--kc:${KIND[k][1]}"><span class="pk">${KIND[k][0]}</span><b>${t}</b>${d?`<small>${d}</small>`:''}${e?`<small>${e}</small>`:''}</li>`).join('')}</ol>
+ const nav=`<div class="pnav reveal">${PARCOURS.map(p=>{const J=JOBS[p.metier];return `<a class="pperson" href="#${pSlug(p.name)}" style="--fc:${FAM[J.fam].c}"><span class="pav sm">${pInit(p.name)}</span><span><b>${p.name}</b><small>${J.t}</small></span></a>`}).join('')}</div>`;
+ $('#pcards').innerHTML=nav+PARCOURS.map(p=>{const J=JOBS[p.metier],F=FAM[J.fam];return `<article class="pcard reveal" id="${pSlug(p.name)}">
+  <header><div class="pav">${pInit(p.name)}</div><div class="phead"><h3>${p.name}</h3><p>${p.hook}</p></div>
+   <button class="pmet" data-open="${p.metier}" style="--fc:${F.c}"><small>Métier associé · ${F.l}</small><b>${J.t}</b><span>Voir la fiche →</span></button></header>
+  <dl class="psum">${p.sum.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+  <ol class="psteps">${p.steps.map(([k,t,d,e,to])=>`<li style="--kc:${KIND[k][1]}"><span class="pk">${KIND[k][0]}</span><b>${t}</b>${d?`<small>${d}</small>`:''}${e?`<small>${e}</small>`:''}${pTo(to)}</li>`).join('')}</ol>
   ${p.note?`<p class="pnote">${p.note}</p>`:''}
- </article>`).join('');
+ </article>`}).join('');
+ $('#pcards').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>pOpen(b.dataset.open));
 }
 /* ================= GLOBAL ================= */
 function setupReveal(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.reveal').forEach(r=>io.observe(r))}
