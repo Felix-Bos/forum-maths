@@ -435,7 +435,7 @@ footer .wrap{display:flex;justify-content:center;text-align:center;width:fit-con
 .axis{display:flex;justify-content:space-between;margin:10px 0 0 164px;font-family:var(--f-mono);font-size:.7rem;color:var(--muted)}
 .sal-foot{color:var(--muted);font-size:.8rem;margin-top:18px}
 .sal-foot a{color:inherit;text-decoration:underline;text-underline-offset:2px}
-.salref-sec{padding:0 0 60px}
+.salref-sec{padding:0 0 60px;scroll-margin-top:70px}
 .salref{border:1px solid var(--line);border-radius:24px;background:var(--surface);padding:30px}
 .salref h3{font-family:var(--f-display);font-weight:400;font-size:1.6rem;margin:8px 0 8px}
 .salref h3 em{color:var(--lime);font-style:italic}
