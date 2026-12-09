@@ -725,76 +725,77 @@ function setupSalary(){
 }
 
 /* ================= PARCOURS (exemples) ================= */
-const KIND={lycee:['Lycée','var(--c0)'],licence:['Licence','var(--c1)'],master:['Master','var(--cyan)'],stage:['Stage','var(--amber)'],these:['Thèse','var(--pink)'],job:['Métier','var(--lime)']};
+const KIND={lycee:['Lycée','var(--c0)'],prepa:['Prépa','var(--c1)'],licence:['Licence','var(--c1)'],ecole:['Grande école','var(--c2)'],master:['Master','var(--cyan)'],stage:['Stage','var(--amber)'],these:['Thèse','var(--pink)'],job:['Métier','var(--lime)']};
+/* Chaque étape : [type, titre, précision, petite explication de ce que c’est] */
 const PARCOURS=[
  {name:'Félix B.',hook:'De la fac à l’actuariat, avec l’IA en parallèle',
   steps:[
-   ['lycee','Bac général, spé maths','Lycée Eugène-Ionesco'],
-   ['licence','Licence maths-info','Sorbonne Université · L1 science des données'],
-   ['licence','L3 actuariat','ISUP (Sorbonne) · top 3 de la promo'],
-   ['master','Deux M1 en parallèle','Actuariat à l’ISUP + maths / data science à la Sorbonne'],
-   ['stage','Stages','Addactis (actuariat financier), puis Nexialog Consulting (modélisation ALM)'],
-   ['master','M2 actuariat en alternance','ISUP · major de promo, mémoire sur le risque climatique'],
-   ['master','M2 maths & IA (MS2A)','Sorbonne Université, en parallèle'],
-   ['job','Actuarial Consulting Associate — Financial Risk Modeling','PwC'],
-   ['job','Insurance Graduate Program','Alan · à partir de janvier 2027']
+   ['lycee','Bac général, spé maths','Lycée Eugène-Ionesco','Le point de départ : garder les maths au lycée pour ouvrir la suite.'],
+   ['licence','Licence maths-info','Sorbonne Université · L1 science des données','Les premières années à la fac : maths, informatique et données.'],
+   ['licence','L3 actuariat','ISUP (Sorbonne) · top 3 de la promo','L’entrée dans une école d’actuariat, pour apprendre à mesurer les risques des assureurs.'],
+   ['master','Deux M1 en parallèle','Actuariat à l’ISUP + maths / data science à la Sorbonne','Deux masters en même temps : actuariat d’un côté, maths et data de l’autre.'],
+   ['stage','Stages','Addactis (actuariat financier), puis Nexialog Consulting (modélisation ALM)','Des stages en entreprise pour appliquer les modèles à de vrais assureurs.'],
+   ['master','M2 actuariat en alternance','ISUP · major de promo, mémoire sur le risque climatique','La dernière année du cursus d’actuaire, en travaillant en entreprise en parallèle.'],
+   ['master','M2 maths & IA (MS2A)','Sorbonne Université, en parallèle','Un master de recherche en intelligence artificielle, en plus de l’actuariat.'],
+   ['job','Actuarial Consulting Associate — Financial Risk Modeling','PwC','Premier poste : modéliser les risques financiers pour des clients assureurs.'],
+   ['job','Insurance Graduate Program','Alan · à partir de janvier 2027','Un programme pour jeunes diplômés chez Alan, l’assureur santé.']
   ],
   note:'Pas de prépa : la fac, une école d’actuariat, l’alternance, puis l’IA en parallèle. La preuve que la fac mène aussi très loin.'},
  {name:'Anthony P.',hook:'De l’économie à la physique quantique',
   steps:[
-   ['lycee','Bac économique','Lycée Institution Saint-Victor'],
-   ['licence','Licence d’économie','Clermont-Ferrand'],
-   ['master','Master Quantitative Economics','Université Paris Dauphine-PSL'],
-   ['master','Master of Science, data et corporate finance','École polytechnique'],
-   ['stage','Stage en astrophysique','Observatoire de Paris-PSL'],
-   ['stage','Finance quantitative / actuariat','Allianz, puis Nexialog Consulting'],
-   ['these','Thèse en physique quantique chez IBM','Appliquée à la cryptographie']
+   ['lycee','Bac économique','Lycée Institution Saint-Victor','Un départ en filière économique, pas scientifique.'],
+   ['licence','Licence d’économie','Clermont-Ferrand','Les premières années à la fac, en économie.'],
+   ['master','Master Quantitative Economics','Université Paris Dauphine-PSL','Un master d’économie quantitative : beaucoup de maths et de statistique.'],
+   ['master','Master of Science, data et corporate finance','École polytechnique','Un master à Polytechnique, entre données et finance d’entreprise.'],
+   ['stage','Stage en astrophysique','Observatoire de Paris-PSL','Un stage de recherche sur l’espace, loin de la finance.'],
+   ['stage','Finance quantitative / actuariat','Allianz, puis Nexialog Consulting','Des stages en finance quantitative et en actuariat, chez un assureur puis en conseil.'],
+   ['these','Thèse en physique quantique chez IBM','Appliquée à la cryptographie','Un doctorat de recherche : la physique quantique pour sécuriser les communications.']
   ],
   note:'Parti d’un bac éco, il fait aujourd’hui une thèse en physique quantique : la preuve qu’avec des maths, on peut bifurquer à chaque étape.'},
  {name:'Sam G.',hook:'De Polytechnique à l’assurance chez Alan',
   steps:[
-   ['master','École Polytechnique',''],
-   ['stage','Chercheur stagiaire','MIT Sports Lab'],
-   ['master','Mines Paris – PSL','École d’application, après Polytechnique'],
-   ['stage','Stage de fin d’études','Alan · CEO Founder Associate'],
-   ['job','Insurance Graduate Program','Alan · équipe Insurance']
+   ['ecole','École Polytechnique','Diplôme d’ingénieur','Une grande école d’ingénieur généraliste, après la prépa.'],
+   ['stage','Chercheur stagiaire','MIT Sports Lab','Un stage de recherche aux États-Unis, sur les données du sport.'],
+   ['ecole','Mines Paris – PSL','École d’application, après Polytechnique','Une deuxième école d’ingénieur, pour se spécialiser après Polytechnique.'],
+   ['stage','Stage de fin d’études','Alan · CEO Founder Associate','Un stage auprès de la direction d’Alan, sur des sujets stratégiques.'],
+   ['job','Insurance Graduate Program','Alan · équipe Insurance','Un programme pour jeunes diplômés dans l’équipe assurance d’Alan.']
   ],
   note:'Un parcours d’ingénieur très généraliste, de la recherche au MIT jusqu’à l’assurance chez Alan.'},
  {name:'Julie M.',hook:'De Polytechnique et Columbia à Alan',
   steps:[
-   ['master','Diplôme d’ingénieur','École Polytechnique'],
-   ['master','MS in Data Science','Columbia Engineering'],
-   ['stage','Projet data science','Columbia · Northeast Big Data Innovation Hub'],
-   ['job','Alan','']
+   ['ecole','Diplôme d’ingénieur','École Polytechnique','Une grande école d’ingénieur généraliste, après la prépa.'],
+   ['master','MS in Data Science','Columbia Engineering','Un master de science des données dans une université américaine.'],
+   ['stage','Projet data science','Columbia · Northeast Big Data Innovation Hub','Un projet de data science appliqué, pendant le master.'],
+   ['job','Alan','','Le premier poste, chez l’assureur santé Alan.']
   ],
   note:'Un parcours international, entre la France et les États-Unis, qui mène chez Alan.'},
  {name:'Hugo de L.',hook:'Des Mines à Alan, en Insurance Products',
   steps:[
-   ['master','MINES ParisTech','Diplôme d’ingénieur, 2020-2024'],
-   ['stage','Research Associate','Stanford University · Aerospace Engineering'],
-   ['stage','VC Analyst','La Maison Partners'],
-   ['stage','Associate','Simon-Kucher & Partners, Paris'],
-   ['stage','CEO Founder Associate','Alan · lancement d’Alan Canada'],
-   ['job','Insurance Products','Alan']
+   ['ecole','MINES ParisTech','Diplôme d’ingénieur, 2020-2024','Une grande école d’ingénieur généraliste, après la prépa.'],
+   ['stage','Research Associate','Stanford University · Aerospace Engineering','Un stage de recherche aux États-Unis, en ingénierie aérospatiale.'],
+   ['stage','VC Analyst','La Maison Partners','Un stage en capital-risque : investir dans des start-up.'],
+   ['stage','Associate','Simon-Kucher & Partners, Paris','Un passage en conseil en stratégie.'],
+   ['stage','CEO Founder Associate','Alan · lancement d’Alan Canada','Un stage auprès de la direction d’Alan, pour lancer Alan au Canada.'],
+   ['job','Insurance Products','Alan','Le poste actuel, dans l’équipe produits d’assurance d’Alan.']
   ],
   note:'Un parcours d’ingénieur des Mines, passé par Stanford, le capital-risque et le conseil, qui mène à l’assurance chez Alan.'},
  {name:'Adil C.',hook:'De la prépa ECS à responsable de l’actuariat chez Alan',
   steps:[
-   ['lycee','Prépa ECS','Lycée Albert Schweitzer, Le Raincy'],
-   ['master','Double diplôme HEC Paris & ENSAE Paris','Promotion 2019 · spécialisation actuariat à l’ENSAE'],
-   ['stage','Stages','+Simple, Swiss Life France, Balance Re à Londres'],
-   ['stage','Alternance, puis premier poste','AXA France'],
-   ['job','Responsable de l’actuariat','Alan · équipe Insurance Products']
+   ['prepa','Prépa ECS','Lycée Albert Schweitzer, Le Raincy','La classe préparatoire économique et commerciale, avant les grandes écoles.'],
+   ['ecole','Double diplôme HEC Paris & ENSAE Paris','Promotion 2019 · spécialisation actuariat à l’ENSAE','Deux grandes écoles en même temps : commerce à HEC, maths appliquées et actuariat à l’ENSAE.'],
+   ['stage','Stages','+Simple, Swiss Life France, Balance Re à Londres','Des stages en assurance et réassurance, en France et à Londres.'],
+   ['stage','Alternance, puis premier poste','AXA France','L’alternance en fin d’études, qui débouche sur un premier poste chez AXA.'],
+   ['job','Responsable de l’actuariat','Alan · équipe Insurance Products','Le poste actuel : diriger l’actuariat chez Alan.']
   ],
   note:'Le double diplôme HEC-ENSAE : commerce et maths appliquées, jusqu’à diriger l’actuariat chez Alan.'},
  {name:'Amélie R.',hook:'De la biologie à Polytechnique, puis Alan',
   steps:[
-   ['lycee','CPGE BCPST','Lycée Marcelin Berthelot'],
-   ['master','École Polytechnique','Diplôme d’ingénieur, biologie, 2021-2025'],
-   ['master','AgroParisTech','Double diplôme, Biotechnology'],
-   ['stage','Stage','Symrise'],
-   ['stage','Collège de France',''],
-   ['job','Insurance Graduate Program','Alan']
+   ['prepa','CPGE BCPST','Lycée Marcelin Berthelot','La classe préparatoire biologie, chimie, physique et sciences de la Terre.'],
+   ['ecole','École Polytechnique','Diplôme d’ingénieur, biologie, 2021-2025','Une grande école d’ingénieur, avec une spécialisation en biologie.'],
+   ['ecole','AgroParisTech','Double diplôme, Biotechnology','Une deuxième école, spécialisée en biotechnologies.'],
+   ['stage','Stage','Symrise','Un stage en entreprise, dans les arômes et parfums.'],
+   ['stage','Collège de France','','Un stage de recherche dans un grand établissement de recherche parisien.'],
+   ['job','Insurance Graduate Program','Alan','Un programme pour jeunes diplômés chez Alan, l’assureur santé.']
   ],
   note:'Partie de la biologie en prépa BCPST, passée par Polytechnique et AgroParisTech, jusqu’à l’assurance chez Alan.'}
 ];
@@ -802,7 +803,7 @@ function renderParcours(){
  if(!$('#pcards'))return;
  $('#pcards').innerHTML=PARCOURS.map(p=>`<article class="pcard reveal" id="parcours-${p.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}">
   <header><div class="pav">${p.name.split(' ').map(w=>w[0]).join('')}</div><div><h3>${p.name}</h3><p>${p.hook}</p></div></header>
-  <ol class="psteps">${p.steps.map(([k,t,d])=>`<li style="--kc:${KIND[k][1]}"><span class="pk">${KIND[k][0]}</span><b>${t}</b>${d?`<small>${d}</small>`:''}</li>`).join('')}</ol>
+  <ol class="psteps">${p.steps.map(([k,t,d,e])=>`<li style="--kc:${KIND[k][1]}"><span class="pk">${KIND[k][0]}</span><b>${t}</b>${d?`<small>${d}</small>`:''}${e?`<small>${e}</small>`:''}</li>`).join('')}</ol>
   ${p.note?`<p class="pnote">${p.note}</p>`:''}
  </article>`).join('');
 }
