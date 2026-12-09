@@ -264,7 +264,7 @@ const OUT={
  l3act:['m1act','m1maths','m1data'],
  inge:['spe_inge','m1maths','m1data','m1act','mfin','mia'],
  ens:['mfin','mia','phd'],
- commerce:['spe_co','m1data','mfin','m1act'],
+ commerce:['spe_co','mfin','m1act'],
  m1maths:['mfin','mia'],
  m1act:['m2act','mfin'],
  m1data:['mia','mfin'],
