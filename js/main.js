@@ -869,7 +869,17 @@ function setupQR(){
  if(window.QRCode)new QRCode($('#qr'),{text:url,width:200,height:200,colorDark:'#0a0b14',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});else $('#qr').style.display='none';
 }
 
-renderMap();applyFold();renderShortcuts();renderParcours();renderJobs();showPanel(null);setupSalary();setupReveal();setupNav();setupQR();
+/* ================= TESTE-TOI ================= */
+function setupBT(){
+ const cards=$$('.ad.bt');if(!cards.length)return;
+ const eq=()=>{cards.forEach(c=>c.style.minHeight='');const h=Math.max(...cards.map(c=>c.offsetHeight));cards.forEach(c=>c.style.minHeight=h+'px')};
+ cards.forEach(c=>{const d=c.querySelector('details');if(!d)return;d.querySelector('summary').addEventListener('click',e=>{e.preventDefault();
+  const box=$('#mbox');box.classList.remove('wide','study');$('#modal').classList.remove('light');
+  box.innerHTML=`<button class="x" aria-label="Fermer">✕</button><span class="fiche-dom" style="color:var(--lime)">Question ${c.querySelector('.n').textContent}</span><h3 class="bt-q">${c.querySelector('h3').innerHTML}</h3><div class="bt-ans"><h4>Réponse</h4><p>${d.querySelector('p').innerHTML}</p></div>`;
+  $('#modal').classList.add('open');document.body.style.overflow='hidden';box.querySelector('.x').onclick=closeModal;box.scrollTop=0})});
+ eq();let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(eq,120)});if(document.fonts)document.fonts.ready.then(eq);addEventListener('load',eq);
+}
+renderMap();applyFold();renderShortcuts();renderParcours();renderJobs();showPanel(null);setupSalary();setupReveal();setupNav();setupQR();setupBT();
 const selParam=new URLSearchParams(location.search).get('sel');if(selParam&&N[selParam]&&$('#mapInner'))setTimeout(()=>select(selParam,true),400);
 function syncTheme(){$('#theme').textContent=document.documentElement.dataset.theme==='light'?'☾':'☀'}
 syncTheme();
