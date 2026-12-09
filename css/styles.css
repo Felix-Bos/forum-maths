@@ -458,6 +458,7 @@ footer .wrap{display:flex;justify-content:center;text-align:center;width:fit-con
 .tax-ex b{display:block;font-family:var(--f-mono);font-size:1.1rem}
 .tax-ex b.after{margin-top:8px;color:var(--amber)}
 .tax-ex small{display:block;font-size:.78rem;color:var(--muted)}
+.tax-ex.one{grid-template-columns:minmax(0,420px)}
 @media(max-width:620px){.tax-ex{grid-template-columns:1fr}}
 .ref-row.top .ref-c{border-color:color-mix(in srgb,var(--lime) 55%,transparent);background:color-mix(in srgb,var(--lime) 8%,transparent)}
 .ref-row.top .ref-l b,.ref-row.top .ref-c b{color:var(--lime)}
