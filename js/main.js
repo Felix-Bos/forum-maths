@@ -917,9 +917,7 @@ function renderParcours(){
  $('#pcards').innerHTML=nav+PARCOURS.map(p=>{const J=JOBS[p.metier],F=FAM[J.fam];return `<article class="pcard reveal" id="${pSlug(p.name)}">
   <header><div class="pav">${pInit(p.name)}</div><div class="phead"><h3>${p.name}</h3><p>${p.hook}</p></div>
    <button class="pmet" data-open="${p.metier}" style="--fc:${F.c}"><small>Métier associé · ${F.l}</small><b>${J.t}</b><span>Voir la fiche →</span></button></header>
-  <dl class="psum">${p.sum.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
-  <ol class="psteps">${p.steps.map(([k,t,d,e,to])=>`<li style="--kc:${KIND[k][1]}"><span class="pk">${KIND[k][0]}</span><b>${t}</b>${d?`<small>${d}</small>`:''}${e?`<small>${e}</small>`:''}${pTo(to)}</li>`).join('')}</ol>
-  ${p.note?`<p class="pnote">${p.note}</p>`:''}
+  <ol class="psteps">${p.steps.map(([k,t,d,e,to])=>`<li style="--kc:${KIND[k][1]}"><span class="pk">${KIND[k][0]}</span><p><b>${t}</b>${d?` · ${d}`:''}</p><span class="plinks">${pTo(to)}</span></li>`).join('')}</ol>
  </article>`}).join('');
  $('#pcards').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>pOpen(b.dataset.open));
 }
