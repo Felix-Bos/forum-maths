@@ -729,7 +729,7 @@ const KIND={lycee:['Lycée','var(--c0)'],prepa:['Prépa','var(--c1)'],licence:['
 /* Chaque étape : [type, titre, précision, petite explication, formation ou métier de la carte associé].
    metier : le métier de la carte associé à la personne. sum : lycée, prépa, écoles, stages. Sources : profils LinkedIn. */
 const PARCOURS=[
- {name:'Félix B.',hook:'De la fac à l’actuariat, avec l’IA en parallèle',metier:'act_conseil',
+ {name:'F. B.',hook:'De la fac à l’actuariat, avec l’IA en parallèle',metier:'act_conseil',
   sum:[['Lycée','Lycée Eugène-Ionesco, bac général spé maths et physique'],['Prépa','Non'],['Écoles','Sorbonne Université · ISUP'],['Stages','addactis · Nexialog Consulting']],
   steps:[
    ['lycee','Bac général, spé maths et physique','Lycée Eugène-Ionesco','Le point de départ : garder les maths au lycée pour ouvrir la suite.','spe-maths'],
@@ -745,7 +745,7 @@ const PARCOURS=[
    ['job','Insurance Graduate Program','Alan · à partir de janvier 2027','Un programme pour jeunes diplômés chez Alan, l’assureur santé.','act_sante']
   ],
   note:'Sans prépa : la fac, une école d’actuariat, l’alternance, puis l’IA en parallèle.'},
- {name:'Anthony P.',hook:'De l’économie à la physique quantique',metier:'quant_ana',
+ {name:'A. P.',hook:'De l’économie à la physique quantique',metier:'quant_ana',
   sum:[['Lycée','Institution Saint-Victor, bac ES spécialité maths'],['Prépa','Non'],['Écoles','Université Clermont Auvergne · UPEC · Université Paris Dauphine-PSL · École polytechnique · Observatoire de Paris'],['Stages','Mayane Labs · Nexialog Consulting · Allianz France']],
   steps:[
    ['lycee','Bac ES, spécialité maths','Institution Saint-Victor','Un départ en filière économique, pas scientifique.',['ses','spe-maths']],
@@ -761,7 +761,7 @@ const PARCOURS=[
    ['these','Thèse en physique quantique chez IBM','Appliquée à la cryptographie','Un doctorat de recherche : la physique quantique pour sécuriser les communications.','phd']
   ],
   note:'Parti d’un bac éco, il fait aujourd’hui une thèse en physique quantique : avec des maths, on peut bifurquer à chaque étape.'},
- {name:'Victor L.',hook:'D’un bac STMG au master actuariat',metier:'act_fin',
+ {name:'V. L.',hook:'D’un bac STMG au master actuariat',metier:'act_fin',
   sum:[['Lycée','Bac STMG'],['Prépa','Non'],['Écoles','Université de Lille · Université Paris Dauphine-PSL'],['Stages','Nexialog Consulting']],
   steps:[
    ['lycee','Bac STMG','Bac technologique','Un bac technologique, pas un bac général.'],
@@ -772,7 +772,7 @@ const PARCOURS=[
    ['stage','Stage en ALM, actuariat financier','Nexialog Consulting','Modéliser l’actif et le passif d’un assureur, avec les règles de Solvabilité II.','act_fin']
   ],
   note:'Un bac technologique n’empêche pas les maths : la licence MIASHS mène jusqu’au master actuariat.'},
- {name:'Adil C.',hook:'De la prépa ECS à responsable de l’actuariat chez Alan',metier:'act_sante',
+ {name:'A. C.',hook:'De la prépa ECS à responsable de l’actuariat chez Alan',metier:'act_sante',
   sum:[['Lycée','Non indiqué'],['Prépa','ECS, lycée Albert-Schweitzer (Le Raincy)'],['Écoles','HEC Paris · ENSAE Paris'],['Stages','+Simple · Swiss Life France · Balance Re · AXA France (alternance)']],
   steps:[
    ['prepa','Prépa ECS','Lycée Albert-Schweitzer, Le Raincy','La classe préparatoire économique et commerciale, avant les grandes écoles.','ecg'],
@@ -785,7 +785,7 @@ const PARCOURS=[
    ['job','Responsable de l’actuariat','Alan · équipe Insurance Products','Le poste actuel : diriger l’actuariat chez Alan.','act_sante']
   ],
   note:'Le double diplôme HEC-ENSAE : commerce et maths appliquées, jusqu’à diriger l’actuariat chez Alan.'},
- {name:'Sam G.',hook:'De Polytechnique à l’assurance chez Alan',metier:'act_sante',
+ {name:'S. G.',hook:'De Polytechnique à l’assurance chez Alan',metier:'act_sante',
   sum:[['Lycée','École alsacienne, Paris'],['Prépa','MPSI au lycée Henri-IV, puis PSI* au lycée Louis-le-Grand'],['Écoles','École polytechnique · Mines Paris – PSL'],['Stages','Gendarmerie nationale · echOpen · MIT Sports Lab · ecosystem · Alan']],
   steps:[
    ['lycee','Bac','École alsacienne, Paris','Un bac général, avant la prépa.','spe-maths'],
@@ -800,7 +800,7 @@ const PARCOURS=[
    ['job','Insurance Graduate Program','Alan · équipe Insurance','Un programme pour jeunes diplômés dans l’équipe assurance d’Alan.','act_sante']
   ],
   note:'Un parcours d’ingénieur très généraliste, de la recherche au MIT jusqu’à l’assurance chez Alan.'},
- {name:'Julie M.',hook:'De Polytechnique et Columbia à Alan',metier:'act_sante',
+ {name:'J. M.',hook:'De Polytechnique et Columbia à Alan',metier:'act_sante',
   sum:[['Lycée','Non indiqué'],['Prépa','Maths, lycée Hoche (Versailles)'],['Écoles','École polytechnique · Columbia Engineering'],['Stages','Collège Lamartine · Naval Group · Faurecia · Northeast Big Data Innovation Hub']],
   steps:[
    ['prepa','Prépa maths','Lycée Hoche, Versailles','Deux ans de classe préparatoire scientifique, pour les concours des grandes écoles.','mpsi'],
@@ -813,7 +813,7 @@ const PARCOURS=[
    ['job','Insurance Products','Alan','Le premier poste, chez l’assureur santé Alan.','act_sante']
   ],
   note:'Un parcours international, entre la France et les États-Unis, qui mène chez Alan.'},
- {name:'Hugo de L.',hook:'Des Mines à Alan, en Insurance Products',metier:'act_sante',
+ {name:'H. L.',hook:'Des Mines à Alan, en Insurance Products',metier:'act_sante',
   sum:[['Lycée','Non indiqué'],['Prépa','PCSI puis PSI*, Collège Stanislas (Paris)'],['Écoles','Mines Paris – PSL · Stanford University'],['Stages','Stanford University · La Maison Partners · Simon-Kucher · Alan']],
   steps:[
    ['prepa','PCSI puis PSI*','Collège Stanislas, Paris','Deux ans de classe préparatoire scientifique, pour les concours des grandes écoles.','mpsi'],
@@ -825,7 +825,7 @@ const PARCOURS=[
    ['job','Insurance Products','Alan','Le poste actuel, dans l’équipe produits d’assurance d’Alan.','act_sante']
   ],
   note:'Un parcours d’ingénieur des Mines, passé par Stanford, le capital-risque et le conseil, qui mène à l’assurance chez Alan.'},
- {name:'Amélie R.',hook:'De la biologie à Polytechnique, puis Alan',metier:'act_sante',
+ {name:'A. R.',hook:'De la biologie à Polytechnique, puis Alan',metier:'act_sante',
   sum:[['Lycée','Non indiqué'],['Prépa','BCPST, lycée Marcelin-Berthelot'],['Écoles','École polytechnique · AgroParisTech'],['Stages','Cité éducative de Creil · Eurofins · Institut Helmholtz · Symrise · Collège de France']],
   steps:[
    ['prepa','Prépa BCPST','Lycée Marcelin-Berthelot','La classe préparatoire biologie, chimie, physique et sciences de la Terre.'],
