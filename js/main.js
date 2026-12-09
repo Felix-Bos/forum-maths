@@ -821,7 +821,7 @@ const PARCOURS=[
    ['stage','Stage en ALM, actuariat financier','Nexialog Consulting','Modéliser l’actif et le passif d’un assureur, avec les règles de Solvabilité II.','act_fin']
   ],
   note:'Un bac technologique n’empêche pas les maths : la licence MIASHS mène jusqu’au master actuariat.'},
- {name:'A. C.',hook:'De la prépa ECS à responsable de l’actuariat chez Alan',metier:'act_sante',
+ {name:'A. C.',hook:'De la prépa ECS à actuaire produit chez Alan',metier:'act_sante',
   sum:[['Lycée','Non indiqué'],['Prépa','ECS, lycée Albert-Schweitzer (Le Raincy)'],['Écoles','HEC Paris · ENSAE Paris'],['Stages','+Simple · Swiss Life France · Balance Re · AXA France (alternance)']],
   steps:[
    ['prepa','Prépa ECS','Lycée Albert-Schweitzer, Le Raincy','La classe préparatoire économique et commerciale, avant les grandes écoles.','ecg'],
@@ -831,7 +831,7 @@ const PARCOURS=[
    ['stage','Stage en réassurance','Balance Re, Londres','La réassurance : assurer les assureurs.','act_reass'],
    ['stage','Alternance en réassurance','AXA France','L’alternance en fin d’études, dans l’équipe rentabilité et réassurance.','act_reass'],
    ['job','Actuaire','EB Partners','Un premier poste d’actuaire dans un cabinet de conseil.','act_conseil'],
-   ['job','Responsable de l’actuariat','Alan · équipe Insurance Products','Le poste actuel : diriger l’actuariat chez Alan.','act_sante']
+   ['job','Actuaire produit','Alan','Le poste actuel : actuaire produit chez Alan.','act_sante']
   ],
   note:'Le double diplôme HEC-ENSAE : commerce et maths appliquées, jusqu’à diriger l’actuariat chez Alan.'},
  {name:'S. G.',hook:'De Polytechnique à l’assurance chez Alan',metier:'act_sante',
@@ -859,10 +859,10 @@ const PARCOURS=[
    ['stage','Stage de recherche','Faurecia','Analyser des données de production et construire des tableaux de bord.','data_analyst'],
    ['master','MS in Data Science','Columbia Engineering','Un master de science des données dans une université américaine.','mia'],
    ['stage','Projet data science','Columbia · Northeast Big Data Innovation Hub','Un projet de data science appliqué, pendant le master.','ds'],
-   ['job','Insurance Products','Alan','Le premier poste, chez l’assureur santé Alan.','act_sante']
+   ['job','Actuaire','Alan','Le premier poste, chez l’assureur santé Alan.','act_sante']
   ],
   note:'Un parcours international, entre la France et les États-Unis, qui mène chez Alan.'},
- {name:'H. L.',hook:'Des Mines à Alan, en Insurance Products',metier:'act_sante',
+ {name:'H. L.',hook:'Des Mines à Alan, comme actuaire',metier:'act_sante',
   sum:[['Lycée','Non indiqué'],['Prépa','PCSI puis PSI*, Collège Stanislas (Paris)'],['Écoles','Mines Paris – PSL · Stanford University'],['Stages','Stanford University · La Maison Partners · Simon-Kucher · Alan']],
   steps:[
    ['prepa','PCSI puis PSI*','Collège Stanislas, Paris','Deux ans de classe préparatoire scientifique, pour les concours des grandes écoles.','mpsi'],
@@ -871,7 +871,7 @@ const PARCOURS=[
    ['stage','Stage en capital-risque','La Maison Partners','Investir dans des start-up.'],
    ['stage','Stage en conseil en stratégie','Simon-Kucher & Partners','Un passage en conseil, sur la croissance et les prix.'],
    ['stage','CEO Founder Associate','Alan · lancement d’Alan Canada','Un stage auprès de la direction d’Alan, pour lancer Alan au Canada.'],
-   ['job','Insurance Products','Alan','Le poste actuel, dans l’équipe produits d’assurance d’Alan.','act_sante']
+   ['job','Actuaire','Alan','Le poste actuel, dans l’équipe produits d’assurance d’Alan.','act_sante']
   ],
   note:'Un parcours d’ingénieur des Mines, passé par Stanford, le capital-risque et le conseil, qui mène à l’assurance chez Alan.'},
  {name:'A. R.',hook:'De la biologie à Polytechnique, puis Alan',metier:'act_sante',
@@ -903,7 +903,7 @@ const PARCOURS=[
    ['job','Quantitative Analyst','American Century Investments · Mountain View','Prévoir les marchés avec l’économétrie et le machine learning, et répartir un portefeuille multi-actifs.','quant_res'],
    ['job','Data Scientist & Consultant','Milliman France','Retour à Paris : des missions de data science pour des assureurs, dans un cabinet de conseil en actuariat.','ds'],
    ['job','Data Lead, puis Head of Data & Insurance','Gaia · Paris et Londres','Diriger la data et l’assurance d’une start-up qui assure les parcours de fertilité.',['ds','act_sante']],
-   ['job','Insurance Products','Alan','Le poste actuel, dans l’équipe produits d’assurance d’Alan.','act_sante']
+   ['job','Actuaire','Alan','Le poste actuel, dans l’équipe produits d’assurance d’Alan.','act_sante']
   ],
   note:'Prépa, ENSAE et Berkeley, puis la finance quantitative en Californie, la data science et l’assurance santé : un parcours qui montre à quel point ces métiers sont reliés.'}
 ];
