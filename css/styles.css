@@ -258,6 +258,14 @@ canvas.plot{width:100%;height:150px;display:block}
 .ad h3{font-size:1.15rem;margin:6px 0 8px}
 .ad p{color:var(--muted);font-size:.94rem}
 .ad a{color:var(--lime)}
+.adv:has(.bt){align-items:start}
+.bt details{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.bt summary{cursor:pointer;list-style:none;color:var(--lime);font-size:.88rem;font-weight:500;user-select:none}
+.bt summary::-webkit-details-marker{display:none}
+.bt summary::before{content:"+ "}
+.bt details[open] summary::before{content:"− "}
+.bt details p{margin-top:10px;line-height:1.55}
+.bt details b{color:var(--text)}
 .curious{margin-top:48px;border:1px solid color-mix(in srgb,var(--cyan) 35%,var(--line));border-radius:28px;padding:38px;background:linear-gradient(150deg,color-mix(in srgb,var(--cyan) 12%,transparent),transparent 55%),linear-gradient(330deg,color-mix(in srgb,var(--pink) 10%,transparent),transparent 50%),var(--surface)}
 .curious-tag{color:var(--cyan);text-transform:uppercase}
 .curious h3{font-family:var(--f-display);font-size:clamp(1.7rem,3.4vw,2.3rem);font-weight:600;letter-spacing:-.01em;line-height:1.12;margin:10px 0 14px}
