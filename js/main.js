@@ -887,7 +887,25 @@ const PARCOURS=[
    ['stage','Stage en statistique','Collège de France','Analyser statistiquement des données cliniques.','data_analyst'],
    ['job','Insurance Graduate Program','Alan','Un programme pour jeunes diplômés chez Alan, l’assureur santé.','act_sante']
   ],
-  note:'Partie de la biologie en prépa BCPST, passée par Polytechnique et AgroParisTech, jusqu’à l’assurance chez Alan.'}
+  note:'Partie de la biologie en prépa BCPST, passée par Polytechnique et AgroParisTech, jusqu’à l’assurance chez Alan.'},
+ {name:'F. M.',hook:'De l’ENSAE à Alan, via la finance quantitative et la data',metier:'act_sante',
+  sum:[['Lycée','Lycée Alain (Le Vésinet), bac spécialité maths'],['Prépa','MPSI puis MP*, lycée Pasteur (Neuilly-sur-Seine)'],['Écoles','ENSAE Paris · UC Berkeley'],['Stages','IG · Exane BNP Paribas · Milliman · AXA · American Century Investments']],
+  steps:[
+   ['lycee','Bac, spécialité maths','Lycée Alain, Le Vésinet','Un lycée en section européenne allemand, avec les maths comme point fort.','spe-maths'],
+   ['prepa','MPSI puis MP*','Lycée Pasteur, Neuilly-sur-Seine','Deux ans de classe préparatoire maths-physique, pour les concours des grandes écoles.','mpsi'],
+   ['ecole','ENSAE Paris','Statistique, maths appliquées et économie','Une grande école de statistique, qui forme des actuaires, des data scientists et des quants.','inge'],
+   ['stage','Stage d’été en analyse de données','IG · Düsseldorf','Un premier contact avec les marchés : étudier en statistique l’activité de trading des clients.','data_analyst'],
+   ['stage','Projet d’un an en gestion de portefeuille','Exane BNP Paribas','Un projet d’école avec une banque : stratégies de trading et méthodes de classement.','gerant'],
+   ['stage','Stage en R&D, modélisation financière','Milliman','Construire un générateur de scénarios économiques : simuler taux, inflation et marchés pour les assureurs.','act_fin'],
+   ['stage','Stage en gestion des risques','AXA France','Améliorer les outils qui projettent les engagements d’un assureur en prévoyance et en retraite.','act_sante'],
+   ['master','Master of Financial Engineering','UC Berkeley, Haas School of Business','Un master de finance quantitative en Californie, en parallèle de la fin de l’ENSAE.','mfin'],
+   ['stage','Stage en allocation d’actifs','American Century Investments · Mountain View','Un modèle pour prédire si les petites entreprises feront mieux que les grandes en bourse.','quant_res'],
+   ['job','Quantitative Analyst','American Century Investments · Mountain View','Prévoir les marchés avec l’économétrie et le machine learning, et répartir un portefeuille multi-actifs.','quant_res'],
+   ['job','Data Scientist & Consultant','Milliman France','Retour à Paris : des missions de data science pour des assureurs, dans un cabinet de conseil en actuariat.','ds'],
+   ['job','Data Lead, puis Head of Data & Insurance','Gaia · Paris et Londres','Diriger la data et l’assurance d’une start-up qui assure les parcours de fertilité.',['ds','act_sante']],
+   ['job','Insurance Products','Alan','Le poste actuel, dans l’équipe produits d’assurance d’Alan.','act_sante']
+  ],
+  note:'Prépa, ENSAE et Berkeley, puis la finance quantitative en Californie, la data science et l’assurance santé : un parcours qui montre à quel point ces métiers sont reliés.'}
 ];
 const pSlug=n=>'parcours-'+n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 const pInit=n=>n.replace(/\./g,'').split(' ').filter(w=>w&&w[0]===w[0].toUpperCase()).map(w=>w[0]).join('');
