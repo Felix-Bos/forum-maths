@@ -341,7 +341,7 @@ footer .wrap{display:flex;justify-content:center;text-align:center;width:fit-con
 .job-group{grid-column:1/-1;font-family:var(--f-display);font-weight:400;font-size:1.6rem;color:var(--jc);margin-top:18px;border-bottom:1px solid var(--line);padding-bottom:6px}
 .job-group:first-child{margin-top:0}
 .job-group.hide{display:none}
-.job .sal{font-family:var(--f-mono);font-size:.74rem;color:var(--text);border-top:1px dashed var(--line2);padding-top:10px}
+.job .sal{font-family:var(--f-mono);font-size:.74rem;color:var(--muted);border-top:1px dashed var(--line2);padding-top:10px}
 .salbox{background:color-mix(in srgb,var(--jc) 10%,transparent);border-radius:12px;padding:14px!important;border-top:none!important}
 .salv{font-size:1.05rem!important;font-weight:500}
 .saln{color:var(--muted);font-size:.78rem!important;margin-top:6px}
