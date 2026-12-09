@@ -20,13 +20,13 @@ const JOBS={
   sal:'45 à 55 k€ au début · 70 à 100 k€ après 8 à 10 ans',
   co:'AXA, Allianz, Generali, Covéa (MAAF, MMA, GMF), Groupama, MACIF, Crédit Agricole Assurances',
   skills:'Statistiques, probabilités, machine learning, Python ou R, SQL'},
- act_vie:{ex:[["Vivre jusqu’à 100 ans", "Un enfant né aujourd’hui a de bonnes chances de devenir centenaire. Pour une caisse de retraite, si les retraités vivent plus longtemps que prévu, les pensions à verser augmentent fortement : l’actuaire modélise l’évolution de l’espérance de vie sur 50 ans."], ["Quand les taux remontent", "En 2022, les taux d’intérêt ont fortement augmenté. Les épargnants allaient-ils retirer leur argent de l’assurance vie pour le placer ailleurs ? L’actuaire simule ce comportement pour que l’assureur ne soit pas pris de court."], ["Prouver qu’on est solide", "Chaque année, l’assureur doit démontrer au régulateur qu’il pourrait survivre à une crise très grave. C’est l’actuaire qui fait les calculs et qui les défend."]],t:'Actuaire vie & retraite',fam:'act',
+ act_vie:{ex:[["Vivre jusqu’à 100 ans", "La France compte aujourd’hui environ 30 000 centenaires, et il y en aura de plus en plus. Pour une caisse de retraite, si les retraités vivent plus longtemps que prévu, les pensions à verser augmentent fortement : l’actuaire modélise l’évolution de l’espérance de vie sur 50 ans."], ["Quand les taux remontent", "En 2022, les taux d’intérêt ont fortement augmenté. Les épargnants allaient-ils retirer leur argent de l’assurance vie pour le placer ailleurs ? L’actuaire simule ce comportement pour que l’assureur ne soit pas pris de court."], ["Prouver qu’on est solide", "Chaque année, l’assureur doit démontrer au régulateur qu’il pourrait survivre à une crise très grave. C’est l’actuaire qui fait les calculs et qui les défend."]],t:'Actuaire vie & retraite',fam:'act',
   role:'Travaille sur l’assurance vie, l’épargne et la retraite : des engagements qui durent 20, 30 ou 50 ans. Modélise la durée de vie, les taux d’intérêt et le comportement des épargnants.',
   day:'Projeter un portefeuille d’épargne sur 40 ans, calculer les réserves réglementaires, tester la solidité de l’assureur face à une crise financière.',
   sal:'45 à 55 k€ au début · 70 à 100 k€ après 8 à 10 ans',
   co:'CNP Assurances, BNP Paribas Cardif, AXA, Generali, Swiss Life, AG2R La Mondiale',
   skills:'Probabilités, maths financières, réglementation (Solvabilité II), Python'},
- act_sante:{ex:[["Créer une mutuelle", "Une startup comme Alan conçoit ses offres santé de zéro : quels soins rembourser, à quel niveau, pour quel prix ? L’actuaire teste chaque idée sur les données de remboursement."], ["Les lunettes et le dentaire à 100 %", "Quand l’État a créé le « 100 % santé » (certaines lunettes, prothèses dentaires et auditives sans reste à charge, avec une complémentaire responsable), les mutuelles ont dû recalculer leurs prix. Ce sont des actuaires qui ont chiffré l’impact."], ["Les arrêts de travail", "Une entreprise de 5 000 salariés veut protéger ses équipes en cas d’arrêt maladie ou d’invalidité. L’actuaire prévoit combien d’arrêts il y aura, et combien de temps ils dureront."]],t:'Actuaire santé & prévoyance',fam:'act',
+ act_sante:{ex:[["Créer une mutuelle", "Une néo-assurance comme Alan a conçu ses offres santé de zéro : quels soins rembourser, à quel niveau, pour quel prix ? L’actuaire teste chaque idée sur les données de remboursement."], ["Les lunettes et le dentaire à 100 %", "Quand l’État a créé le « 100 % santé » (certaines lunettes, prothèses dentaires et auditives sans reste à charge, avec une complémentaire responsable), les mutuelles ont dû recalculer leurs prix. Ce sont des actuaires qui ont chiffré l’impact."], ["Les arrêts de travail", "Une entreprise de 5 000 salariés veut protéger ses équipes en cas d’arrêt maladie ou d’invalidité. L’actuaire prévoit combien d’arrêts il y aura, et combien de temps ils dureront."]],t:'Actuaire santé & prévoyance',fam:'act',
   role:'Travaille sur la complémentaire santé et la prévoyance (arrêts de travail, invalidité, décès). Conçoit les garanties et fixe leur prix, souvent pour des entreprises et leurs salariés.',
   day:'Analyser les dépenses de santé d’une entreprise cliente, construire une nouvelle offre, suivre la rentabilité des contrats.',
   sal:'45 à 55 k€ au début · 70 à 100 k€ après 8 à 10 ans',
@@ -88,8 +88,8 @@ const JOBS={
   sal:'48 à 58 k€ + bonus',
   co:'BNP Paribas, Société Générale, Natixis, Crédit Agricole CIB, Goldman Sachs, J.P. Morgan, Morgan Stanley',
   skills:'Produits dérivés, pricing, créativité, aisance à l’oral'},
- trader:{ex:[["Le jour de la BCE", "Un trader de taux prépare l’annonce de la Banque centrale européenne pendant des jours. En quelques secondes après l’annonce, il doit ajuster la couverture des positions de la banque."], ["Couvrir, pas parier", "Un client veut se protéger contre une hausse des taux : la banque prend l’autre côté de l’opération, et le trader couvre aussitôt ce risque sur le marché. En Europe, il ne spécule pas : il ne parie ni sur la hausse ni sur la baisse."], ["Décider vite", "Un client appelle et demande un prix : il faut répondre en quelques secondes, en tenant compte du marché, du risque et de ses positions."]],t:'Trader',fam:'fin',
-  role:'En Europe, le trader ne spécule pas : il ne parie pas sur la hausse ou la baisse des prix. Il cote des prix aux clients (market making) et couvre les positions de la banque pour neutraliser les risques pris en les servant.',
+ trader:{ex:[["Le jour de la BCE", "Un trader de taux prépare l’annonce de la Banque centrale européenne pendant des jours. En quelques secondes après l’annonce, il doit ajuster la couverture des positions de la banque."], ["Couvrir, pas parier", "Un client veut se protéger contre une hausse des taux : la banque prend l’autre côté de l’opération, et le trader couvre aussitôt ce risque sur le marché. Son rôle n’est pas de parier sur la hausse ou la baisse."], ["Décider vite", "Un client appelle et demande un prix : il faut répondre en quelques secondes, en tenant compte du marché, du risque et de ses positions."]],t:'Trader',fam:'fin',
+  role:'En banque, le trader ne cherche pas à parier sur la hausse ou la baisse des prix : il cote des prix aux clients (market making) et couvre les positions de la banque pour neutraliser les risques pris en les servant.',
   day:'Préparer l’ouverture, suivre l’actualité, coter des prix aux clients en quelques secondes, couvrir les positions de la banque et suivre les risques.',
   sal:'48 à 60 k€ fixe + bonus (très variable selon les années)',
   co:'BNP Paribas, Société Générale, Natixis, Crédit Agricole CIB, Goldman Sachs, J.P. Morgan, sociétés de trading',
@@ -163,6 +163,54 @@ const JOBS={
 };
 
 
+/* Pour les lycéens : s0 = salaire de départ court, lvl = niveau d’études, like = « pour toi si tu aimes »,
+   lyc = chapitres du lycée qui servent déjà, why = le lien en une phrase, jour = une journée type en 3 moments. */
+const TEEN={
+ act_nonvie:{s0:'45 à 55 k€',lvl:'Bac+5',like:['Les probas et les stats','La météo et le climat','Les problèmes concrets'],lyc:['Probabilités','Loi binomiale','Statistiques'],why:'Combien de voitures auront un accident l’an prochain sur 1 million de contrats ? C’est une loi binomiale, à très grande échelle.',
+  jour:['Tu regardes les sinistres de la semaine : la grêle d’hier a touché combien de clients ?','Tu améliores ton modèle de tarification auto avec de nouvelles données.','Tu présentes à la direction combien il faut mettre de côté pour l’année.']},
+ act_vie:{s0:'45 à 55 k€',lvl:'Bac+5',like:['Prévoir sur le long terme','Les suites et l’exponentielle','La démographie'],lyc:['Suites géométriques','Fonction exponentielle','Probabilités'],why:'Une épargne qui rapporte 3 % par an, c’est une suite géométrique : sur 40 ans, l’écart entre 2 % et 3 % devient énorme.',
+  jour:['Tu mets à jour les tables de mortalité : on vit plus longtemps qu’il y a dix ans.','Tu projettes l’épargne de millions de clients sur 40 ans.','Tu vérifies que l’assureur tiendrait le choc d’une crise financière.']},
+ act_sante:{s0:'45 à 55 k€',lvl:'Bac+5',like:['La santé et la médecine','Les statistiques','Créer des offres utiles'],lyc:['Statistiques','Probabilités conditionnelles','Pourcentages'],why:'Quelle part des 30-40 ans va chez le dentiste dans l’année ? Des pourcentages et des probabilités, sur des millions de remboursements.',
+  jour:['Tu analyses les dépenses de santé d’une entreprise cliente.','Tu testes une nouvelle offre : et si on remboursait mieux les lunettes ?','Tu suis chaque mois si les contrats restent équilibrés.']},
+ act_reass:{s0:'45 à 55 k€',lvl:'Bac+5',like:['Les catastrophes naturelles','Les événements extrêmes','L’anglais et l’international'],lyc:['Probabilités','Variables aléatoires','Simulation en Python'],why:'Un ouragan majeur arrive peut-être une fois tous les 100 ans : on le simule des milliers de fois pour savoir combien il pourrait coûter.',
+  jour:['Tu reçois les données d’un assureur japonais : où sont ses clients, face aux séismes ?','Tu simules des milliers de catastrophes possibles.','Tu fixes le prix du traité et tu le défends, souvent en anglais.']},
+ act_conseil:{s0:'45 à 50 k€',lvl:'Bac+5',like:['Changer de sujet souvent','Expliquer et convaincre','Travailler en équipe'],lyc:['Statistiques','Probabilités','Python'],why:'Chaque mission est un nouveau problème : tu réutilises les mêmes outils de maths sur des sujets très différents.',
+  jour:['Tu arrives chez un nouveau client et tu découvres son problème.','Tu vérifies ses modèles ou tu construis un outil sur mesure.','Tu présentes tes conclusions au comité de direction.']},
+ act_fin:{s0:'45 à 55 k€',lvl:'Bac+5',like:['La bourse et l’économie','Les simulations','Les probabilités'],lyc:['Suites','Probabilités','Simulation en Python'],why:'Simuler la bourse sur 30 ans, c’est lancer des milliers de fois un dé un peu plus compliqué, avec Python.',
+  jour:['Tu génères des milliers de scénarios économiques : bourse, taux, inflation.','Tu regardes si l’assureur peut payer ses clients dans chacun d’eux.','Tu proposes une meilleure répartition de ses placements.']},
+ quant_res:{s0:'48 à 100 k€ et plus',lvl:'Bac+5, souvent un doctorat',like:['Les énigmes','La recherche','Coder pour tester des idées'],lyc:['Statistiques','Probabilités','Python'],why:'Une stratégie qui a marché par hasard, ça existe : savoir le détecter, c’est de la statistique de terminale, poussée très loin.',
+  jour:['Tu lis un article de recherche et tu as une idée de signal.','Tu la testes sur des années de données de marché.','Tu vérifies, encore et encore, que ce n’est pas un coup de chance.']},
+ quant_trader:{s0:'48 à 100 k€ et plus',lvl:'Bac+5',like:['Les jeux de stratégie','Le calcul mental','L’adrénaline'],lyc:['Espérance','Probabilités conditionnelles','Calcul mental'],why:'Faut-il jouer à un jeu qui coûte 40 € et rapporte 400 € une fois sur 8 ? C’est exactement le raisonnement du métier, mille fois par jour.',
+  jour:['Avant l’ouverture, tu règles les paramètres de tes algorithmes.','Pendant la séance, tu surveilles les risques et tu interviens si le marché s’emballe.','Après la clôture, tu analyses ce qui a gagné, et ce qui a perdu.']},
+ quant_ana:{s0:'50 à 70 k€',lvl:'Bac+5',like:['Les maths exigeantes','Les équations','La finance'],lyc:['Dérivées','Exponentielle et logarithme','Probabilités'],why:'Comment le prix d’une option réagit si la bourse bouge un peu ? C’est une dérivée, exactement comme en première.',
+  jour:['Tu ajustes ton modèle sur les prix du marché du matin.','Tu codes le calcul du prix d’un nouveau produit.','Tu expliques aux traders comment réagit leur position.']},
+ quant_dev:{s0:'50 à 100 k€',lvl:'Bac+5',like:['Coder','Aller toujours plus vite','La rigueur'],lyc:['Algorithmique','Python','Logique'],why:'Trier une liste plus vite, éviter une boucle inutile : les algorithmes de NSI ou de maths, mais où chaque microseconde compte.',
+  jour:['Tu cherches pourquoi un calcul est trop lent.','Tu réécris le code pour qu’il tourne 10 fois plus vite.','Tu testes tout avant l’ouverture des marchés : zéro bug autorisé.']},
+ quant_risk:{s0:'48 à 60 k€',lvl:'Bac+5',like:['Chercher la faille','Les scénarios catastrophes','L’esprit critique'],lyc:['Probabilités','Statistiques','Pourcentages'],why:'Si la bourse perd 30 % comme en mars 2020, combien perd la banque ? Des pourcentages appliqués à des milliards.',
+  jour:['Tu calcules ce que la banque perdrait si une crise éclatait demain.','Tu cherches les failles dans le modèle d’un collègue.','Tu donnes l’alerte quand un risque devient trop gros.']},
+ struct:{s0:'48 à 58 k€',lvl:'Bac+5',like:['Créer, imaginer','Assembler des pièces','Parler aux clients'],lyc:['Pourcentages','Fonctions','Probabilités'],why:'Le gain d’un produit selon le niveau de la bourse, c’est une fonction : tu la dessines, puis tu construis le produit qui lui correspond.',
+  jour:['Un client a un besoin précis : se protéger d’une baisse de la bourse.','Tu assembles des options pour créer le produit sur mesure.','Tu le présentes au client avec l’équipe commerciale.']},
+ trader:{s0:'48 à 60 k€',lvl:'Bac+5',like:['Décider vite','Le calcul mental','Garder son sang-froid'],lyc:['Calcul mental','Pourcentages','Probabilités'],why:'Un client demande un prix : tu as quelques secondes pour calculer, sans calculatrice.',
+  jour:['Avant l’ouverture, tu lis l’actualité qui va faire bouger les marchés.','Toute la journée, tu cotes des prix aux clients en quelques secondes.','Tu couvres les risques de la banque et tu fais le bilan du jour.']},
+ sales:{s0:'48 à 60 k€',lvl:'Bac+5',like:['Le contact humain','Convaincre','L’actualité économique'],lyc:['Pourcentages','Statistiques','Anglais'],why:'Expliquer en deux minutes, et en anglais, pourquoi les taux ont bougé de 0,2 % : il faut comprendre les chiffres pour les raconter.',
+  jour:['Tu appelles tes clients pour leur raconter les marchés du matin.','Tu comprends ce qui les inquiète et tu leur proposes une idée.','Tu montes l’opération avec les traders et les structureurs.']},
+ gerant:{s0:'40 à 50 k€',lvl:'Bac+5',like:['L’économie et les entreprises','Suivre l’actualité','Prendre des décisions'],lyc:['Pourcentages','Suites (intérêts composés)','Statistiques'],why:'Placer 1 000 € à 5 % par an pendant 30 ans, c’est 1 000 × 1,05³⁰ ≈ 4 300 € : la puissance des suites géométriques.',
+  jour:['Tu analyses les résultats d’une entreprise dans laquelle tu as investi.','Tu décides d’acheter, de vendre ou de garder.','Tu expliques tes choix aux clients du fonds.']},
+ data_analyst:{s0:'40 à 45 k€',lvl:'Bac+3 à bac+5',like:['Mener l’enquête','Les graphiques','Les statistiques'],lyc:['Statistiques','Tableurs','Graphiques'],why:'Moyenne, médiane, pourcentages, graphiques : les stats du lycée, sur des millions de lignes.',
+  jour:['Une équipe te pose une question : pourquoi les ventes baissent ?','Tu fouilles les données avec des requêtes SQL.','Tu réponds avec un graphique clair, qui aide à décider.']},
+ ds:{s0:'42 à 50 k€',lvl:'Bac+5',like:['Prédire l’avenir','Les stats et Python','Les problèmes variés'],lyc:['Statistiques','Probabilités','Python'],why:'Tracer la droite qui passe au plus près d’un nuage de points, c’est déjà un modèle de prédiction.',
+  jour:['Tu nettoies les données : souvent la moitié du travail !','Tu entraînes un modèle de prédiction.','Tu mesures s’il se trompe, et de combien, avant de le présenter.']},
+ dataeng:{s0:'40 à 50 k€',lvl:'Bac+5',like:['Construire des systèmes','Coder','Que tout fonctionne'],lyc:['Algorithmique','Python','Logique'],why:'Des boucles, des conditions, des fonctions : le Python du lycée, pour faire circuler des milliards de données.',
+  jour:['Tu vérifies que les données de la nuit sont bien arrivées.','Tu construis un nouveau « tuyau » pour une équipe.','Tu le rends plus rapide et plus fiable.']},
+ ai_eng:{s0:'42 à 55 k€',lvl:'Bac+5',like:['L’IA générative','Créer des produits','Coder'],lyc:['Python','Algorithmique','Probabilités'],why:'Un modèle de langage choisit chaque mot selon des probabilités : comprendre ça aide à le rendre fiable.',
+  jour:['Tu branches un modèle d’IA sur les documents d’une entreprise.','Tu testes des centaines de questions pour mesurer la qualité des réponses.','Tu mets l’assistant en service pour de vrais utilisateurs.']},
+ ml_eng:{s0:'42 à 55 k€',lvl:'Bac+5',like:['Les maths de l’IA','Les ordinateurs puissants','Optimiser'],lyc:['Dérivées','Vecteurs et matrices','Python'],why:'Une IA apprend en cherchant le minimum d’une fonction : c’est l’idée de la dérivée, avec des millions de variables.',
+  jour:['Tu lances l’entraînement d’un modèle sur des GPU.','Tu le rends plus rapide et moins cher à faire tourner.','Tu surveilles qu’il ne se dégrade pas une fois en service.']},
+ ai_res:{s0:'Très variable',lvl:'Bac+8 (doctorat) le plus souvent',like:['Les maths','La recherche','Inventer ce qui n’existe pas'],lyc:['Dérivées','Probabilités','Vecteurs et matrices'],why:'Les grands réseaux de neurones, ce sont des dérivées, des probabilités et des matrices, à une échelle gigantesque.',
+  jour:['Tu lis les derniers articles de recherche.','Tu testes une idée nouvelle par des expériences.','Tu écris un article pour la présenter dans une grande conférence.']}
+};
+
+
 /* Accroches « en pratique » : l’intuition du métier, en une phrase, pour un lycéen. */
 const HOOKS={
  act_nonvie:'Quand une tempête arrache des toits ou qu’une rivière déborde, c’est toi qui chiffres les dégâts avant même qu’ils arrivent — et qui fixes le prix pour protéger les gens contre le climat, les accidents, et même les fusées.',
@@ -170,14 +218,14 @@ const HOOKS={
  act_sante:'Tu conçois les mutuelles de demain : quels soins rembourser, à quel prix, pour que se soigner ne coûte pas une fortune. Les maths au service de la santé.',
  act_reass:'Ouragans en Floride, séismes au Japon, pandémies : tu chiffres les traités par lesquels un réassureur reprend une partie des risques des assureurs, en simulant des milliers de catastrophes possibles.',
  act_conseil:'Un mois tu vérifies les modèles d’un assureur, le suivant tu modélises le risque climatique pour un autre. Le métier d’expert qui change de mission — et de client — tout le temps.',
- act_fin:'Tu génères des milliers de futurs économiques possibles pour tester s’il pourra payer ses clients même dans les scénarios difficiles, sur 30 ans.',
+ act_fin:'Tu génères des milliers de futurs économiques possibles pour vérifier qu’un assureur pourra payer ses clients pendant 30 ans, même dans les scénarios les plus durs.',
  quant_res:'Deux mondes : dans un fonds quantitatif, chercher des signaux cachés dans les données ; en banque, inventer des méthodes plus justes pour pricer les produits dérivés.',
  quant_trader:'Penser en probabilités toute la journée et régler les algorithmes qui cotent des prix en une fraction de seconde : un jeu d’échecs contre le monde entier, en temps réel.',
  quant_ana:'Un client veut un produit qui rapporte si la bourse ne baisse pas trop : combien vaut cette promesse aujourd’hui ? Tu écris les maths qui répondent.',
  quant_dev:'Ton code fait passer des milliards et doit répondre en microsecondes. Gagner un cheveu de vitesse, c’est parfois gagner tout court.',
  quant_risk:'Tu rejoues les pires crises — krachs, faillites de banques — sur les positions d’aujourd’hui, pour éviter que l’histoire se répète.',
  struct:'Tu assembles des briques financières comme des Lego pour créer le produit exact qu’un client demande : profiter de la hausse sans risquer de tout perdre.',
- trader:'En Europe, pas de pari sur la hausse ou la baisse : tu cotes des prix aux clients et tu couvres les positions de la banque, en quelques secondes quand les marchés bougent.',
+ trader:'Un client appelle, il veut un prix tout de suite : tu cotes en quelques secondes, puis tu couvres le risque de la banque pendant que les marchés bougent.',
  sales:'Tu es le visage de la salle de marché : comprendre ce qui inquiète un gros investisseur et lui proposer, au bon moment, la solution qui le protège.',
  gerant:'Où va l’épargne de milliers de personnes ? IA, énergie, santé… en asset manager, tu analyses les entreprises et tu investis leur argent dans les limites de risque fixées par le fonds.',
  data_analyst:'Pourquoi les ventes baissent-elles dans le Sud-Ouest ? Météo, concurrent, rupture de stock ? Tu mènes l’enquête dans les données.',
@@ -203,7 +251,7 @@ const SIMPLE={
  quant_dev:'Il programme les systèmes qui calculent les prix et passent les ordres en finance. Son code doit être juste, très rapide et fiable, parce qu’une erreur peut coûter cher en quelques minutes.',
  quant_risk:'Il se demande : « si une grosse crise arrivait demain, combien la banque pourrait-elle perdre ? » Il mesure ces pertes possibles, vérifie les modèles des autres et donne l’alerte si le risque devient trop grand.',
  struct:'Un client a un besoin précis, par exemple se protéger contre une baisse de la bourse. Le structureur assemble des éléments financiers, souvent des options, pour créer un produit sur mesure, puis il en calcule le prix et les risques.',
- trader:'En Europe, le trader ne parie pas sur la hausse ou la baisse des prix. Il propose des prix aux clients de la banque, puis il couvre sur le marché le risque que la banque a pris en les servant.',
+ trader:'En banque, le trader ne parie pas sur la hausse ou la baisse des prix. Il propose des prix aux clients, puis il couvre sur le marché le risque que la banque a pris en les servant.',
  sales:'C’est le lien entre la salle de marché et les clients : fonds, assureurs, grandes entreprises. Il comprend leur besoin, leur propose des solutions avec les traders et les structureurs, et leur transmet les prix.',
  gerant:'En asset manager, il gère l’argent confié par des épargnants, des caisses de retraite ou des assureurs, dans un fonds ou un mandat. Il choisit les investissements selon l’objectif et les limites de risque fixées, puis il suit et ajuste le portefeuille.',
  data_analyst:'Il pose des questions aux données d’une entreprise : pourquoi les ventes baissent, quels trajets sont pleins, où sont les clients ? Il répond avec des tableaux et des graphiques clairs, pour aider les équipes à décider.',
@@ -674,22 +722,24 @@ function renderJobs(){
  const g=$('#jobs');
  Object.entries(FAM).forEach(([fk,F])=>{
   const h=el('h3','job-group',F.l);h.dataset.fam=fk;h.style.setProperty('--jc',F.c);g.appendChild(h);
-  famJobs(fk).forEach(id=>{const j=JOBS[id];const c=el('button','job',`<span class="tag">${F.l}</span><h3>${j.t}</h3><p>${HOOKS[id]||j.role}</p><span class="sal">${j.sal}</span><span class="more">Voir la fiche →</span>`);c.style.setProperty('--jc',F.c);c.dataset.fam=fk;c.onclick=()=>openJob(id);g.appendChild(c)});
+  famJobs(fk).forEach(id=>{const j=JOBS[id];const T=TEEN[id]||{};const c=el('button','job',`<span class="tag">${F.l}</span><h3>${j.t}</h3><p>${HOOKS[id]||j.role}</p>${T.like?`<div class="job-like"><small>Pour toi si tu aimes</small>${T.like.map(x=>`<span>${x}</span>`).join('')}</div>`:''}<span class="sal">${T.s0?`Au début : <b>${T.s0}</b> brut / an${j.fam==='fin'&&id!=='gerant'?' + bonus':''}`:j.sal}</span><span class="more">Voir la fiche →</span>`);c.style.setProperty('--jc',F.c);c.dataset.fam=fk;c.onclick=()=>openJob(id);g.appendChild(c)});
  });
 }
 function openJob(id){
- const j=JOBS[id],F=FAM[j.fam];
+ const j=JOBS[id],F=FAM[j.fam],T=TEEN[id]||{};
  const box=$('#mbox');box.classList.remove('wide','study');$('#modal').classList.remove('light');box.style.setProperty('--jc',F.c);
  const paths=(IN[id]||[]).filter(x=>!N[x].job);
  const near=famJobs(j.fam).filter(x=>x!==id);
  box.innerHTML=`<button class="x" aria-label="Fermer">✕</button><span class="fiche-dom" style="color:${F.c}">${F.l}</span><h3>${j.t}</h3>
  ${HOOKS[id]?`<p class="job-hook">${HOOKS[id]}</p>`:''}
+ ${T.s0?`<div class="job-facts"><div><small>Salaire au début</small><b>${T.s0}</b><span>brut par an${j.fam==='fin'&&id!=='gerant'?', + bonus':''}</span></div><div><small>Études</small><b>${T.lvl}</b><span>après le bac</span></div></div>`:''}
  ${SIMPLE[id]?`<div class="job-simple"><h4>En très simple</h4><p>${SIMPLE[id]}</p></div>`:''}
  <div class="mgrid">
-  <div class="full"><h4>Le rôle</h4><p>${j.role}</p></div>
-  <div class="full"><h4>Au quotidien</h4><p>${j.day}</p></div>
+  ${T.like?`<div><h4>Pour toi si tu aimes</h4><div class="job-tags">${T.like.map(x=>`<span>${x}</span>`).join('')}</div></div>`:''}
+  ${T.lyc?`<div><h4>Ce que tu vois déjà au lycée</h4><div class="job-tags lyc">${T.lyc.map(x=>`<span>${x}</span>`).join('')}</div>${T.why?`<p class="job-why">${T.why}</p>`:''}</div>`:''}
+  ${T.jour?`<div class="full"><h4>Une journée type</h4><ol class="job-day">${T.jour.map(x=>`<li>${x}</li>`).join('')}</ol></div>`:`<div class="full"><h4>Au quotidien</h4><p>${j.day}</p></div>`}
   ${j.ex?`<div class="full"><h4>Des exemples concrets</h4><div class="exs">${j.ex.map(([a,b])=>`<div class="exi"><b>${a}</b><span>${b}</span></div>`).join('')}</div></div>`:''}
-  <div class="full salbox"><h4>Salaire</h4><p class="salv">${j.sal}</p><p class="saln">${SAL_NOTE}</p></div>
+  <div class="full salbox"><h4>Salaire en détail</h4><p class="salv">${j.sal}</p><p class="saln">${SAL_NOTE}</p></div>
   <div><h4>Exemples d’employeurs</h4><p>${j.co}</p></div>
   <div><h4>Compétences clés</h4><p>${j.skills}</p></div>
   ${j.apps?`<div class="full"><h4>Applications de la recherche en IA</h4><div class="apps">${j.apps.map(([a,b])=>`<div class="app"><b>${a}</b><span>${b}</span></div>`).join('')}</div></div>`:''}
