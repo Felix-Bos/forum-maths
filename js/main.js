@@ -923,16 +923,63 @@ const PARCOURS=[
    'Prends en compte le milieu dans lequel tu vas évoluer. En France, il y a une forte mentalité de castes et de prestige liée au nom des écoles, comme des titres de noblesse, bien moins forte dans le reste du monde. Si c’était à refaire, j’aurais postulé en master à l’étranger plutôt que de perdre mon temps à préparer les concours universitaires.',
    'Sois toujours ouvert à l’inconnu. Pour se spécialiser sans risquer de se tromper, il faut avoir exploré. Si j’avais appris à programmer au lycée, et si je m’étais renseigné sur les cours de maths, de physique ou d’info à la fac, j’aurais su plus tôt ce que je voulais faire et j’aurais économisé trois années. Quand on vient d’un milieu ouvrier, on n’a souvent personne pour nous faire découvrir les choses : c’est à nous de nous bouger. Il ne faut pas être passif dans son orientation, comme je l’ai été.'
   ],
-  note:'Parti en médecine sous la pression de son entourage, il trouve sa voie en maths à la fac, passe par CentraleSupélec et revient à l’université pour un master en IA.'}
+  note:'Parti en médecine sous la pression de son entourage, il trouve sa voie en maths à la fac, passe par CentraleSupélec et revient à l’université pour un master en IA.'},
+ {name:'F. O.',hook:'Du Cameroun à l’ENSAE, de la statistique à l’actuariat',metier:'act_fin',
+  steps:[
+   ['prepa','Classes préparatoires, sciences de l’ingénieur','ENSP de Yaoundé, Cameroun','Deux ans de maths, physique, informatique et chimie.','mpsi'],
+   ['ecole','Diplôme de professeur de maths','ENS de Yaoundé','En parallèle, une école qui forme les professeurs du secondaire.'],
+   ['stage','Enseignant stagiaire de maths','Lycées du Cameroun · de la seconde à la terminale','Enseigner les maths à des lycéens.'],
+   ['ecole','Technicien supérieur de la statistique','ISSEA-CEMAC, Yaoundé · major de promotion','Une école de statistique pour l’Afrique centrale.'],
+   ['stage','Analyste de données','Ministère des Finances du Cameroun · Trésor public','Prévoir les dettes de l’État avec des séries temporelles.','data_analyst'],
+   ['licence','Licence ingénierie économique','Université de Dschang · major de L3','Économie, statistique, économétrie et maths financières.'],
+   ['ecole','Ingénieur statisticien économiste','ISSEA-CEMAC','Le diplôme d’ingénieur de l’école, en statistique et en économie.','inge'],
+   ['stage','Statisticien','Ministère de la Fonction publique du Cameroun','Cartographier les postes de la fonction publique et construire des tableaux de bord.','data_analyst'],
+   ['master','Master en ingénierie financière, à distance','WorldQuant University','Un master en ligne de finance quantitative.','mfin'],
+   ['ecole','ENSAE Paris','Actuariat, finance et data science','Une grande école de statistique, en France.','inge'],
+   ['stage','Projet de statistique appliquée','BNP Paribas Cardif · assurance vie','Prédire les arbitrages des clients en assurance vie.','act_vie'],
+   ['stage','Modélisation du risque de taux','Bpifrance','Simuler des taux d’intérêt, même négatifs, pour les fonds de garantie.','act_fin'],
+   ['master','Master de maths appliquées, finance quantitative et actuariat','Institut Polytechnique de Paris','Un master de recherche, en parallèle de la fin de l’ENSAE.','mfin'],
+   ['stage','Stage R&D en actuariat : risque cyber et IA','Nexialog Consulting','Mesurer le risque cyber avec des scénarios et de l’IA.','act_nonvie'],
+   ['job','Consultant actuaire, ALM et data science','Nexialog Consulting','Piloter l’actif et le passif des assureurs, avec Solvabilité II.','act_fin']
+  ],
+  note:'Prof de maths, statisticien puis ingénieur au Cameroun, avant l’ENSAE et l’actuariat à Paris.'},
+ {name:'L. M.',hook:'De la prépa MP* à actuaire chez SCOR',metier:'act_reass',
+  steps:[
+   ['lycee','Bac, spé maths et physique','Lycée Condorcet, Paris','Avec l’option informatique.','spe-maths'],
+   ['prepa','MPSI puis MP*','Lycée Chaptal, Paris','Deux ans de classe préparatoire maths-physique, option informatique.','mpsi'],
+   ['stage','Assistante juridique, assurance vie','Prévoir · un mois d’été','Participer à la rédaction de contrats d’assurance vie.'],
+   ['licence','L3 actuariat','ISUP (Sorbonne Université) · après la prépa','L’entrée à l’école d’actuariat, directement après la prépa.','l3act'],
+   ['master','M1 actuariat','ISUP','La suite du cursus d’actuaire.','m1act'],
+   ['stage','Stage en actuariat vie','SCOR · Life & Health, tarification','La réassurance vie et santé : assurer les assureurs.','act_reass'],
+   ['master','M2 actuariat en alternance','ISUP · alternance chez SCOR','La dernière année, en entreprise et à l’école, en présidant le BDE de l’ISUP.','m2act'],
+   ['job','Actuaire vie','SCOR · Life & Health, tarification et analyse d’expérience','Le premier poste, dans l’équipe de son alternance.',['act_vie','act_reass']]
+  ],
+  note:'Prépa MP*, école d’actuariat puis alternance : le chemin le plus direct vers l’actuariat.'},
+ {name:'S. C.',hook:'Ingénieur à Télécom Paris et actuaire à l’ISUP, en même temps',metier:'act_reass',
+  steps:[
+   ['lycee','Bac S, section européenne','Sévigné, Paris · mention très bien','Un bac scientifique.','spe-maths'],
+   ['prepa','Prépa maths','Lycée Saint-Louis, Paris','Deux ans de classe préparatoire scientifique.','mpsi'],
+   ['ecole','Télécom Paris','Diplôme d’ingénieur : cloud, réseaux, sécurité, data et IA','Une grande école d’ingénieur du numérique.','inge'],
+   ['master','Cursus d’actuaire en parallèle','ISUP (Sorbonne Université) · jusqu’au M2','En même temps que Télécom : la réassurance, les risques climatiques et cyber.',['l3act','m2act']],
+   ['stage','Stage en sécurité informatique','Groupama Asset Management','Analyser les risques cyber et la nouvelle réglementation DORA.'],
+   ['stage','Stage en modélisation du risque cyber','Dattak','Modéliser les catastrophes cyber à partir des sinistres passés.','act_nonvie'],
+   ['master','Semestre en informatique','Polytechnique Montréal, Canada','Sécurité du cloud et intelligence artificielle, au Québec.'],
+   ['stage','Stage de fin d’études en réassurance dommages','SCOR · P&C Analytics','Mesurer l’accumulation des risques d’ouragan aux États-Unis.','act_reass'],
+   ['job','Analyste en réassurance dommages','Aon · P&C Reinsurance Analytics','Tarifer la réassurance (cyber, dommages, auto) et diriger la modélisation du risque cyber.','act_reass'],
+   ['job','Chargé de cours en maths actuarielles','Sorbonne Université','En parallèle, enseigner l’introduction aux maths actuarielles.']
+  ],
+  note:'Deux diplômes en même temps, informatique et actuariat, pour se spécialiser dans le risque cyber.'}
+
 ];
 /* Logos : nom tel qu'écrit dans les étapes → fichier dans img/logos. */
 const LOGOS=[['Sorbonne','sorbonne','Sorbonne Université'],['ISUP','isup'],['Université Clermont Auvergne','uca'],['UPEC','upec'],['Dauphine','dauphine','Université Paris Dauphine-PSL'],['École polytechnique','polytechnique'],['Observatoire de Paris','obspm'],['Université de Lille','lille'],['HEC','hec','HEC Paris'],['ENSAE','ensae','ENSAE Paris'],['Mines Paris','mines','Mines Paris – PSL'],['Columbia','columbia','Columbia University'],['Stanford','stanford','Stanford University'],['AgroParisTech','agroparistech'],['Collège de France','cdf'],['Berkeley','berkeley','UC Berkeley'],['Université Paris Cité','uparis'],['CentraleSupélec','centrale'],['MIT','mit'],['Helmholtz','helmholtz','Institut Helmholtz'],
- ['addactis','addactis'],['Nexialog','nexialog','Nexialog Consulting'],['PwC','pwc'],['Alan','alan'],['Mayane','mayane','Mayane Labs'],['Allianz','allianz'],['+Simple','plussimple'],['Swiss Life','swisslife'],['Balance Re','balancere'],['AXA','axa'],['EB Partners','ebpartners'],['IBM','ibm','IBM','svg'],['Gendarmerie','gendarmerie','Gendarmerie nationale'],['echOpen','echopen'],['ecosystem','ecosystem'],['Naval Group','naval'],['Faurecia','faurecia'],['Northeast Big Data','nebdhub','Northeast Big Data Innovation Hub'],['La Maison Partners','lamaison'],['Simon-Kucher','simonkucher','Simon-Kucher'],['Eurofins','eurofins'],['Symrise','symrise'],['IG','ig'],['Exane','exane','Exane BNP Paribas'],['Milliman','milliman'],['American Century','aci','American Century Investments'],['Gaia','gaia']]
+ ['addactis','addactis'],['Nexialog','nexialog','Nexialog Consulting'],['PwC','pwc'],['Alan','alan'],['Mayane','mayane','Mayane Labs'],['Allianz','allianz'],['+Simple','plussimple'],['Swiss Life','swisslife'],['Balance Re','balancere'],['AXA','axa'],['EB Partners','ebpartners'],['IBM','ibm','IBM','svg'],['Gendarmerie','gendarmerie','Gendarmerie nationale'],['echOpen','echopen'],['ecosystem','ecosystem'],['Naval Group','naval'],['Faurecia','faurecia'],['Northeast Big Data','nebdhub','Northeast Big Data Innovation Hub'],['La Maison Partners','lamaison'],['Simon-Kucher','simonkucher','Simon-Kucher'],['Eurofins','eurofins'],['Symrise','symrise'],['IG','ig'],['Exane','exane','Exane BNP Paribas'],['Milliman','milliman'],['American Century','aci','American Century Investments'],['Gaia','gaia'],
+ ['ENSP de Yaoundé','ensp','École nationale supérieure polytechnique de Yaoundé'],['ENS de Yaoundé','ensy','École normale supérieure de Yaoundé'],['Université de Dschang','dschang'],['WorldQuant','wqu','WorldQuant University'],['Institut Polytechnique de Paris','ipparis'],['BNP Paribas','exane','BNP Paribas'],['Bpifrance','bpi','Bpifrance','svg'],['SCOR','scor'],['Télécom Paris','telecom'],['Polytechnique Montréal','polymtl'],['Aon','aon'],['Dattak','dattak'],['Groupama','groupama']]
  .map(([k,f,n,ext])=>({re:new RegExp('(?<![\\p{L}+])'+k.replace(/[+]/g,'\\+')+'(?![\\p{L}])','u'),f,n:n||k,src:`img/logos/${f}.${ext||'png'}`}));
 /* Les logos d'un texte, dans l'ordre où les noms apparaissent, sans doublon. */
 function logosOf(txt){const seen=new Set();return LOGOS.map(L=>{const m=txt.match(L.re);return m?{L,i:m.index}:null}).filter(Boolean).sort((a,b)=>a.i-b.i).map(x=>x.L).filter(L=>!seen.has(L.f)&&seen.add(L.f))}
 /* Les écoles et universités affichées en haut de la page Parcours, dans cet ordre. */
-const P_SCHOOLS=['polytechnique','mines','hec','ensae','isup','sorbonne','dauphine','columbia','stanford','mit','berkeley','centrale','agroparistech'];
+const P_SCHOOLS=['polytechnique','mines','hec','ensae','isup','sorbonne','dauphine','columbia','stanford','mit','berkeley','centrale','agroparistech','telecom','ipparis','polymtl'];
 const logoImg=L=>`<img src="${L.src}" alt="${L.n}" title="${L.n}" loading="lazy">`;
 const pSlug=n=>'parcours-'+n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 const pInit=n=>n.replace(/\./g,'').split(' ').filter(w=>w&&w[0]===w[0].toUpperCase()).map(w=>w[0]).join('');
