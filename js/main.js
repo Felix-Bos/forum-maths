@@ -774,7 +774,7 @@ function setupSalary(){
 }
 
 /* ================= PARCOURS (exemples) ================= */
-const KIND={lycee:['Lycée','var(--c0)'],prepa:['Prépa','var(--c1)'],licence:['Licence','var(--c1)'],ecole:['Grande école','var(--c2)'],du:['Formation','var(--c2)'],master:['Master','var(--cyan)'],stage:['Stage','var(--amber)'],these:['Thèse','var(--pink)'],job:['Métier','var(--lime)']};
+const KIND={lycee:['Lycée','var(--c0)'],prepa:['Prépa','var(--c1)'],licence:['Licence','var(--c1)'],ecole:['Grande école','var(--c2)'],du:['Formation','var(--c2)'],master:['Master','var(--cyan)'],sante:['Médecine','var(--coral)'],stage:['Stage','var(--amber)'],these:['Thèse','var(--pink)'],job:['Métier','var(--lime)']};
 /* Chaque étape : [type, titre, précision, petite explication, formation ou métier de la carte associé].
    metier : le métier de la carte associé à la personne. sum : lycée, prépa, écoles, stages. Sources : profils LinkedIn. */
 const PARCOURS=[
@@ -905,7 +905,25 @@ const PARCOURS=[
    ['job','Data Lead, puis Head of Data & Insurance','Gaia · Paris et Londres','Diriger la data et l’assurance d’une start-up qui assure les parcours de fertilité.',['ds','act_sante']],
    ['job','Actuaire','Alan','Le poste actuel, dans l’équipe produits d’assurance d’Alan.','act_sante']
   ],
-  note:'Prépa, ENSAE et Berkeley, puis la finance quantitative en Californie, la data science et l’assurance santé : un parcours qui montre à quel point ces métiers sont reliés.'}
+  note:'Prépa, ENSAE et Berkeley, puis la finance quantitative en Californie, la data science et l’assurance santé : un parcours qui montre à quel point ces métiers sont reliés.'},
+ {name:'A. V.',hook:'De la médecine aux maths, en passant par Centrale',
+  steps:[
+   ['sante','PACES, première année de médecine','Université Paris Cité (ex-Descartes) · plutôt qu’une double licence maths-physique à Cergy','Sur Parcoursup, il cède à la pression de son entourage et choisit la médecine.'],
+   ['sante','Deuxième année de médecine','Université Paris Cité · redoublée','Plus que du par-cœur, plus de réflexion scientifique : il décide de se réorienter.'],
+   ['licence','Licence MIASHS, parcours économie','Réorientation après la médecine','Refusé dans les licences de sciences, il est accepté en MIASHS et y découvre qu’il adore les maths.','miashs'],
+   ['licence','L2 maths','Sorbonne Université (Jussieu)','L’économie l’intéresse moins que les maths : il passe en licence de maths.','lmaths'],
+   ['licence','L3 maths','Sorbonne Université · top 20 sur plus de 200 élèves','Il travaille sérieusement, et apprend seul la physique de prépa MPSI puis MP en parallèle.','l3maths'],
+   ['ecole','CentraleSupélec','Admis par le concours universitaire · première année validée','Une grande école d’ingénieur généraliste, accessible après une licence.','inge'],
+   ['master','M1 maths','Sorbonne Université (Jussieu) · retour à la fac','Il préfère la rigueur scientifique de la fac et y revient après Centrale.','m1maths'],
+   ['master','M2 maths & IA (MS2A)','Sorbonne Université','Un master en intelligence artificielle.','mia']
+  ],
+  words:[
+   'Je me sentais très bien à la fac : l’enseignement y était de haut niveau, contrairement aux idées reçues sur la fac et la prépa.',
+   'Renseigne-toi sur les formations et les passerelles, et fais plus confiance à ton instinct qu’à ton entourage. À l’époque, je ne connaissais que la prépa et je voyais les licences comme des voies de garage, ce qui était stupide. Pour la médecine comme pour Centrale, je sentais que ça ne me correspondait pas, mais la pression familiale m’a fait reculer. J’y ai perdu un temps fou.',
+   'Prends en compte le milieu dans lequel tu vas évoluer. En France, il y a une forte mentalité de castes et de prestige liée au nom des écoles, comme des titres de noblesse, bien moins forte dans le reste du monde. Si c’était à refaire, j’aurais postulé en master à l’étranger plutôt que de perdre mon temps à préparer les concours universitaires.',
+   'Sois toujours ouvert à l’inconnu. Pour se spécialiser sans risquer de se tromper, il faut avoir exploré. Si j’avais appris à programmer au lycée, et si je m’étais renseigné sur les cours de maths, de physique ou d’info à la fac, j’aurais su plus tôt ce que je voulais faire et j’aurais économisé trois années. Quand on vient d’un milieu ouvrier, on n’a souvent personne pour nous faire découvrir les choses : c’est à nous de nous bouger. Il ne faut pas être passif dans son orientation, comme je l’ai été.'
+  ],
+  note:'Parti en médecine sous la pression de son entourage, il trouve sa voie en maths à la fac, passe par CentraleSupélec et revient à l’université pour un master en IA.'}
 ];
 const pSlug=n=>'parcours-'+n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 const pInit=n=>n.replace(/\./g,'').split(' ').filter(w=>w&&w[0]===w[0].toUpperCase()).map(w=>w[0]).join('');
@@ -913,11 +931,12 @@ function pOpen(id){if(N[id].job){openJob(id);return}if($('#carte'))openDetail(id
 const pTo=to=>(to?[].concat(to):[]).filter(id=>N[id]).map(id=>`<button class="plink" data-open="${id}" style="--mc:${ncol(id)}" title="Voir sur la carte">${N[id].job?'Métier : ':''}${N[id].t}</button>`).join('');
 function renderParcours(){
  if(!$('#pcards'))return;
- const nav=`<div class="pnav reveal">${PARCOURS.map(p=>{const J=JOBS[p.metier];return `<a class="pperson" href="#${pSlug(p.name)}" style="--fc:${FAM[J.fam].c}"><span class="pav sm">${pInit(p.name)}</span><span><b>${p.name}</b><small>${J.t}</small></span></a>`}).join('')}</div>`;
- $('#pcards').innerHTML=nav+PARCOURS.map(p=>{const J=JOBS[p.metier],F=FAM[J.fam];return `<article class="pcard reveal" id="${pSlug(p.name)}">
+ const nav=`<div class="pnav reveal">${PARCOURS.map(p=>{const J=JOBS[p.metier];return `<a class="pperson" href="#${pSlug(p.name)}" style="--fc:${J?FAM[J.fam].c:'var(--coral)'}"><span class="pav sm">${pInit(p.name)}</span><span><b>${p.name}</b><small>${J?J.t:'Témoignage'}</small></span></a>`}).join('')}</div>`;
+ $('#pcards').innerHTML=nav+PARCOURS.map(p=>{const J=JOBS[p.metier],F=J&&FAM[J.fam];return `<article class="pcard reveal" id="${pSlug(p.name)}">
   <header><div class="pav">${pInit(p.name)}</div><div class="phead"><h3>${p.name}</h3><p>${p.hook}</p></div>
-   <button class="pmet" data-open="${p.metier}" style="--fc:${F.c}"><small>Métier associé · ${F.l}</small><b>${J.t}</b><span>Voir la fiche →</span></button></header>
+   ${J?`<button class="pmet" data-open="${p.metier}" style="--fc:${F.c}"><small>Métier associé · ${F.l}</small><b>${J.t}</b><span>Voir la fiche →</span></button>`:''}</header>
   <ol class="psteps">${p.steps.map(([k,t,d,e,to])=>`<li style="--kc:${KIND[k][1]}"><span class="pk">${KIND[k][0]}</span><p><b>${t}</b>${d?` · ${d}`:''}</p><span class="plinks">${pTo(to)}</span></li>`).join('')}</ol>
+  ${p.words?`<div class="pwords"><h4>Son témoignage</h4>${p.words.map(w=>`<blockquote>« ${w} »</blockquote>`).join('')}</div>`:''}
  </article>`}).join('');
  $('#pcards').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>pOpen(b.dataset.open));
 }

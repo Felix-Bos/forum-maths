@@ -607,6 +607,9 @@ h1 em,h2 em{font-weight:600}
 .pperson small{display:block;font-size:.74rem;color:var(--muted)}
 .pav.sm{width:34px;height:34px;font-size:.78rem;flex:0 0 auto}
 .pcard{scroll-margin-top:80px}
+.pwords{margin-top:22px;border-top:1px solid var(--line);padding-top:18px;display:grid;gap:12px}
+.pwords h4{font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--coral)}
+.pwords blockquote{border-left:3px solid var(--coral);padding:2px 0 2px 16px;color:var(--muted);font-size:.98rem;line-height:1.6;font-style:italic}
 .phead{flex:1;min-width:0}
 .pmet{flex:0 0 auto;display:grid;gap:2px;text-align:left;padding:10px 14px;border-radius:14px;border:1px solid var(--fc);background:color-mix(in srgb,var(--fc) 10%,transparent);color:var(--text);cursor:pointer;font:inherit;transition:background .2s}
 .pmet:hover{background:color-mix(in srgb,var(--fc) 22%,transparent)}
