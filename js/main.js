@@ -969,12 +969,22 @@ const PARCOURS=[
    ['job','Chargé de cours en maths actuarielles','Sorbonne Université','En parallèle, enseigner l’introduction aux maths actuarielles.']
   ],
   note:'Deux diplômes en même temps, informatique et actuariat, pour se spécialiser dans le risque cyber.'}
-
+,
+ {name:'Y. Y.',hook:'De la physique en Chine à Polytechnique et l’IA',metier:'ai_eng',
+  steps:[
+   ['licence','Licence de physique','Université Huazhong (HUST), Wuhan, Chine','Une formation tournée vers la physique théorique, avec un double cursus complet en philosophie.'],
+   ['licence','Semestre d’échange en physique','Leibniz Universität Hannover, Allemagne','Quelques mois de physique en Allemagne, pendant la licence.'],
+   ['ecole','École polytechnique','Diplôme d’ingénieur, maths et informatique','Maths appliquées, informatique et deep learning, en France.','inge'],
+   ['stage','Stage en IA générative','Tiime','Régler automatiquement un assistant qui répond aux mails grâce à l’IA.','ai_eng'],
+   ['stage','Stage en data science et IA','L’Oréal','Regrouper automatiquement des milliers de textes et construire des assistants IA.',['ds','ai_eng']],
+   ['master','M2 maths & IA (MS2A)','Sorbonne Université · label maths-info intensif','En parallèle de la dernière année à Polytechnique.','mia']
+  ],
+  note:'Physicien en Chine, puis Polytechnique et la Sorbonne : les maths mènent de la physique à l’IA.'}
 ];
 /* Logos : nom tel qu'écrit dans les étapes → fichier dans img/logos. */
 const LOGOS=[['Sorbonne','sorbonne','Sorbonne Université'],['ISUP','isup'],['Université Clermont Auvergne','uca'],['UPEC','upec'],['Dauphine','dauphine','Université Paris Dauphine-PSL'],['École polytechnique','polytechnique'],['Observatoire de Paris','obspm'],['Université de Lille','lille'],['HEC','hec','HEC Paris'],['ENSAE','ensae','ENSAE Paris'],['Mines Paris','mines','Mines Paris – PSL'],['Columbia','columbia','Columbia University'],['Stanford','stanford','Stanford University'],['AgroParisTech','agroparistech'],['Collège de France','cdf'],['Berkeley','berkeley','UC Berkeley'],['Université Paris Cité','uparis'],['CentraleSupélec','centrale'],['MIT','mit'],['Helmholtz','helmholtz','Institut Helmholtz'],
  ['addactis','addactis'],['Nexialog','nexialog','Nexialog Consulting'],['PwC','pwc'],['Alan','alan'],['Mayane','mayane','Mayane Labs'],['Allianz','allianz'],['+Simple','plussimple'],['Swiss Life','swisslife'],['Balance Re','balancere'],['AXA','axa'],['EB Partners','ebpartners'],['IBM','ibm','IBM','svg'],['Gendarmerie','gendarmerie','Gendarmerie nationale'],['echOpen','echopen'],['ecosystem','ecosystem'],['Naval Group','naval'],['Faurecia','faurecia'],['Northeast Big Data','nebdhub','Northeast Big Data Innovation Hub'],['La Maison Partners','lamaison'],['Simon-Kucher','simonkucher','Simon-Kucher'],['Eurofins','eurofins'],['Symrise','symrise'],['IG','ig'],['Exane','exane','Exane BNP Paribas'],['Milliman','milliman'],['American Century','aci','American Century Investments'],['Gaia','gaia'],
- ['ENSP de Yaoundé','ensp','École nationale supérieure polytechnique de Yaoundé'],['ENS de Yaoundé','ensy','École normale supérieure de Yaoundé'],['Université de Dschang','dschang'],['WorldQuant','wqu','WorldQuant University'],['Institut Polytechnique de Paris','ipparis'],['BNP Paribas','exane','BNP Paribas'],['Bpifrance','bpi','Bpifrance','svg'],['SCOR','scor'],['Télécom Paris','telecom'],['Polytechnique Montréal','polymtl'],['Aon','aon'],['Dattak','dattak'],['Groupama','groupama']]
+ ['ENSP de Yaoundé','ensp','École nationale supérieure polytechnique de Yaoundé'],['ENS de Yaoundé','ensy','École normale supérieure de Yaoundé'],['Université de Dschang','dschang'],['WorldQuant','wqu','WorldQuant University'],['Institut Polytechnique de Paris','ipparis'],['BNP Paribas','exane','BNP Paribas'],['Bpifrance','bpi','Bpifrance','svg'],['SCOR','scor'],['Télécom Paris','telecom'],['Polytechnique Montréal','polymtl'],['Aon','aon'],['Dattak','dattak'],['Groupama','groupama'],['Hannover','hannover','Leibniz Universität Hannover'],['Tiime','tiime'],['L’Oréal','loreal','L’Oréal','svg']]
  .map(([k,f,n,ext])=>({re:new RegExp('(?<![\\p{L}+])'+k.replace(/[+]/g,'\\+')+'(?![\\p{L}])','u'),f,n:n||k,src:`img/logos/${f}.${ext||'png'}`}));
 /* Les logos d'un texte, dans l'ordre où les noms apparaissent, sans doublon. */
 function logosOf(txt){const seen=new Set();return LOGOS.map(L=>{const m=txt.match(L.re);return m?{L,i:m.index}:null}).filter(Boolean).sort((a,b)=>a.i-b.i).map(x=>x.L).filter(L=>!seen.has(L.f)&&seen.add(L.f))}
