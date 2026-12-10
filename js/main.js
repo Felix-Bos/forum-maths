@@ -793,6 +793,18 @@ const PARCOURS=[
    ['job','Insurance Graduate Program','Alan · équipe Insurance','Un programme pour jeunes diplômés dans l’équipe assurance d’Alan.','act_sante']
   ],
   note:'Un parcours d’ingénieur très généraliste, de la recherche au MIT jusqu’à l’assurance chez Alan.'},
+ {name:'H. L.',hook:'Des Mines à Alan, comme actuaire',metier:'act_sante',
+  sum:[['Lycée','Non indiqué'],['Prépa','PCSI puis PSI*, Collège Stanislas (Paris)'],['Écoles','Mines Paris – PSL · Stanford University'],['Stages','Stanford University · La Maison Partners · Simon-Kucher · Alan']],
+  steps:[
+   ['prepa','PCSI puis PSI*','Collège Stanislas, Paris','Deux ans de classe préparatoire scientifique, pour les concours des grandes écoles.','mpsi'],
+   ['ecole','Mines Paris – PSL','Diplôme d’ingénieur','Une grande école d’ingénieur généraliste, après la prépa.','inge'],
+   ['stage','Stage de recherche','Stanford University · ingénierie aérospatiale','Un stage de recherche aux États-Unis, sur la simulation d’écoulements.'],
+   ['stage','Stage en capital-risque','La Maison Partners','Investir dans des start-up.'],
+   ['stage','Stage en conseil en stratégie','Simon-Kucher & Partners','Un passage en conseil, sur la croissance et les prix.'],
+   ['stage','CEO Founder Associate','Alan · lancement d’Alan Canada','Un stage auprès de la direction d’Alan, pour lancer Alan au Canada.'],
+   ['job','Actuaire','Alan','Le poste actuel, dans l’équipe produits d’assurance d’Alan.','act_sante']
+  ],
+  note:'Un parcours d’ingénieur des Mines, passé par Stanford, le capital-risque et le conseil, qui mène à l’assurance chez Alan.'},
  {name:'F. B.',hook:'De la fac à l’actuariat, avec l’IA en parallèle',metier:'act_conseil',
   sum:[['Lycée','Lycée Eugène-Ionesco, bac général spé maths et physique'],['Prépa','Non'],['Écoles','Sorbonne Université · ISUP'],['Stages','addactis · Nexialog Consulting']],
   steps:[
@@ -862,18 +874,6 @@ const PARCOURS=[
    ['job','Actuaire','Alan','Le premier poste, chez l’assureur santé Alan.','act_sante']
   ],
   note:'Un parcours international, entre la France et les États-Unis, qui mène chez Alan.'},
- {name:'H. L.',hook:'Des Mines à Alan, comme actuaire',metier:'act_sante',
-  sum:[['Lycée','Non indiqué'],['Prépa','PCSI puis PSI*, Collège Stanislas (Paris)'],['Écoles','Mines Paris – PSL · Stanford University'],['Stages','Stanford University · La Maison Partners · Simon-Kucher · Alan']],
-  steps:[
-   ['prepa','PCSI puis PSI*','Collège Stanislas, Paris','Deux ans de classe préparatoire scientifique, pour les concours des grandes écoles.','mpsi'],
-   ['ecole','Mines Paris – PSL','Diplôme d’ingénieur','Une grande école d’ingénieur généraliste, après la prépa.','inge'],
-   ['stage','Stage de recherche','Stanford University · ingénierie aérospatiale','Un stage de recherche aux États-Unis, sur la simulation d’écoulements.'],
-   ['stage','Stage en capital-risque','La Maison Partners','Investir dans des start-up.'],
-   ['stage','Stage en conseil en stratégie','Simon-Kucher & Partners','Un passage en conseil, sur la croissance et les prix.'],
-   ['stage','CEO Founder Associate','Alan · lancement d’Alan Canada','Un stage auprès de la direction d’Alan, pour lancer Alan au Canada.'],
-   ['job','Actuaire','Alan','Le poste actuel, dans l’équipe produits d’assurance d’Alan.','act_sante']
-  ],
-  note:'Un parcours d’ingénieur des Mines, passé par Stanford, le capital-risque et le conseil, qui mène à l’assurance chez Alan.'},
  {name:'A. R.',hook:'De la biologie à Polytechnique, puis Alan',metier:'act_sante',
   sum:[['Lycée','Non indiqué'],['Prépa','BCPST, lycée Marcelin-Berthelot'],['Écoles','École polytechnique · AgroParisTech'],['Stages','Cité éducative de Creil · Eurofins · Institut Helmholtz · Symrise · Collège de France']],
   steps:[
@@ -926,11 +926,13 @@ const PARCOURS=[
   note:'Parti en médecine sous la pression de son entourage, il trouve sa voie en maths à la fac, passe par CentraleSupélec et revient à l’université pour un master en IA.'}
 ];
 /* Logos : nom tel qu'écrit dans les étapes → fichier dans img/logos. */
-const LOGOS=[['Sorbonne','sorbonne','Sorbonne Université'],['ISUP','sorbonne','Sorbonne Université'],['Université Clermont Auvergne','uca'],['UPEC','upec'],['Dauphine','dauphine','Université Paris Dauphine-PSL'],['École polytechnique','polytechnique'],['Observatoire de Paris','obspm'],['Université de Lille','lille'],['HEC','hec','HEC Paris'],['ENSAE','ensae','ENSAE Paris'],['Mines Paris','mines','Mines Paris – PSL'],['Columbia','columbia','Columbia University'],['Stanford','stanford','Stanford University'],['AgroParisTech','agroparistech'],['Collège de France','cdf'],['Berkeley','berkeley','UC Berkeley'],['Université Paris Cité','uparis'],['CentraleSupélec','centrale'],['MIT','mit'],['Helmholtz','helmholtz','Institut Helmholtz'],
+const LOGOS=[['Sorbonne','sorbonne','Sorbonne Université'],['ISUP','isup'],['Université Clermont Auvergne','uca'],['UPEC','upec'],['Dauphine','dauphine','Université Paris Dauphine-PSL'],['École polytechnique','polytechnique'],['Observatoire de Paris','obspm'],['Université de Lille','lille'],['HEC','hec','HEC Paris'],['ENSAE','ensae','ENSAE Paris'],['Mines Paris','mines','Mines Paris – PSL'],['Columbia','columbia','Columbia University'],['Stanford','stanford','Stanford University'],['AgroParisTech','agroparistech'],['Collège de France','cdf'],['Berkeley','berkeley','UC Berkeley'],['Université Paris Cité','uparis'],['CentraleSupélec','centrale'],['MIT','mit'],['Helmholtz','helmholtz','Institut Helmholtz'],
  ['addactis','addactis'],['Nexialog','nexialog','Nexialog Consulting'],['PwC','pwc'],['Alan','alan'],['Mayane','mayane','Mayane Labs'],['Allianz','allianz'],['+Simple','plussimple'],['Swiss Life','swisslife'],['Balance Re','balancere'],['AXA','axa'],['EB Partners','ebpartners'],['IBM','ibm','IBM','svg'],['Gendarmerie','gendarmerie','Gendarmerie nationale'],['echOpen','echopen'],['ecosystem','ecosystem'],['Naval Group','naval'],['Faurecia','faurecia'],['Northeast Big Data','nebdhub','Northeast Big Data Innovation Hub'],['La Maison Partners','lamaison'],['Simon-Kucher','simonkucher','Simon-Kucher'],['Eurofins','eurofins'],['Symrise','symrise'],['IG','ig'],['Exane','exane','Exane BNP Paribas'],['Milliman','milliman'],['American Century','aci','American Century Investments'],['Gaia','gaia']]
  .map(([k,f,n,ext])=>({re:new RegExp('(?<![\\p{L}+])'+k.replace(/[+]/g,'\\+')+'(?![\\p{L}])','u'),f,n:n||k,src:`img/logos/${f}.${ext||'png'}`}));
 /* Les logos d'un texte, dans l'ordre où les noms apparaissent, sans doublon. */
 function logosOf(txt){const seen=new Set();return LOGOS.map(L=>{const m=txt.match(L.re);return m?{L,i:m.index}:null}).filter(Boolean).sort((a,b)=>a.i-b.i).map(x=>x.L).filter(L=>!seen.has(L.f)&&seen.add(L.f))}
+/* Les écoles et universités affichées en haut de la page Parcours, dans cet ordre. */
+const P_SCHOOLS=['polytechnique','mines','hec','ensae','isup','sorbonne','dauphine','columbia','stanford','mit','berkeley','centrale','agroparistech','uparis','lille','uca','upec','obspm'];
 const logoImg=L=>`<img src="${L.src}" alt="${L.n}" title="${L.n}" loading="lazy">`;
 const pSlug=n=>'parcours-'+n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 const pInit=n=>n.replace(/\./g,'').split(' ').filter(w=>w&&w[0]===w[0].toUpperCase()).map(w=>w[0]).join('');
@@ -939,7 +941,9 @@ const pTo=to=>(to?[].concat(to):[]).filter(id=>N[id]).map(id=>`<button class="pl
 function renderParcours(){
  if(!$('#pcards'))return;
  const nav=`<div class="pnav reveal">${PARCOURS.map(p=>{const J=JOBS[p.metier];return `<a class="pperson" href="#${pSlug(p.name)}" style="--fc:${J?FAM[J.fam].c:'var(--coral)'}"><span class="pav sm">${pInit(p.name)}</span><span><b>${p.name}</b><small>${J?J.t:'Témoignage'}</small></span></a>`}).join('')}</div>`;
- $('#pcards').innerHTML=nav+PARCOURS.map(p=>{const J=JOBS[p.metier],F=J&&FAM[J.fam];return `<article class="pcard reveal" id="${pSlug(p.name)}">
+ const by={};PARCOURS.forEach(p=>logosOf(p.steps.map(([,t,d])=>t+' · '+(d||'')).join(' · ')).forEach(L=>{if(P_SCHOOLS.includes(L.f))(by[L.f]=by[L.f]||{L,ps:[]}).ps.push(p)}));
+ const schools=`<div class="pschools reveal"><h4>Les écoles et universités de ces parcours</h4><div class="pschool-list">${P_SCHOOLS.filter(f=>by[f]).map(f=>{const {L,ps}=by[f];return `<a class="pschool" href="#${pSlug(ps[0].name)}" title="${ps.map(p=>p.name).join(', ')}">${logoImg(L)}<span><b>${L.n}</b><small>${ps.length} parcours</small></span></a>`}).join('')}</div></div>`;
+ $('#pcards').innerHTML=schools+nav+PARCOURS.map(p=>{const J=JOBS[p.metier],F=J&&FAM[J.fam];return `<article class="pcard reveal" id="${pSlug(p.name)}">
   <header><div class="pav">${pInit(p.name)}</div><div class="phead"><h3>${p.name}</h3><p>${p.hook}</p>${(()=>{const ls=logosOf(p.steps.map(([,t,d])=>t+' · '+(d||'')).join(' · '));return ls.length?`<div class="prow">${ls.map(logoImg).join('')}</div>`:''})()}</div>
    ${J?`<button class="pmet" data-open="${p.metier}" style="--fc:${F.c}"><small>Métier associé · ${F.l}</small><b>${J.t}</b><span>Voir la fiche →</span></button>`:''}</header>
   <ol class="psteps">${p.steps.map(([k,t,d,e,to])=>`<li style="--kc:${KIND[k][1]}"><span class="pk">${KIND[k][0]}</span>${(()=>{const ls=logosOf(t+' · '+(d||''));return ls.length?`<p class="haslogo"><span class="plogos">${ls.map(logoImg).join('')}</span><span><b>${t}</b>${d?` · ${d}`:''}</span></p>`:`<p><b>${t}</b>${d?` · ${d}`:''}</p>`})()}<span class="plinks">${pTo(to)}</span></li>`).join('')}</ol>
