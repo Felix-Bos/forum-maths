@@ -979,17 +979,31 @@ const PARCOURS=[
    ['stage','Stage en data science et IA','L’Oréal','Regrouper automatiquement des milliers de textes et construire des assistants IA.',['ds','ai_eng']],
    ['master','M2 maths & IA (MS2A)','Sorbonne Université · label maths-info intensif','En parallèle de la dernière année à Polytechnique.','mia']
   ],
-  note:'Physicien en Chine, puis Polytechnique et la Sorbonne : les maths mènent de la physique à l’IA.'}
+  note:'Physicien en Chine, puis Polytechnique et la Sorbonne : les maths mènent de la physique à l’IA.'},
+ {name:'B. H.',hook:'D’une école d’ingé post-bac à l’actuariat',metier:'act_fin',
+  steps:[
+   ['lycee','Bac S','Collège-lycée Paul-Claudel-d’Hulst, Paris','Un bac scientifique.','spe-maths'],
+   ['prepa','Pas de prépa','Une école d’ingénieur dès le bac','L’ESILV recrute directement après le bac, pour 5 ans.'],
+   ['ecole','ESILV','École d’ingénieur post-bac, Paris-La Défense','Une école d’ingénieur en 5 ans, avec une majeure actuariat.','ingepb'],
+   ['stage','Assistant logistique','Monoprix','Un premier stage, loin des maths.'],
+   ['stage','Assistant manager','Café Joyeux','Encadrer une équipe d’une dizaine de personnes en situation de handicap.'],
+   ['licence','Semestre d’échange','Chung-Ang University, Séoul, Corée du Sud','Un semestre d’ingénierie en Corée du Sud.'],
+   ['stage','Chargé d’études actuarielles','Crédit Agricole Assurances','Analyser la rentabilité des contrats de grandes entreprises, puis l’effet de nouvelles mesures sur le portefeuille.'],
+   ['master','DUAS, diplôme d’actuaire','Université de Strasbourg · double diplôme avec l’ESILV','Le cursus d’actuaire de Strasbourg, en parallèle de la fin de l’ESILV.',['m1act','m2act']],
+   ['stage','Stage en R&D actuariat, modélisation ALM','Nexialog Consulting','Modéliser l’actif et le passif des assureurs.','act_fin'],
+   ['stage','Alternance en R&D actuariat','Nexialog Consulting · métamodélisation et ALM','La dernière année du DUAS, en entreprise et à l’université.','act_fin']
+  ],
+  note:'Une école d’ingé post-bac, un double diplôme d’actuaire à Strasbourg, puis l’alternance en conseil.'}
 ];
 /* Logos : nom tel qu'écrit dans les étapes → fichier dans img/logos. */
 const LOGOS=[['Sorbonne','sorbonne','Sorbonne Université'],['ISUP','isup'],['Université Clermont Auvergne','uca'],['UPEC','upec'],['Dauphine','dauphine','Université Paris Dauphine-PSL'],['École polytechnique','polytechnique'],['Observatoire de Paris','obspm'],['Université de Lille','lille'],['HEC','hec','HEC Paris'],['ENSAE','ensae','ENSAE Paris'],['Mines Paris','mines','Mines Paris – PSL'],['Columbia','columbia','Columbia University'],['Stanford','stanford','Stanford University'],['AgroParisTech','agroparistech'],['Collège de France','cdf'],['Berkeley','berkeley','UC Berkeley'],['Université Paris Cité','uparis'],['CentraleSupélec','centrale'],['MIT','mit'],['Helmholtz','helmholtz','Institut Helmholtz'],
  ['addactis','addactis'],['Nexialog','nexialog','Nexialog Consulting'],['PwC','pwc'],['Alan','alan'],['Mayane','mayane','Mayane Labs'],['Allianz','allianz'],['+Simple','plussimple'],['Swiss Life','swisslife'],['Balance Re','balancere'],['AXA','axa'],['EB Partners','ebpartners'],['IBM','ibm','IBM','svg'],['Gendarmerie','gendarmerie','Gendarmerie nationale'],['echOpen','echopen'],['ecosystem','ecosystem'],['Naval Group','naval'],['Faurecia','faurecia'],['Northeast Big Data','nebdhub','Northeast Big Data Innovation Hub'],['La Maison Partners','lamaison'],['Simon-Kucher','simonkucher','Simon-Kucher'],['Eurofins','eurofins'],['Symrise','symrise'],['IG','ig'],['Exane','exane','Exane BNP Paribas'],['Milliman','milliman'],['American Century','aci','American Century Investments'],['Gaia','gaia'],
- ['ENSP de Yaoundé','ensp','École nationale supérieure polytechnique de Yaoundé'],['ENS de Yaoundé','ensy','École normale supérieure de Yaoundé'],['Université de Dschang','dschang'],['WorldQuant','wqu','WorldQuant University'],['Institut Polytechnique de Paris','ipparis'],['BNP Paribas','exane','BNP Paribas'],['Bpifrance','bpi','Bpifrance','svg'],['SCOR','scor'],['Télécom Paris','telecom'],['Polytechnique Montréal','polymtl'],['Aon','aon'],['Dattak','dattak'],['Groupama','groupama'],['Hannover','hannover','Leibniz Universität Hannover'],['Tiime','tiime'],['L’Oréal','loreal','L’Oréal','svg']]
+ ['ENSP de Yaoundé','ensp','École nationale supérieure polytechnique de Yaoundé'],['ENS de Yaoundé','ensy','École normale supérieure de Yaoundé'],['Université de Dschang','dschang'],['WorldQuant','wqu','WorldQuant University'],['Institut Polytechnique de Paris','ipparis'],['BNP Paribas','exane','BNP Paribas'],['Bpifrance','bpi','Bpifrance','svg'],['SCOR','scor'],['Télécom Paris','telecom'],['Polytechnique Montréal','polymtl'],['Aon','aon'],['Dattak','dattak'],['Groupama','groupama'],['Hannover','hannover','Leibniz Universität Hannover'],['Tiime','tiime'],['L’Oréal','loreal','L’Oréal','svg'],['ESILV','esilv'],['Université de Strasbourg','unistra'],['Chung-Ang','cau','Chung-Ang University'],['Crédit Agricole Assurances','caa'],['Café Joyeux','cafejoyeux'],['Monoprix','monoprix']]
  .map(([k,f,n,ext])=>({re:new RegExp('(?<![\\p{L}+])'+k.replace(/[+]/g,'\\+')+'(?![\\p{L}])','u'),f,n:n||k,src:`img/logos/${f}.${ext||'png'}`}));
 /* Les logos d'un texte, dans l'ordre où les noms apparaissent, sans doublon. */
 function logosOf(txt){const seen=new Set();return LOGOS.map(L=>{const m=txt.match(L.re);return m?{L,i:m.index}:null}).filter(Boolean).sort((a,b)=>a.i-b.i).map(x=>x.L).filter(L=>!seen.has(L.f)&&seen.add(L.f))}
 /* Les écoles et universités affichées en haut de la page Parcours, dans cet ordre. */
-const P_SCHOOLS=['polytechnique','mines','hec','ensae','isup','sorbonne','dauphine','columbia','stanford','mit','berkeley','centrale','agroparistech','telecom','ipparis','polymtl'];
+const P_SCHOOLS=['polytechnique','mines','hec','ensae','isup','sorbonne','dauphine','columbia','stanford','mit','berkeley','centrale','agroparistech','telecom','ipparis','polymtl','esilv'];
 const logoImg=L=>`<img src="${L.src}" alt="${L.n}" title="${L.n}" loading="lazy">`;
 const pSlug=n=>'parcours-'+n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 const pInit=n=>n.replace(/\./g,'').split(' ').filter(w=>w&&w[0]===w[0].toUpperCase()).map(w=>w[0]).join('');
