@@ -759,7 +759,7 @@ if($('#modal'))$('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};ad
 /* ================= SALAIRES ================= */
 function setupSalary(){
  if(!$('#salBars')||!$('#salaires'))return;
- const ROWS=[['Actuariat','',45,55,'var(--coral)',''],['Data','',40,50,'var(--cyan)',''],['IA','',42,55,'var(--lime)',''],['Finance','en banque',48,70,'var(--amber)',''],['Finance','hedge funds, trading',70,100,'var(--amber)','+']];
+ const ROWS=[['Actuariat','',45,55,'var(--coral)',''],['Data','',42,52,'var(--cyan)',''],['IA','',42,55,'var(--lime)',''],['Finance','en banque',48,70,'var(--amber)',''],['Finance','hedge funds, trading',70,100,'var(--amber)','+']];
  const MIN=30,MAX=115,pct=v=>(v-MIN)/(MAX-MIN)*100;
  const box=$('#salBars');
  box.innerHTML=ROWS.map(([l,sub,a,b,c,plus])=>`<div class="bar-row"><div class="blab">${l}${sub?`<small>${sub}</small>`:''}</div><div class="track"><div class="fill" style="--bc:${c};left:${pct(a)}%" data-w="${pct(b)-pct(a)}"></div><span class="val" style="${b>=95?`left:${pct(a)}%;width:${pct(b)-pct(a)}%;text-align:center;color:var(--bg);font-weight:500`:`left:calc(${pct(b)}% + 8px)`}">${a}–${b}${plus}${b>=95?'':' k€'}</span></div></div>`).join('')+
@@ -932,7 +932,7 @@ const LOGOS=[['Sorbonne','sorbonne','Sorbonne Université'],['ISUP','isup'],['Un
 /* Les logos d'un texte, dans l'ordre où les noms apparaissent, sans doublon. */
 function logosOf(txt){const seen=new Set();return LOGOS.map(L=>{const m=txt.match(L.re);return m?{L,i:m.index}:null}).filter(Boolean).sort((a,b)=>a.i-b.i).map(x=>x.L).filter(L=>!seen.has(L.f)&&seen.add(L.f))}
 /* Les écoles et universités affichées en haut de la page Parcours, dans cet ordre. */
-const P_SCHOOLS=['polytechnique','mines','hec','ensae','isup','sorbonne','dauphine','columbia','stanford','mit','berkeley','centrale','agroparistech','uparis','lille','uca','upec','obspm'];
+const P_SCHOOLS=['polytechnique','mines','hec','ensae','isup','sorbonne','dauphine','columbia','stanford','mit','berkeley','centrale','agroparistech'];
 const logoImg=L=>`<img src="${L.src}" alt="${L.n}" title="${L.n}" loading="lazy">`;
 const pSlug=n=>'parcours-'+n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 const pInit=n=>n.replace(/\./g,'').split(' ').filter(w=>w&&w[0]===w[0].toUpperCase()).map(w=>w[0]).join('');
@@ -942,7 +942,7 @@ function renderParcours(){
  if(!$('#pcards'))return;
  const nav=`<div class="pnav reveal">${PARCOURS.map(p=>{const J=JOBS[p.metier];return `<a class="pperson" href="#${pSlug(p.name)}" style="--fc:${J?FAM[J.fam].c:'var(--coral)'}"><span class="pav sm">${pInit(p.name)}</span><span><b>${p.name}</b><small>${J?J.t:'Témoignage'}</small></span></a>`}).join('')}</div>`;
  const by={};PARCOURS.forEach(p=>logosOf(p.steps.map(([,t,d])=>t+' · '+(d||'')).join(' · ')).forEach(L=>{if(P_SCHOOLS.includes(L.f))(by[L.f]=by[L.f]||{L,ps:[]}).ps.push(p)}));
- const schools=`<div class="pschools reveal"><h4>Les écoles et universités de ces parcours</h4><div class="pschool-list">${P_SCHOOLS.filter(f=>by[f]).map(f=>{const {L,ps}=by[f];return `<a class="pschool" href="#${pSlug(ps[0].name)}" title="${ps.map(p=>p.name).join(', ')}">${logoImg(L)}<span><b>${L.n}</b><small>${ps.length} parcours</small></span></a>`}).join('')}</div></div>`;
+ const schools=`<div class="pschools reveal"><p class="pschools-intro">Voici quelques parcours venant de différentes écoles, qui mènent aux métiers des maths appliquées : actuariat, data et finance quantitative.</p><div class="pschool-list">${P_SCHOOLS.filter(f=>by[f]).map(f=>{const {L,ps}=by[f];return `<a class="pschool" href="#${pSlug(ps[0].name)}" title="${ps.map(p=>p.name).join(', ')}">${logoImg(L)}<b>${L.n}</b></a>`}).join('')}</div></div>`;
  $('#pcards').innerHTML=schools+nav+PARCOURS.map(p=>{const J=JOBS[p.metier],F=J&&FAM[J.fam];return `<article class="pcard reveal" id="${pSlug(p.name)}">
   <header><div class="pav">${pInit(p.name)}</div><div class="phead"><h3>${p.name}</h3><p>${p.hook}</p>${(()=>{const ls=logosOf(p.steps.map(([,t,d])=>t+' · '+(d||'')).join(' · '));return ls.length?`<div class="prow">${ls.map(logoImg).join('')}</div>`:''})()}</div>
    ${J?`<button class="pmet" data-open="${p.metier}" style="--fc:${F.c}"><small>Métier associé · ${F.l}</small><b>${J.t}</b><span>Voir la fiche →</span></button>`:''}</header>

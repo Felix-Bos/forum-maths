@@ -613,13 +613,12 @@ h1 em,h2 em{font-weight:600}
 .prow{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .prow img{width:34px;height:34px}
 .pschools{border:1px solid var(--line);border-radius:22px;background:var(--surface);padding:22px 24px}
-.pschools h4{font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--lime);margin-bottom:14px}
+.pschools-intro{font-size:1.02rem;line-height:1.5;color:var(--text);margin-bottom:16px}
 .pschool-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
 .pschool{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;color:var(--text);text-decoration:none;transition:border-color .2s,background .2s}
 .pschool:hover{border-color:var(--lime);background:color-mix(in srgb,var(--lime) 8%,transparent)}
 .pschool img{flex:0 0 auto;width:44px;height:44px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px;padding:4px}
 .pschool b{display:block;font-weight:600;font-size:.9rem;line-height:1.25}
-.pschool small{display:block;font-size:.74rem;color:var(--muted)}
 .pwords{margin-top:22px;border-top:1px solid var(--line);padding-top:18px;display:grid;gap:12px}
 .pwords h4{font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--coral)}
 .pwords blockquote{border-left:3px solid var(--coral);padding:2px 0 2px 16px;color:var(--muted);font-size:.98rem;line-height:1.6;font-style:italic}
