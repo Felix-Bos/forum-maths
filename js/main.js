@@ -970,7 +970,7 @@ const PARCOURS=[
   ],
   note:'Deux diplômes en même temps, informatique et actuariat, pour se spécialiser dans le risque cyber.'}
 ,
- {name:'Y. Y.',hook:'De la physique en Chine à Polytechnique et l’IA',metier:'ai_eng',
+ {name:'Y. Y.',hook:'De la physique en Chine à Polytechnique et l’IA',metier:'ai_res',
   steps:[
    ['licence','Licence de physique','Université Huazhong (HUST), Wuhan, Chine','Une formation tournée vers la physique théorique, avec un double cursus complet en philosophie.'],
    ['licence','Semestre d’échange en physique','Leibniz Universität Hannover, Allemagne','Quelques mois de physique en Allemagne, pendant la licence.'],
