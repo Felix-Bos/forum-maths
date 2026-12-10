@@ -778,6 +778,21 @@ const KIND={lycee:['Lycée','var(--c0)'],prepa:['Prépa','var(--c1)'],licence:['
 /* Chaque étape : [type, titre, précision, petite explication, formation ou métier de la carte associé].
    metier : le métier de la carte associé à la personne. sum : lycée, prépa, écoles, stages. Sources : profils LinkedIn. */
 const PARCOURS=[
+ {name:'S. G.',hook:'De Polytechnique à l’assurance chez Alan',metier:'act_sante',
+  sum:[['Lycée','École alsacienne, Paris'],['Prépa','MPSI au lycée Henri-IV, puis PSI* au lycée Louis-le-Grand'],['Écoles','École polytechnique · Mines Paris – PSL'],['Stages','Gendarmerie nationale · echOpen · MIT Sports Lab · ecosystem · Alan']],
+  steps:[
+   ['lycee','Bac','École alsacienne, Paris','Un bac général, avant la prépa.','spe-maths'],
+   ['prepa','MPSI puis PSI*','Lycée Henri-IV, puis lycée Louis-le-Grand','Deux ans de classe préparatoire scientifique, pour les concours des grandes écoles.','mpsi'],
+   ['ecole','École polytechnique','Diplôme d’ingénieur','Une grande école d’ingénieur généraliste, après la prépa.','inge'],
+   ['stage','Stage de formation humaine','Gendarmerie nationale','La première année de Polytechnique commence par un stage de formation humaine.'],
+   ['stage','Stage chief of staff','echOpen','Une start-up médicale qui développe des échographes accessibles.'],
+   ['stage','Stage de recherche','MIT Sports Lab','Un stage de recherche aux États-Unis, sur les données du sport.'],
+   ['ecole','Mines Paris – PSL','Double diplôme, après Polytechnique','Une deuxième école d’ingénieur, pour se spécialiser.','spe_inge'],
+   ['stage','Stage en développement durable','ecosystem','Travailler sur la durabilité des équipements électroniques.'],
+   ['stage','Stage de fin d’études','Alan · CEO Founder Associate','Un stage auprès de la direction d’Alan, sur des sujets stratégiques.','data_analyst'],
+   ['job','Insurance Graduate Program','Alan · équipe Insurance','Un programme pour jeunes diplômés dans l’équipe assurance d’Alan.','act_sante']
+  ],
+  note:'Un parcours d’ingénieur très généraliste, de la recherche au MIT jusqu’à l’assurance chez Alan.'},
  {name:'F. B.',hook:'De la fac à l’actuariat, avec l’IA en parallèle',metier:'act_conseil',
   sum:[['Lycée','Lycée Eugène-Ionesco, bac général spé maths et physique'],['Prépa','Non'],['Écoles','Sorbonne Université · ISUP'],['Stages','addactis · Nexialog Consulting']],
   steps:[
@@ -834,21 +849,6 @@ const PARCOURS=[
    ['job','Actuaire produit','Alan','Le poste actuel : actuaire produit chez Alan.','act_sante']
   ],
   note:'Le double diplôme HEC-ENSAE : commerce et maths appliquées, jusqu’à diriger l’actuariat chez Alan.'},
- {name:'S. G.',hook:'De Polytechnique à l’assurance chez Alan',metier:'act_sante',
-  sum:[['Lycée','École alsacienne, Paris'],['Prépa','MPSI au lycée Henri-IV, puis PSI* au lycée Louis-le-Grand'],['Écoles','École polytechnique · Mines Paris – PSL'],['Stages','Gendarmerie nationale · echOpen · MIT Sports Lab · ecosystem · Alan']],
-  steps:[
-   ['lycee','Bac','École alsacienne, Paris','Un bac général, avant la prépa.','spe-maths'],
-   ['prepa','MPSI puis PSI*','Lycée Henri-IV, puis lycée Louis-le-Grand','Deux ans de classe préparatoire scientifique, pour les concours des grandes écoles.','mpsi'],
-   ['ecole','École polytechnique','Diplôme d’ingénieur','Une grande école d’ingénieur généraliste, après la prépa.','inge'],
-   ['stage','Stage de formation humaine','Gendarmerie nationale','La première année de Polytechnique commence par un stage de formation humaine.'],
-   ['stage','Stage chief of staff','echOpen','Une start-up médicale qui développe des échographes accessibles.'],
-   ['stage','Stage de recherche','MIT Sports Lab','Un stage de recherche aux États-Unis, sur les données du sport.'],
-   ['ecole','Mines Paris – PSL','Double diplôme, après Polytechnique','Une deuxième école d’ingénieur, pour se spécialiser.','spe_inge'],
-   ['stage','Stage en développement durable','ecosystem','Travailler sur la durabilité des équipements électroniques.'],
-   ['stage','Stage de fin d’études','Alan · CEO Founder Associate','Un stage auprès de la direction d’Alan, sur des sujets stratégiques.','data_analyst'],
-   ['job','Insurance Graduate Program','Alan · équipe Insurance','Un programme pour jeunes diplômés dans l’équipe assurance d’Alan.','act_sante']
-  ],
-  note:'Un parcours d’ingénieur très généraliste, de la recherche au MIT jusqu’à l’assurance chez Alan.'},
  {name:'J. M.',hook:'De Polytechnique et Columbia à Alan',metier:'act_sante',
   sum:[['Lycée','Non indiqué'],['Prépa','Maths, lycée Hoche (Versailles)'],['Écoles','École polytechnique · Columbia Engineering'],['Stages','Collège Lamartine · Naval Group · Faurecia · Northeast Big Data Innovation Hub']],
   steps:[
@@ -925,6 +925,13 @@ const PARCOURS=[
   ],
   note:'Parti en médecine sous la pression de son entourage, il trouve sa voie en maths à la fac, passe par CentraleSupélec et revient à l’université pour un master en IA.'}
 ];
+/* Logos : nom tel qu'écrit dans les étapes → fichier dans img/logos. */
+const LOGOS=[['Sorbonne','sorbonne','Sorbonne Université'],['ISUP','sorbonne','Sorbonne Université'],['Université Clermont Auvergne','uca'],['UPEC','upec'],['Dauphine','dauphine','Université Paris Dauphine-PSL'],['École polytechnique','polytechnique'],['Observatoire de Paris','obspm'],['Université de Lille','lille'],['HEC','hec','HEC Paris'],['ENSAE','ensae','ENSAE Paris'],['Mines Paris','mines','Mines Paris – PSL'],['Columbia','columbia','Columbia University'],['Stanford','stanford','Stanford University'],['AgroParisTech','agroparistech'],['Collège de France','cdf'],['Berkeley','berkeley','UC Berkeley'],['Université Paris Cité','uparis'],['CentraleSupélec','centrale'],['MIT','mit'],['Helmholtz','helmholtz','Institut Helmholtz'],
+ ['addactis','addactis'],['Nexialog','nexialog','Nexialog Consulting'],['PwC','pwc'],['Alan','alan'],['Mayane','mayane','Mayane Labs'],['Allianz','allianz'],['+Simple','plussimple'],['Swiss Life','swisslife'],['Balance Re','balancere'],['AXA','axa'],['EB Partners','ebpartners'],['IBM','ibm','IBM','svg'],['Gendarmerie','gendarmerie','Gendarmerie nationale'],['echOpen','echopen'],['ecosystem','ecosystem'],['Naval Group','naval'],['Faurecia','faurecia'],['Northeast Big Data','nebdhub','Northeast Big Data Innovation Hub'],['La Maison Partners','lamaison'],['Simon-Kucher','simonkucher','Simon-Kucher'],['Eurofins','eurofins'],['Symrise','symrise'],['IG','ig'],['Exane','exane','Exane BNP Paribas'],['Milliman','milliman'],['American Century','aci','American Century Investments'],['Gaia','gaia']]
+ .map(([k,f,n,ext])=>({re:new RegExp('(?<![\\p{L}+])'+k.replace(/[+]/g,'\\+')+'(?![\\p{L}])','u'),f,n:n||k,src:`img/logos/${f}.${ext||'png'}`}));
+/* Les logos d'un texte, dans l'ordre où les noms apparaissent, sans doublon. */
+function logosOf(txt){const seen=new Set();return LOGOS.map(L=>{const m=txt.match(L.re);return m?{L,i:m.index}:null}).filter(Boolean).sort((a,b)=>a.i-b.i).map(x=>x.L).filter(L=>!seen.has(L.f)&&seen.add(L.f))}
+const logoImg=L=>`<img src="${L.src}" alt="${L.n}" title="${L.n}" loading="lazy">`;
 const pSlug=n=>'parcours-'+n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 const pInit=n=>n.replace(/\./g,'').split(' ').filter(w=>w&&w[0]===w[0].toUpperCase()).map(w=>w[0]).join('');
 function pOpen(id){if(N[id].job){openJob(id);return}if($('#carte'))openDetail(id);else location.href='carte.html?sel='+encodeURIComponent(id)}
@@ -933,9 +940,9 @@ function renderParcours(){
  if(!$('#pcards'))return;
  const nav=`<div class="pnav reveal">${PARCOURS.map(p=>{const J=JOBS[p.metier];return `<a class="pperson" href="#${pSlug(p.name)}" style="--fc:${J?FAM[J.fam].c:'var(--coral)'}"><span class="pav sm">${pInit(p.name)}</span><span><b>${p.name}</b><small>${J?J.t:'Témoignage'}</small></span></a>`}).join('')}</div>`;
  $('#pcards').innerHTML=nav+PARCOURS.map(p=>{const J=JOBS[p.metier],F=J&&FAM[J.fam];return `<article class="pcard reveal" id="${pSlug(p.name)}">
-  <header><div class="pav">${pInit(p.name)}</div><div class="phead"><h3>${p.name}</h3><p>${p.hook}</p></div>
+  <header><div class="pav">${pInit(p.name)}</div><div class="phead"><h3>${p.name}</h3><p>${p.hook}</p>${(()=>{const ls=logosOf(p.steps.map(([,t,d])=>t+' · '+(d||'')).join(' · '));return ls.length?`<div class="prow">${ls.map(logoImg).join('')}</div>`:''})()}</div>
    ${J?`<button class="pmet" data-open="${p.metier}" style="--fc:${F.c}"><small>Métier associé · ${F.l}</small><b>${J.t}</b><span>Voir la fiche →</span></button>`:''}</header>
-  <ol class="psteps">${p.steps.map(([k,t,d,e,to])=>`<li style="--kc:${KIND[k][1]}"><span class="pk">${KIND[k][0]}</span><p><b>${t}</b>${d?` · ${d}`:''}</p><span class="plinks">${pTo(to)}</span></li>`).join('')}</ol>
+  <ol class="psteps">${p.steps.map(([k,t,d,e,to])=>`<li style="--kc:${KIND[k][1]}"><span class="pk">${KIND[k][0]}</span>${(()=>{const ls=logosOf(t+' · '+(d||''));return ls.length?`<p class="haslogo"><span class="plogos">${ls.map(logoImg).join('')}</span><span><b>${t}</b>${d?` · ${d}`:''}</span></p>`:`<p><b>${t}</b>${d?` · ${d}`:''}</p>`})()}<span class="plinks">${pTo(to)}</span></li>`).join('')}</ol>
   ${p.words?`<div class="pwords"><h4>Son témoignage</h4>${p.words.map(w=>`<blockquote>« ${w} »</blockquote>`).join('')}</div>`:''}
  </article>`}).join('');
  $('#pcards').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>pOpen(b.dataset.open));
